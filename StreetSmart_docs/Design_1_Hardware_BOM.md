@@ -181,3 +181,19 @@ None of these are needed for the prototype. Costs are rough.
 - u-blox MAX-M10S breakouts: [SparkFun](https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html), [Uputronics via The Pi Hut](https://thepihut.com/collections/new-products-maker/products/ublox-max-m8q-breakout-for-active-antennas)
 - Quectel EG25-G: [Waveshare](https://www.waveshare.com/EG25-G-mPCIe.htm), [Sixfab](https://sixfab.com/?p=899), [Newegg dongle kit](https://www.neweggbusiness.com/p/9B-0XM-06YP-00006)
 - High-endurance microSD: [Samsung](https://www.samsung.com/ca/memory-storage/memory-card/memory-card-pro-endurance-256gb-mb-mj256ka-am/), [PriceSpy](https://pricespy.co.uk/product.php?p=6476970)
+
+
+## BOM List Items - Raihan (9-17)
+
+1. [Buck converter (x2)](https://www.amazon.com/dp/B0FYNCSV2Z?th=1)
+2. 12/24 V delay-off timer relay:
+   - [Link 1](https://www.amazon.com/dp/B0832MW9L4?psc=1)
+   - [Link 2](https://www.amazon.com/dp/B0832MW9L4?psc=1)
+3. [Optocoupler module](https://www.amazon.com/dp/B0B5373L4P?th=1)
+4. [LED push button](https://www.amazon.com/dp/B0GSSS5YBH?th=1)
+5. [Windshield mount](https://www.amazon.com/dp/B0DZ29PSDV?psc=1)
+6. [Jumper cables](https://www.amazon.com/dp/B01EV70C78?th=1)
+7. [USB-C cables](https://www.amazon.com/dp/B0CV34JBNM?th=1)
+8. [3-pin connector](https://www.amazon.com/dp/B0D3LVLMP9?th=1)
+9. [Dashcam kit](https://www.amazon.com/dp/B0CP7J78M5?th=1)
+10. [Dashcam hardwire kit, 12/24 V](https://www.amazon.com/dp/B0BZYPW2JW?th=1)
