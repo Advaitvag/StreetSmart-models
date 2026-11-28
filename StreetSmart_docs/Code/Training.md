@@ -139,6 +139,44 @@ nohup scripts/train_clean.sh >>runs/streetsmart_clean200.out 2>&1 &
 kill -INT <script pid>       # stop + checkpoint; run the script again to resume
 ```
 
+## v2 run: `scripts/train_clean_v2.sh` (2026-11-27)
+
+`train_clean.sh` with the v2 data and a recipe against the overfitting in `clean200-yolo26m`.
+
+**What clean200 showed.** Val mAP stopped improving near epoch 40 (mAP50 0.62, mAP50-95 0.32) and stayed flat to epoch 116, while val cls loss rose from 1.40 to 1.59 and train cls loss kept falling to 0.77: the model was memorising the training set. Its training data also contained the RDD class bug (about 9,100 "pothole" boxes on lane markings and manholes, labelled in some images and not in others). How much of the memorisation came from those labels was not measured.
+
+**Fixes.**
+- Data: `datasets/clean_split_v2_1280` (RDD class 4, embedding-deduplicated groups, 1,280 px copy). See [[Dataset_Builder]].
+- 60 epochs with a cosine LR instead of 200 with a linear one: the LR is already low by the epoch where clean200 started memorising.
+- `patience=15`: stop once val fitness has not improved for 15 epochs. `train_clean.sh` now counts a patience stop as finished (it writes `.trained` when Ultralytics returns), so the test evaluation still runs.
+- `mixup=0.1` on top of mosaic.
+- `scale` stays at 0.5: zooming out further shrinks the small potholes that are already the weak point.
+
+`train_clean.sh` changes: `STREETSMART_SPLIT` picks the split (default `datasets/clean_split`); `patience=` and `seed=` in `STREETSMART_HYP` override the defaults; `test_metrics.json` gains `test_per_source` (from the split's `sources.csv`).
+
+**Run it in its own memory-capped unit.** On 2026-11-27 a run with 12 workers decoding full-resolution 4K frames used up the 14 GB of RAM and `systemd-oomd` killed the whole terminal scope, including the training and the session that started it (`setsid nohup` does not leave the scope). Launch long runs as a user service with a hard cap, so an out-of-memory kill stays inside the unit:
+
+```bash
+systemd-run --user --unit=streetsmart-v2 --working-directory="$PWD" \
+  -p MemoryMax=7500M -p CPUWeight=50 \
+  /bin/bash -c 'exec scripts/train_clean_v2.sh >>runs/streetsmart_clean_v2.out 2>&1'
+systemctl --user status streetsmart-v2      # memory use, state
+systemctl --user stop streetsmart-v2        # SIGTERM -> checkpoint; launch again to resume
+```
+
+**Result.** Early-stopped at epoch 57 of 60 (4 h 25 min); `best.pt` = epoch 42. Test mAP50 0.397 / mAP50-95 0.180 (details in [[Models_and_Accuracy]]).
+
+| | clean200 (old data, linear LR, 200 ep) | clean_v2 (v2 data, cosine, 60 ep, patience 15) |
+| --- | --- | --- |
+| Epochs run | 116 (stopped by hand) | 57 (patience stop) |
+| Best val epoch | 67 | 42 |
+| Val cls loss: lowest / last | 1.381 at epoch 29 / 1.598 (+16%) | 1.882 at epoch 31 / 2.119 (+13%) |
+| Train cls loss, last | 0.769 | 0.789 |
+
+What the recipe fixed: the run stops on its own about 15 epochs after its best epoch instead of running another 100+, and `best.pt` is that best epoch. What it did not fix: the model still starts memorising after about 30–40 epochs (val cls loss turns up while train cls loss keeps falling). The two runs' loss values are not directly comparable, because the labels changed (RDD fix) and the val sets differ. Untested hypothesis: more independent drives and more consistent Bharat labels would help more than further hyperparameter changes. No run has tested this yet.
+
+Do not add `MemoryHigh`: the process needs about 5.5 GB (2.3 GB main process, about 0.4 GB per worker, 2–3 GB of dataloader shared memory), and throttling it pushes it into swap and creates the very memory pressure oomd acts on. Use 4 workers.
+
 ## Run history
 
 | Run dir | Script | Data | Epochs | Batch |
@@ -150,6 +188,9 @@ kill -INT <script pid>       # stop + checkpoint; run the script again to resume
 | `runs/pothrgbd_seg` | YOLO11n-seg (script not in repo) | PData only | 100 budget, early-stopped at 94 (patience 15) | 16 |
 | `runs/night-*` | `night_train.sh` | combined | 300 | 16 / 8 |
 | `runs/clean-*` | `train_nocincinnati.sh` | Cincinnati-free | +100 / +43 | 16 / 8 |
+| `runs/clean200-yolo26m` | `train_clean.sh` | `clean_split` (RDD class bug) | stopped at 116 / 200 | 8 |
+| `runs/ablate_sources_v2/*` | `ablate_sources.py` (YOLO26s, leave-one-source-out) | `clean_split_v2_1280` | 25 | 16 |
+| `runs/clean_v2-yolo26m` | `train_clean_v2.sh` | `clean_split_v2_1280` | ≤ 60 (patience 15) | 8 |
 
 ## Related
 

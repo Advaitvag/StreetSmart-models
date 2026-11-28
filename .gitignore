@@ -7,6 +7,7 @@ __pycache__/
 # --- large local data, not for GitHub ---
 datasets/
 cincinnati/
+/cincinnati
 labels/
 
 # --- videos (inference/demo clips) ---

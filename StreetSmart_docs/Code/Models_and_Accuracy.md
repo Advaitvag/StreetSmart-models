@@ -22,9 +22,47 @@ This note lists every trained model in the repo and gives the **official accurac
 > [!warning] These held-out numbers are optimistic (found 2026-10-19)
 > The held-out set below removes only byte-identical training images. **834 of its 1,548 images (54%) still have an augmented Roboflow copy, a frame of the same dashcam clip or a near-duplicate in the training data** (see [[Training#Problems with the night and clean-v1 runs]]). Treat the figures as upper bounds. For a fair comparison, use `datasets/clean_split/data_unseen_by_night.yaml` (208 test images no night run saw, made by `scripts/build_clean_split.py`). New runs from `scripts/train_clean.sh` report on the leak-free `clean_split` test split in `test_metrics.json`.
 
-## Headline result
+> [!danger] Every model below learned road markings and manholes as potholes (found 2026-11-27)
+> All of them were trained on data where RDD class 3 was taken as "pothole". Class 3 is really lane markings, crosswalks, road text and manhole covers; the pothole class is 4 (see [[Dataset_Builder#Version 2 (2026-11-27) combined_v2 → clean_split_v2 → clean_split_v2_1280]]). That is 27.5% of all their "pothole" boxes. Expect false detections on road paint and manholes, and treat every number on this page as measured against partly wrong labels (the held-out set below contains those RDD images too). The replacement is `runs/clean_v2-yolo26m`, trained and tested on `clean_split_v2` with the labels fixed.
 
-**Best model: `runs/night-yolo26m/weights/best.pt`**: YOLO26m, 300 epochs, ~20.4 M parameters (fused).
+## Current model: `runs/clean_v2-yolo26m` (2026-11-27)
+
+YOLO26m from COCO weights on `datasets/clean_split_v2_1280` (RDD labels fixed, embedding-deduplicated, Cincinnati-free; see [[Dataset_Builder]]), `scripts/train_clean_v2.sh`: cosine LR, mixup 0.1, patience 15. It early-stopped at epoch 57; `best.pt` is epoch 42 (val mAP50 0.490, mAP50-95 0.223).
+
+**Test split** (1,388 images, never trained or selected on; `imgsz 640, conf 0.001, iou 0.7`; `runs/clean_v2-yolo26m/test_metrics.json`):
+
+| | Images | P | R | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- | --- |
+| **All** | 1,388 | 0.581 | 0.368 | **0.397** | **0.180** |
+| PData | 100 | 0.883 | 0.893 | 0.933 | 0.598 |
+| CuratedRGB | 34 | 0.716 | 0.692 | 0.717 | 0.265 |
+| RDD | 362 | 0.664 | 0.544 | 0.601 | 0.280 |
+| dataset-generic | 177 | 0.629 | 0.541 | 0.599 | 0.343 |
+| Roboflow-YOLOv8 | 31 | 0.742 | 0.442 | 0.526 | 0.219 |
+| HRP4K | 272 | 0.572 | 0.390 | 0.391 | 0.197 |
+| BharatPotHole | 412 | 0.385 | 0.257 | 0.231 | 0.078 |
+
+This is **far below the NFR-04 release gate (held-out mAP50 > 0.75)**. Earlier numbers were inflated by test images that were near-copies of training images (counts below), and they were scored partly against RDD labels that were road paint and manholes. 0.40 is the first number on a split that is checked for leaks and has the RDD labels fixed.
+
+Where the score is lost (measured 2026-11-27, same model and test split):
+- Without Bharat the test mAP50 is 0.568; without Bharat and HRP4K it is 0.632. These are the weakest sources, not sources to discount: Bharat is windshield dashcam footage, the closest source to the deployment camera.
+- Loosening the match from IoU 0.5 to IoU 0.1 raises recall only from 0.18 to 0.28 on Bharat and from 0.34 to 0.38 on HRP4K. So most of the loss there is potholes the model does not detect at all, not boxes drawn in a slightly different place. 41% of Bharat and 77% of HRP4K test boxes cover less than 0.25% of the image.
+
+Val and test differ by up to ±0.1 per source in both directions (val/test mAP50: Bharat 0.18/0.23, HRP4K 0.45/0.39, RDD 0.68/0.60, CuratedRGB 0.63/0.72). Whole road segments now stay in one split, so each split holds only a few independent drives per source: expect that much spread from one split to another.
+
+**Comparison with the old models on the same test split.** Most of the v2 test images were in the old models' training data, byte for byte (in `clean_split/train`: Bharat 387/412, HRP4K 210/272, PData 93/100, dataset-generic 155/177), so their scores on the full test split are memorisation (night-yolo26m: PData 0.995, Bharat 0.85). The fair comparison is the 95 test images that are in neither `combined_dataset/train` (night runs) nor `clean_split/train` (clean200), checked by group and by MD5 (82 RDD, 9 dataset-generic, 3 HRP4K, 1 CuratedRGB; `runs/compare_v2_test/`). 82 of the 95 are RDD images, where the old models were trained with the class bug, so this mainly measures the effect of that bug. It says little about the other sources or about general detection quality:
+
+| Model | P | R | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- |
+| night-yolo26m (old headline "0.808") | 0.305 | 0.158 | 0.135 | 0.066 |
+| clean200-yolo26m | 0.377 | 0.240 | 0.176 | 0.081 |
+| **clean_v2-yolo26m** | **0.528** | **0.433** | **0.368** | **0.156** |
+
+On real RDD potholes (full RDD test split) the old models score **0.03** (clean200) and **0.04** (night) mAP50 against 0.60 for clean_v2: they were trained on RDD images where the markings were boxed and the real potholes were background, so they learned that RDD-style potholes are not potholes.
+
+## Previous headline (superseded)
+
+**Former best model: `runs/night-yolo26m/weights/best.pt`** (superseded, see above): YOLO26m, 300 epochs, ~20.4 M parameters (fused).
 
 | Metric (held-out, Cincinnati-free, n = 1,548 images) | Value |
 | --- | --- |
