@@ -299,6 +299,8 @@ The D0 architecture defines an interface between Model Inference and the Ingesti
 
 ## 5.1 Key Endpoints
 
+> **Reconciliation note (2026-11-30).** `POST /api/v1/runs` and `POST /api/v1/detections` are withdrawn from this release ([Technical Specification](Technical_Specification.md) §3.2). They are kept below as design history.
+
 | Method and Endpoint | Inputs | Success Response | Error Responses |
 | --- | --- | --- | --- |
 | `POST /api/v1/runs` | `source_video_name: string` (required, 1-255 chars); `started_at: string` (required, RFC 3339); optional `device_id: string` | `201 Created`: `{ "run_id": "UUID", "status": "QUEUED", "started_at": "RFC 3339" }` | `400` invalid input; `409` duplicate run name; `500` database error; `503` database unavailable. |

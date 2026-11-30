@@ -13,7 +13,7 @@ tags:
 
 **Team Members:** Advait Vagerwal, Sahil Thakare, Raihan Rafeek | **Course:** CS 5001 | **Advisor:** Eric Jamison | **Prepared by:** Raihan Rafeek
 **Version:** 1.0 (Nov 10, 2026) | **Traces to:** [Requirements Document](Requirements_Document.md) v0.9 and [Technical Specification](Technical_Specification.md) v0.9
-**Change log:** 0.9 (2026-11-10) First draft. Test IDs change from TC-01 style to TC-01.1 style so each Must has three cases. 1.0 (2026-11-10) Environment pinned. Compound cases split (TC-05.4, TC-23.3 to 23.5, TC-30.1 to 35.1). Fail conditions and review rules added. Technical Specification matrix and version log updated to match.
+**Change log:** 0.9 (2026-11-10) First draft. Test IDs change from TC-01 style to TC-01.1 style so each Must has three cases. 1.0 (2026-11-10) Environment pinned. Compound cases split (TC-05.4, TC-23.3 to 23.5, TC-30.1 to 35.1). Fail conditions and review rules added. Technical Specification matrix and version log updated to match. Component names in §1 aligned with D2 on 2026-11-30; no test case changed.
 
 # 1. Scope
 
@@ -21,11 +21,11 @@ All 14 Musts and the Shoulds in the Technical Specification matrix are tested th
 
 | Component | Owner | Requirements tested |
 | --- | --- | --- |
-| Model Training and Model Storage | Advait | NFR-04 |
+| Model Training and Trained Model Storage | Advait | NFR-04 |
 | Model Inference | Raihan | REQ-01, NFR-01 |
 | Ingestion Pipeline (GPS, privacy, run control) | Sahil, Advait | REQ-02, REQ-03, REQ-04, REQ-12, REQ-13, NFR-05, NFR-07, NFR-11 |
 | PostgreSQL/PostGIS Database | Raihan | REQ-05, REQ-06, NFR-10 |
-| Backend API and Authentication | Raihan, Sahil | REQ-07, REQ-08, REQ-09, REQ-10, REQ-16, REQ-17, NFR-02, NFR-03, NFR-06 |
+| Backend API, Authentication and authorization | Raihan, Sahil | REQ-07, REQ-08, REQ-09, REQ-10, REQ-16, REQ-17, NFR-02, NFR-03, NFR-06 |
 | Current Infrastructure Map | Sahil | REQ-11, NFR-08, NFR-09 |
 
 **Not tested this cycle, with reasons:**

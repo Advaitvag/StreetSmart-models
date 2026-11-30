@@ -11,6 +11,8 @@
 
 ---
 
+> **Reconciliation note (2026-11-30).** Current task owners are in the [Task List](Task_List_and_Project_Plan.md). Where an owner in this document differs, the Task List applies.
+
 # 1. Header, Conventions, and D2 Overview
 
 ## 1.1 Project goal
@@ -495,6 +497,8 @@ D2 keeps D1's four tables and diagram unchanged: `VIDEO_RUN`, `POTHOLE`, `DETECT
 
 ## 2.9 Component: Backend API
 
+> **Reconciliation note (2026-11-30).** `POST /api/v1/runs`, `POST /api/v1/detections`, `PATCH /api/v1/runs/{id}`, and the `operator` role (this section and §2.10) are withdrawn from this release (Requirements W-05, [Technical Specification](Technical_Specification.md) §3.2). They are kept below as design history.
+
 ### Data model
 
 The API sends and receives purpose-built request/response shapes, never raw database rows: `CreateRunRequest/Response`, `CreateDetectionRequest/Response`, `PotholeFeature`, `PotholeDetail`, and `ProblemDetails` (the error format). Responses never include database connection details, stack traces, secrets, or unlocated coordinates.
@@ -753,6 +757,8 @@ All four categories (boundary values, timing and concurrency, bad or missing inp
 # 4. Requirements Traceability Table
 
 ## 4.1 Requirements to design elements
+
+> **Reconciliation note (2026-11-30).** This section keeps the D2 requirement IDs. The current IDs are in the [Requirements Document](Requirements_Document.md) §6.1: NFR-SEC-01 is NFR-06, NFR-PRIV-01 is NFR-07, NFR-PERF-01 is NFR-03, NFR-REL-01 is NFR-10 and NFR-11, NFR-ACC-01 is NFR-09, NFR-MAINT-01 is NFR-12. AC-01.1 is REQ-01, REQ-02, NFR-01, and NFR-05, AC-01.2 is REQ-03, AC-02.1 is REQ-09 and NFR-02, AC-02.2 is REQ-10 and NFR-02. The current matrix is in the [Technical Specification](Technical_Specification.md) §6.
 
 The `NFR-*` IDs are introduced in D2; each names its source in D0, the constraints essay, or a user story.
 

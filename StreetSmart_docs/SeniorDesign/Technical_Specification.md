@@ -27,6 +27,8 @@ tags:
 | ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | 0.9     | 2026-10-29 | First full draft. Consolidates D0, D1, D2 (Draft 1.3 plus peer-review actions), and the Week 8 plan. Traces to Requirements Document v0.9.                                                                                                                                                                                                                                                                                                                                                                     | Raihan Rafeek |
 | 0.9     | 2026-10-29 | Design changes since the Week 7 review, with reasons: (a) the write endpoints `POST /api/v1/detections` and `PATCH /api/v1/runs/{id}` are removed from §3.2 and I7 is the only write path (PR-12, still listed in D1 §5.1 and D2 §2.9, which must be updated), (b) the Backend API and Go inference worker supersede D0's FastAPI and `asyncpg` wording (D1 §6.2 chose Go and Gin), (c) static hosting follows D1 §6.3 (Vercel or GitHub Pages), not D0's NGINX, (d) Authentication is owned by Sahil (PR-10). | Raihan Rafeek |
+| 0.9 | 2026-11-10 | Test case IDs in §6 changed from TC-01 to TC-35 to the TC-NN.N format of the Test Plan v1.0, so each Must requirement has at least three cases. TC-14.1, TC-15.1 and TC-29.1 are reserved for Could requirements. (Applied to the repository on 2026-11-30.) | Raihan Rafeek |
+| 0.9 | 2026-11-30 | Reconciliation for the final design report: component names in §6 aligned with D2, and the D2 shared components named in §2. No requirement, interface, or design decision changed. | Raihan Rafeek |
 
 # 2. Architecture Summary
 
@@ -43,6 +45,8 @@ The **Backend API** (Raihan, Go with Gin) reads from the database and serves Geo
 **Deployment model:** Processing is batch, not real time (D0 Decision 1). The inference worker and ingestion pipeline run in one Docker container on a workstation or low-cost server and talk over a local Unix socket (I6). The Backend API runs in its own Docker container. The database and image bucket are hosted by Supabase. The React app is built to static files and hosted on a free static host. GitHub Actions builds and tests images on each pull request. 
 
 **Data flow:** video and GPS → detections → located, redacted records → database → API → map or city export. A detection with no GPS location stops at the pipeline and is never stored (REQ-03).
+
+**Shared components (D2 §2.10 to §2.12 and §1.4 #11):** Authentication and authorization, Configuration and secrets, Structured logging and correlation, and Notifications (design section pending, T15).
 
 # 3. Interfaces and Data Formats
 
@@ -131,47 +135,47 @@ Interface IDs are based on the initial design from D0 with some revisions in D2 
 
 # 6. Traceability Matrix
 
-Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementation or training has started, **Planned** = design detail still to be written. Test IDs are provisional until the Week 10 test plan confirms them. No row is ORPHANED.
+Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementation or training has started, **Planned** = design detail still to be written. Test IDs are confirmed by the [Test Plan](Test_Plan.md) v1.0 (Week 10). IDs marked reserved have no case written yet, so REQ-14, REQ-15, and NFR-12 have a design element but no test case.
 
 | Req ID | Description | Design Component (D0/D1/D2)                                                      | Status | Test Case |
 | ------ | ----------- | --------------------------- | ------ | --------- |
-| REQ-01 | Detect potholes, keep confidence ≥ 0.70 | Model Inference, `DetectionFilter` (D0 I4, I6, D2 §2.5, E-10)                    | In progress | TC-01 |
-| REQ-02 | Interpolate GPS location within 2 s | Ingestion Pipeline, `GpsSynchronizer` (D0 I5, D2 §1.4 #3, §2.6)                  | Designed | TC-02 |
-| REQ-03 | Flag `LOCATION_UNRESOLVED`, log in 3 s, never store | Ingestion Pipeline (D0 I5, D1 §3.2, D2 §2.6, E-17)                               | Designed | TC-03 |
-| REQ-04 | Blur faces and plates before upload | Ingestion privacy step (D0 Decision 5, D2 §2.6, E-15, E-20, D1 `EVIDENCE_IMAGE`) | Designed | TC-04 |
-| REQ-05 | Merge within 5.0 m, `NEEDS_REVIEW` when ambiguous | Database `RecordDetection` (D1 §3.2, D2 §2.8, E-21)                              | Designed | TC-05 |
-| REQ-06 | Aggregated confidence formula | `internal/scoring` (D1 §3.1, D2 §2.8)                                            | Designed | TC-06 |
-| REQ-07 | Map query endpoint | Backend API (D0 I8, I9, D1 §5.1, D2 §2.9)                                        | Designed | TC-07 |
-| REQ-08 | Pothole detail endpoint | Backend API (D1 §5.1, D2 §2.9)                                                   | Designed | TC-08 |
-| REQ-09 | GeoJSON export | Backend API (D0 I10, Decision 4, D2 §2.9)                                        | Designed | TC-09 |
-| REQ-10 | Reject invalid query with 400 | `SpatialQueryValidator`, `ProblemDetails` (D2 §2.9, E-25, E-26)                  | Designed | TC-10 |
-| REQ-11 | Map display, clusters, filters, record panel | Current Infrastructure Map (D0 I9, D2 §2.7)                                      | Designed | TC-11 |
-| REQ-12 | Run lifecycle and resume | `RunController` (D2 Fig. 2.2, §2.6, E-12, PR-11)                                 | Designed | TC-12 |
-| REQ-13 | Reject runs whose clocks do not overlap | Ingestion Pipeline clock check (D2 §1.4 #3, PR-03, extends `GpsSynchronizer`)    | Planned | TC-13 |
-| REQ-14 | One alert per failed run | Notifications (D2 §1.4 #11, E-46 to E-49, T15)                                   | Planned | TC-14 |
-| REQ-15 | Unresolved list in run summary | Ingestion unresolved list (D2 §2.6, PR-09)                                       | Planned | TC-15 |
-| REQ-16 | Log each export | Backend API, logging (D2 §2.9, §2.12)                                            | Designed | TC-16 |
-| REQ-17 | Signed, expiring image URLs | Backend API, Supabase Storage (D1 §5.3, D2 §2.9)                                 | Designed | TC-17 |
-| NFR-01 | 60 min of video in 1,200 s | Model Inference and Ingestion (D0 §5, D2 §2.5, budget in T10)                    | Designed | TC-18 |
-| NFR-02 | Export 500 in 5.0 s, reject in 1.0 s | Backend API, GiST index (D1 §2.4, D2 §2.9)                                       | Designed | TC-19 |
-| NFR-03 | Viewport query in 2.0 s | API, request-sequence control (D0 §5, D2 §2.7, E-35)                             | Designed | TC-20 |
-| NFR-04 | Held-out mAP@0.5 > 0.75 | Model Training and Storage (D2 §2.3, §2.4, E-51)                                 | In progress | TC-21 |
-| NFR-05 | Median location error ≤ 5 m | `GpsSynchronizer`, forward projection (D2 PR-02, T14)                            | Planned | TC-22 |
-| NFR-06 | Authenticated, role-checked endpoints | `AuthenticateAndAuthorize` (D2 §2.10, E-30 to E-33)                              | Designed | TC-23 |
-| NFR-07 | Redaction ≥ 95% find rate, none skipped | Privacy step, log sanitizer (D2 §2.6, §2.12, E-44)                               | Designed | TC-24 |
-| NFR-08 | 4 of 5 users complete task in 60 s | Current Infrastructure Map (D2 §2.7)                                             | Planned | TC-25 |
-| NFR-09 | WCAG 2.1 AA, keyboard, not color alone | Current Infrastructure Map (D0 §6, D2 §2.7 steps 7, 8)                           | Designed | TC-26 |
-| NFR-10 | No duplicate detections or potholes | Unique key, area lock, transaction (D1 §3.1, D2 §2.8, E-18, E-19, E-22)          | Designed | TC-27 |
-| NFR-11 | No record lost in a database outage | Local buffer and replay (D0 I7, D2 §2.6 step 8, E-24)                            | Designed | TC-28 |
-| NFR-12 | Versioned API paths | `/api/v1` prefix (D1 §5.4, D2 §2.13)                                             | Designed | TC-29 |
-| CON-01 | Economic | Batch design (D0 Decision 1), sampling setting (D2 §2.11)                        | Designed | TC-30 |
-| CON-02 | Security | Auth and privacy design (D0 Decision 5, D2 §2.10, §2.6)                          | Designed | TC-31 |
-| CON-03 | Ethical | Confidence and matching (D1 §3.1, §3.2)                                          | Designed | TC-32 |
-| CON-04 | Professional | Build-versus-reuse table (D1 §4)                                                 | Designed | TC-33 |
-| CON-05 | Coverage/cost trade-off | Sampling rate setting (D2 §2.5, §2.11, T10)                                      | Planned | TC-34 |
-| CON-06 | Hosting | Docker and Supabase (D1 §6.5, D0 §6)                                             | Designed | TC-35 |
+| REQ-01 | Detect potholes, keep confidence ≥ 0.70 | Model Inference, `DetectionFilter` (D0 I4, I6, D2 §2.5, E-10) | In progress | TC-01.1 to TC-01.3 |
+| REQ-02 | Interpolate GPS location within 2 s | Ingestion Pipeline, `GpsSynchronizer` (D0 I5, D2 §1.4 #3, §2.6) | Designed | TC-02.1 to TC-02.3 |
+| REQ-03 | Flag `LOCATION_UNRESOLVED`, log in 3 s, never store | Ingestion Pipeline (D0 I5, D1 §3.2, D2 §2.6, E-17) | Designed | TC-03.1 to TC-03.3 |
+| REQ-04 | Blur faces and plates before upload | Ingestion Pipeline privacy step (D0 Decision 5, D2 §2.6, E-15, E-20, D1 `EVIDENCE_IMAGE`) | Designed | TC-04.1 to TC-04.3 |
+| REQ-05 | Merge within 5.0 m, `NEEDS_REVIEW` when ambiguous | PostgreSQL/PostGIS Database, `RecordDetection` (D1 §3.2, D2 §2.8, E-21) | Designed | TC-05.1 to TC-05.4 |
+| REQ-06 | Aggregated confidence formula | PostgreSQL/PostGIS Database, `internal/scoring` (D1 §3.1, D2 §2.8) | Designed | TC-06.1 |
+| REQ-07 | Map query endpoint | Backend API (D0 I8, I9, D1 §5.1, D2 §2.9) | Designed | TC-07.1 to TC-07.3 |
+| REQ-08 | Pothole detail endpoint | Backend API (D1 §5.1, D2 §2.9) | Designed | TC-08.1 |
+| REQ-09 | GeoJSON export | Backend API (D0 I10, Decision 4, D2 §2.9) | Designed | TC-09.1 to TC-09.3 |
+| REQ-10 | Reject invalid query with 400 | Backend API, `SpatialQueryValidator`, `ProblemDetails` (D2 §2.9, E-25, E-26) | Designed | TC-10.1 to TC-10.3 |
+| REQ-11 | Map display, clusters, filters, record panel | Current Infrastructure Map (D0 I9, D2 §2.7) | Designed | TC-11.1 |
+| REQ-12 | Run lifecycle and resume | Ingestion Pipeline, `RunController` (D2 Fig. 2.2, §2.6, E-12, PR-11) | Designed | TC-12.1 |
+| REQ-13 | Reject runs whose clocks do not overlap | Ingestion Pipeline clock check (D2 §1.4 #3, PR-03, extends `GpsSynchronizer`) | Planned | TC-13.1 |
+| REQ-14 | One alert per failed run | Notifications (D2 §1.4 #11, E-46 to E-49, T15) | Planned | TC-14.1 (reserved) |
+| REQ-15 | Unresolved list in run summary | Ingestion Pipeline unresolved list (D2 §2.6, PR-09) | Planned | TC-15.1 (reserved) |
+| REQ-16 | Log each export | Backend API, Structured logging and correlation (D2 §2.9, §2.12) | Designed | TC-16.1 |
+| REQ-17 | Signed, expiring image URLs | Backend API, Supabase Storage (D1 §5.3, D2 §2.9) | Designed | TC-17.1 |
+| NFR-01 | 60 min of video in 1,200 s | Model Inference and Ingestion Pipeline (D0 §5, D2 §2.5, budget in T10) | Designed | TC-18.1 to TC-18.3 |
+| NFR-02 | Export 500 in 5.0 s, reject in 1.0 s | Backend API, GiST index (D1 §2.4, D2 §2.9) | Designed | TC-19.1 to TC-19.3 |
+| NFR-03 | Viewport query in 2.0 s | Backend API and Current Infrastructure Map, request-sequence control (D0 §5, D2 §2.7, E-35) | Designed | TC-20.1 |
+| NFR-04 | Held-out mAP@0.5 > 0.75 | Model Training and Trained Model Storage (D2 §2.3, §2.4, E-51) | In progress | TC-21.1 to TC-21.3 |
+| NFR-05 | Median location error ≤ 5 m | Ingestion Pipeline, `GpsSynchronizer`, forward projection (D2 §6 PR-02, T14) | Planned | TC-22.1 |
+| NFR-06 | Authenticated, role-checked endpoints | Authentication and authorization, `AuthenticateAndAuthorize` (D2 §2.10, E-30 to E-33) | Designed | TC-23.1 to TC-23.5 |
+| NFR-07 | Redaction ≥ 95% find rate, none skipped | Ingestion Pipeline privacy step, Structured logging and correlation log sanitizer (D2 §2.6, §2.12, E-44) | Designed | TC-24.1 to TC-24.3 |
+| NFR-08 | 4 of 5 users complete task in 60 s | Current Infrastructure Map (D2 §2.7) | Planned | TC-25.1 |
+| NFR-09 | WCAG 2.1 AA, keyboard, not color alone | Current Infrastructure Map (D0 §6, D2 §2.7 steps 7, 8) | Designed | TC-26.1 |
+| NFR-10 | No duplicate detections or potholes | PostgreSQL/PostGIS Database: unique key, area lock, transaction (D1 §3.1, D2 §2.8, E-18, E-19, E-22) | Designed | TC-27.1 to TC-27.3 |
+| NFR-11 | No record lost in a database outage | Ingestion Pipeline local buffer and replay (D0 I7, D2 §2.6 step 8, E-24) | Designed | TC-28.1 |
+| NFR-12 | Versioned API paths | Backend API, `/api/v1` prefix (D1 §5.4, D2 §2.13) | Designed | TC-29.1 (reserved) |
+| CON-01 | Economic | Model Inference sampling setting, batch design (D0 Decision 1, D2 §2.11) | Designed | TC-30.1 |
+| CON-02 | Security | Authentication and authorization, Ingestion Pipeline privacy step (D0 Decision 5, D2 §2.10, §2.6) | Designed | TC-31.1 |
+| CON-03 | Ethical | PostgreSQL/PostGIS Database, confidence and matching (D1 §3.1, §3.2) | Designed | TC-32.1 |
+| CON-04 | Professional | All components, build-versus-reuse table (D1 §4) | Designed | TC-33.1 |
+| CON-05 | Coverage/cost trade-off | Model Inference, Configuration and secrets: sampling rate setting (D2 §2.5, §2.11, T10) | Planned | TC-34.1 |
+| CON-06 | Hosting | Backend API, Model Inference, and PostgreSQL/PostGIS Database on Docker and Supabase (D1 §6.5, D0 §6) | Designed | TC-35.1 |
 
-CON rows are verified by inspection of the named design element, their TC entries are checklist items in the Week 10 plan.
+CON rows are verified by inspection of the named design element, their TC entries are checklist items in the Test Plan.
 
 # 7. Advisor Review
 

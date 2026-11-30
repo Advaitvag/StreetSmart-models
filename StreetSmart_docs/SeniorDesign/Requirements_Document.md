@@ -35,7 +35,7 @@ IDs are stable and never reused. A dropped requirement is marked **withdrawn** a
 
 **In scope (this release).** A batch prototype. Recorded dashcam video (1080p MP4/H.264) and a matching NMEA GPS track go in. Potholes are detected with an ONNX model, given GPS coordinates, and stored with redacted evidence images in PostgreSQL/PostGIS. City staff view them on a web map. City GIS systems pull them through an authenticated RFC 7946 GeoJSON export. Architecture: [D0 Block Diagram](Design_Diagrams/D0_Block_Diagram.svg).
 
-**Out of scope.** See the Won't list (§8). StreetSmart is a proof of concept, not a production work-order system (D2 §1.1).
+**Out of scope.** See the Won't list (§7). StreetSmart is a proof of concept, not a production work-order system (D2 §1.1).
 
 # 3. Stakeholders and User Goals (Week 4)
 
