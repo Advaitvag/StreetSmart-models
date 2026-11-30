@@ -467,7 +467,7 @@ Commits on `main` up to `ab9a0a8` (Nov 28), excluding merges:
 | Member | Commits | First to last | Timed sessions on record | Design notebook |
 | --- | --- | --- | --- | --- |
 | Advait Vagerwal | 35 | Sep 2 to Nov 28 | 4.5 h | Not yet in the repository |
-| Raihan Rafeek | 29 | Sep 16 to Nov 25 | 4.5 h | [rafeek_notebook.md](notebooks/rafeek_notebook.md) (hours not yet entered) |
+| Raihan Rafeek | 29 | Sep 16 to Nov 25 | 4.5 h | [rafeek_notebook.md](notebooks/rafeek_notebook.md): 45 h, Weeks 1 to 14, reconstructed |
 | Sahil Thakare | 4 | Oct 30 to Nov 26 | 4.5 h | Not yet in the repository |
 
 Timed sessions, all three members present: Nov 16 advisor meeting (0.5 h) and rehearsals on Nov 17 (1.25 h) and Nov 18 (1.25 h and 1.5 h). Monday meetings are not included because attendance and length were not recorded.
