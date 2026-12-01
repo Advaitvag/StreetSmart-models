@@ -1,0 +1,12 @@
+# Self-Assessment Essay: Raihan Rafeek
+
+**Project:** StreetSmart · **Course:** CS 5001, Fall 2026
+*Written Nov 30, 2026.*
+
+I came into StreetSmart as a senior Computer Science student interested in software engineering, AI and machine learning, and systems design. My background included internships building APIs and agent features at Benchmark Gensuite, developing machine learning models at Exelixi AI, and working on safety-critical software with Ruby on Rails and PostgreSQL at Idaho National Laboratory.
+
+This semester I moved from finding a team and getting hold of our advisor to the team contract, user stories, and our early choice of a Go backend with an ONNX model. I drafted the D0, D1, and D2 design documents and built the backend prototype, from the Gin server and model export script to end-to-end ONNX inference on a test image. I then worked on the task list, requirements, technical specification, and test plan, prepared architecture options to show our advisor, and, after our change to edge inference, worked on the hardware parts list and procurement links. Our split of work and collaboration worked well: we focused on our areas of expertise and were always willing to help each other out. Our communication with our advisor has been good, although advisor availability was my most frequent blocker.
+
+A big part of my growth this semester has been on the hardware and electronics side. I was not familiar with it at all and had to learn about it quickly to accommodate our new design, which is something I am proud of. I am also proud of the decision to use Go and Gin for the backend. I thought I would regret it, but its efficiency makes it a great fit for our intended product. The decision I would make differently is server-side inference, which we dropped in favor of our edge inference design. I wish I had spent more time thinking about alternatives instead of going with what I already knew. As a team, we could also have had more discussions early on rather than jumping straight into code, which would have helped our timeline with the late architecture change.
+
+The part of the design I am least certain about is the GIS side, especially geotagging. We are familiar with machine learning models, inference, and server-side compute, but we have not started on this yet, and it may need more work than we expect. I will spend some time over winter break learning more about it to avoid unexpected problems. Another possible blocker is parts arriving too late for us to build on time.

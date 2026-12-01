@@ -398,7 +398,7 @@ The deck reports a best score of 0.81 mAP@0.5 (see [§4.4](#44-readiness-for-spr
 | Member | Essay |
 | --- | --- |
 | Advait Vagerwal | Not yet in the repository |
-| Raihan Rafeek | Not yet in the repository |
+| Raihan Rafeek | [Self-assessment essay](StreetSmart_docs/SeniorDesign/rafeek_self_assessment.md) |
 | Sahil Thakare | Not yet in the repository |
 
 ---
