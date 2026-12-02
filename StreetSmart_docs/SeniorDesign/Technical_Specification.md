@@ -29,6 +29,7 @@ tags:
 | 0.9     | 2026-10-29 | Design changes since the Week 7 review, with reasons: (a) the write endpoints `POST /api/v1/detections` and `PATCH /api/v1/runs/{id}` are removed from §3.2 and I7 is the only write path (PR-12, still listed in D1 §5.1 and D2 §2.9, which must be updated), (b) the Backend API and Go inference worker supersede D0's FastAPI and `asyncpg` wording (D1 §6.2 chose Go and Gin), (c) static hosting follows D1 §6.3 (Vercel or GitHub Pages), not D0's NGINX, (d) Authentication is owned by Sahil (PR-10). | Raihan Rafeek |
 | 0.9 | 2026-11-10 | Test case IDs in §6 changed from TC-01 to TC-35 to the TC-NN.N format of the Test Plan v1.0, so each Must requirement has at least three cases. TC-14.1, TC-15.1 and TC-29.1 are reserved for Could requirements. (Applied to the repository on 2026-11-30.) | Raihan Rafeek |
 | 0.9 | 2026-11-30 | Reconciliation for the final design report: component names in §6 aligned with D2, and the D2 shared components named in §2. No requirement, interface, or design decision changed. | Raihan Rafeek |
+| 0.9 | 2026-12-02 | §6: the reserved test IDs now have cases in the Test Plan v1.1 (TC-14.1 for REQ-14, TC-15.1 for REQ-15, TC-29.1 for NFR-12), so every requirement and constraint traces to at least one test case. No requirement, interface, or design decision changed. | Advait Vagerwal |
 
 # 2. Architecture Summary
 
@@ -135,7 +136,7 @@ Interface IDs are based on the initial design from D0 with some revisions in D2 
 
 # 6. Traceability Matrix
 
-Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementation or training has started, **Planned** = design detail still to be written. Test IDs are confirmed by the [Test Plan](Test_Plan.md) v1.0 (Week 10). IDs marked reserved have no case written yet, so REQ-14, REQ-15, and NFR-12 have a design element but no test case.
+Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementation or training has started, **Planned** = design detail still to be written. Test IDs are confirmed by the [Test Plan](Test_Plan.md) v1.1 (Dec 2). Every row has a design element and at least one test case.
 
 | Req ID | Description | Design Component (D0/D1/D2)                                                      | Status | Test Case |
 | ------ | ----------- | --------------------------- | ------ | --------- |
@@ -152,8 +153,8 @@ Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementat
 | REQ-11 | Map display, clusters, filters, record panel | Current Infrastructure Map (D0 I9, D2 §2.7) | Designed | TC-11.1 |
 | REQ-12 | Run lifecycle and resume | Ingestion Pipeline, `RunController` (D2 Fig. 2.2, §2.6, E-12, PR-11) | Designed | TC-12.1 |
 | REQ-13 | Reject runs whose clocks do not overlap | Ingestion Pipeline clock check (D2 §1.4 #3, PR-03, extends `GpsSynchronizer`) | Planned | TC-13.1 |
-| REQ-14 | One alert per failed run | Notifications (D2 §1.4 #11, E-46 to E-49, T15) | Planned | TC-14.1 (reserved) |
-| REQ-15 | Unresolved list in run summary | Ingestion Pipeline unresolved list (D2 §2.6, PR-09) | Planned | TC-15.1 (reserved) |
+| REQ-14 | One alert per failed run | Notifications (D2 §1.4 #11, E-46 to E-49, T15) | Planned | TC-14.1 |
+| REQ-15 | Unresolved list in run summary | Ingestion Pipeline unresolved list (D2 §2.6, PR-09) | Planned | TC-15.1 |
 | REQ-16 | Log each export | Backend API, Structured logging and correlation (D2 §2.9, §2.12) | Designed | TC-16.1 |
 | REQ-17 | Signed, expiring image URLs | Backend API, Supabase Storage (D1 §5.3, D2 §2.9) | Designed | TC-17.1 |
 | NFR-01 | 60 min of video in 1,200 s | Model Inference and Ingestion Pipeline (D0 §5, D2 §2.5, budget in T10) | Designed | TC-18.1 to TC-18.3 |
@@ -167,7 +168,7 @@ Status: **Designed** = specified in D0, D1, or D2, **In progress** = implementat
 | NFR-09 | WCAG 2.1 AA, keyboard, not color alone | Current Infrastructure Map (D0 §6, D2 §2.7 steps 7, 8) | Designed | TC-26.1 |
 | NFR-10 | No duplicate detections or potholes | PostgreSQL/PostGIS Database: unique key, area lock, transaction (D1 §3.1, D2 §2.8, E-18, E-19, E-22) | Designed | TC-27.1 to TC-27.3 |
 | NFR-11 | No record lost in a database outage | Ingestion Pipeline local buffer and replay (D0 I7, D2 §2.6 step 8, E-24) | Designed | TC-28.1 |
-| NFR-12 | Versioned API paths | Backend API, `/api/v1` prefix (D1 §5.4, D2 §2.13) | Designed | TC-29.1 (reserved) |
+| NFR-12 | Versioned API paths | Backend API, `/api/v1` prefix (D1 §5.4, D2 §2.13) | Designed | TC-29.1 |
 | CON-01 | Economic | Model Inference sampling setting, batch design (D0 Decision 1, D2 §2.11) | Designed | TC-30.1 |
 | CON-02 | Security | Authentication and authorization, Ingestion Pipeline privacy step (D0 Decision 5, D2 §2.10, §2.6) | Designed | TC-31.1 |
 | CON-03 | Ethical | PostgreSQL/PostGIS Database, confidence and matching (D1 §3.1, §3.2) | Designed | TC-32.1 |

@@ -1,7 +1,7 @@
 ---
 type: deliverable
-date: 2026-11-10
-version: "1.0"
+date: 2026-12-02
+version: "1.1"
 aliases:
   - Test Plan
   - Assignment 10
@@ -11,27 +11,28 @@ tags:
 ---
 # StreetSmart: Test Plan
 
-**Team Members:** Advait Vagerwal, Sahil Thakare, Raihan Rafeek | **Course:** CS 5001 | **Advisor:** Eric Jamison | **Prepared by:** Raihan Rafeek
-**Version:** 1.0 (Nov 10, 2026) | **Traces to:** [Requirements Document](Requirements_Document.md) v0.9 and [Technical Specification](Technical_Specification.md) v0.9
-**Change log:** 0.9 (2026-11-10) First draft. Test IDs change from TC-01 style to TC-01.1 style so each Must has three cases. 1.0 (2026-11-10) Environment pinned. Compound cases split (TC-05.4, TC-23.3 to 23.5, TC-30.1 to 35.1). Fail conditions and review rules added. Technical Specification matrix and version log updated to match. Component names in §1 aligned with D2 on 2026-11-30; no test case changed.
+**Team Members:** Advait Vagerwal, Sahil Thakare, Raihan Rafeek | **Course:** CS 5001 | **Advisor:** Eric Jamison | **Prepared by:** Raihan Rafeek (v1.1 cases: Advait Vagerwal)
+**Version:** 1.1 (Dec 2, 2026) | **Traces to:** [Requirements Document](Requirements_Document.md) v0.9 and [Technical Specification](Technical_Specification.md) v0.9
+**Change log:** 0.9 (2026-11-10) First draft. Test IDs change from TC-01 style to TC-01.1 style so each Must has three cases. 1.0 (2026-11-10) Environment pinned. Compound cases split (TC-05.4, TC-23.3 to 23.5, TC-30.1 to 35.1). Fail conditions and review rules added. Technical Specification matrix and version log updated to match. Component names in §1 aligned with D2 on 2026-11-30; no test case changed. 1.1 (2026-12-02) Cases written for the three reserved IDs: TC-14.1 (REQ-14), TC-15.1 (REQ-15) and TC-29.1 (NFR-12), so every requirement and constraint has at least one case. Scope, layer counts and schedule updated to match.
 
 # 1. Scope
 
-All 14 Musts and the Shoulds in the Technical Specification matrix are tested this cycle. Each owner writes the cases for their component.
+All 14 Musts and the Shoulds in the Technical Specification matrix are tested this cycle. The 3 Coulds also have cases, which run if their component is built this release. Each owner writes the cases for their component.
 
 | Component | Owner | Requirements tested |
 | --- | --- | --- |
 | Model Training and Trained Model Storage | Advait | NFR-04 |
 | Model Inference | Raihan | REQ-01, NFR-01 |
-| Ingestion Pipeline (GPS, privacy, run control) | Sahil, Advait | REQ-02, REQ-03, REQ-04, REQ-12, REQ-13, NFR-05, NFR-07, NFR-11 |
+| Ingestion Pipeline (GPS, privacy, run control, unresolved list) | Sahil, Advait | REQ-02, REQ-03, REQ-04, REQ-12, REQ-13, REQ-15, NFR-05, NFR-07, NFR-11 |
 | PostgreSQL/PostGIS Database | Raihan | REQ-05, REQ-06, NFR-10 |
-| Backend API, Authentication and authorization | Raihan, Sahil | REQ-07, REQ-08, REQ-09, REQ-10, REQ-16, REQ-17, NFR-02, NFR-03, NFR-06 |
+| Backend API, Authentication and authorization | Raihan, Sahil | REQ-07, REQ-08, REQ-09, REQ-10, REQ-16, REQ-17, NFR-02, NFR-03, NFR-06, NFR-12 |
+| Notifications | Raihan | REQ-14 |
 | Current Infrastructure Map | Sahil | REQ-11, NFR-08, NFR-09 |
 
 **Not tested this cycle, with reasons:**
 
 - W-01 to W-09 are Won't items (Requirements §7). A second pothole per frame is a known limitation (E-52). ONNX Runtime, OpenCV, PostGIS, Supabase, MapLibre and the identity provider are vendor tested.
-- REQ-14, REQ-15 and NFR-12 are Could items. Notifications has no D2 section (A-10) and the unresolved list has no lifecycle yet (T21). IDs TC-14.1, TC-15.1 and TC-29.1 are reserved.
+- REQ-14, REQ-15 and NFR-12 are Could items. Their cases (TC-14.1, TC-15.1 and TC-29.1) run only if the component is built this release. TC-14.1 follows the interim rule in D2 §1.4 #11 and may change when the Notifications section is written (A-10, PR-01). TC-15.1 may change when the unresolved list gets its lifecycle (T21, PR-09).
 - The 5.0 m, 2.0 m, 1.5 m and 5 m location values may change after T14 (A-04). Changes from the Oct 30 advisor review are pending in the Technical Specification (§7). Both may change this scope.
 
 # 2. Verification and Validation Strategy
@@ -41,10 +42,10 @@ All 14 Musts and the Shoulds in the Technical Specification matrix are tested th
 | Layer | Approx. count | Coverage focus |
 | --- | --- | --- |
 | Unit | 8 | Single rules with stubbed input: confidence cutoff, GPS interpolation, scoring formula, query validation, model gate |
-| Integration | 31 | Matching and duplicates, API endpoints, authentication, privacy failures, outage and resume |
+| Integration | 33 | Matching and duplicates, API endpoints, authentication, privacy failures, outage and resume, failure alerts, run summary |
 | System | 15 | Detector score, throughput, API timing, redaction rate, location error on real video |
 | Acceptance | 3 | Map demonstration, usability walkthrough, accessibility audit |
-| Inspection | 6 | CON-01 to CON-06 |
+| Inspection | 7 | CON-01 to CON-06, versioned API paths |
 
 | Part | Variable | Metric | Tolerance | Trials |
 | --- | --- | --- | --- | --- |
@@ -137,6 +138,9 @@ Every status starts as Not Run. Data sets D-1 to D-8 are in section 5. A stub is
 | TC-25.1 | Usability (NFR-08) | 1) Five first-time users find a pothole by status filter and open its image, timed, with no help | At least 4 of 5 within 60 s | Not Run |
 | TC-26.1 | Accessibility (NFR-09) | 1) Run axe. 2) Repeat the TC-25.1 task by keyboard only. 3) Check status cues | 0 critical or serious violations, task completed and no status by color alone | Not Run |
 | TC-28.1 | Database outage (NFR-11) | 1) Stop the database mid-run. 2) Restart it after the run ends. 3) Compare counts | 0 lost, 0 duplicates | Not Run |
+| TC-14.1 | One alert per failed run (REQ-14) | 1) Stub the model to fail so a D-2 run ends FAILED. 2) Have 4 workers raise the same failure event at once (E-47). 3) Make the chat or email channel time out on the first 2 delivery attempts (E-49). 4) Count alert log entries and delivered messages | 1 log entry and 1 delivered message for the run, sent on the third attempt. Fail: 0 or 2 or more alerts, or more than 3 retries | Not Run |
+| TC-15.1 | Unresolved list in run summary (REQ-15) | 1) Run the D-3 null-GPS video with 3 detections, as in TC-03.1. 2) Read the run summary. 3) Search the summary and the worker's unresolved list for image data | All 3 detections listed with run, frame index, frame time and confidence, and `locations_unresolved` is 3. 0 image bytes in either. Fail: a missing entry or any image data | Not Run |
+| TC-29.1 | Versioned API paths (NFR-12) | 1) List every route the Backend API registers. 2) Call `GET /potholes` without the prefix. 3) Compare the routes with the D1 §5.1 contract | Every route starts with `/api/v1`, the unprefixed call returns 404, and no breaking change under D1 §5.4 is served at `/api/v1`. Fail: any route without the prefix | Not Run |
 | TC-30.1 | CON-01 Economic | Inspect the batch design and the sampling setting | Both exist as described in the Technical Specification | Not Run |
 | TC-31.1 | CON-02 Security | Inspect auth middleware on every route and redaction before upload | Both exist | Not Run |
 | TC-32.1 | CON-03 Ethical | Inspect that confidence is stored and `NEEDS_REVIEW` exists | Both exist | Not Run |
@@ -190,10 +194,10 @@ Core flows and data integrity are tested first, so matching and duplicates are c
 | M3, Dec 4 | Privacy and clock check (TC-04.x, TC-24.x, TC-13.1) | Advait, Sahil | Bucket listing, live demo to advisor |
 | M4, Dec 18 | Throughput benchmark (TC-18.1) | Advait | Results, checked by Raihan |
 | M5, Jan 8 | Matching, duplicates, outage, resume (TC-05.x, TC-06.1, TC-27.x, TC-28.1, TC-12.1) | Raihan, Sahil | Integration run, checked by Advait |
-| M6, Jan 22 | API cases (TC-07.x, TC-08.1, TC-09.x, TC-10.x) | Raihan | Validator output, checked by Sahil |
-| M7, Feb 5 | Location accuracy (TC-22.1), map demo (TC-11.1) | Advait, Sahil | Error report, live demo |
+| M6, Jan 22 | API cases (TC-07.x, TC-08.1, TC-09.x, TC-10.x, TC-29.1) | Raihan | Validator output, checked by Sahil |
+| M7, Feb 5 | Location accuracy (TC-22.1), map demo (TC-11.1), failure alerts (TC-14.1, after T15) | Advait, Sahil, Raihan | Error report, live demo, alert log |
 | M8, Feb 19 | Security, logs, URLs, retrain gate (TC-23.x, TC-16.1, TC-17.1, TC-21.x) | Sahil, Advait | Negative test results, green CI |
-| M9, Mar 12 | Performance, usability, accessibility (TC-19.x, TC-20.1, TC-25.1, TC-26.1) | Raihan, Sahil | Test report, advisor review |
+| M9, Mar 12 | Performance, usability, accessibility (TC-19.x, TC-20.1, TC-25.1, TC-26.1), unresolved list (TC-15.1, after T21) | Raihan, Sahil, Advait | Test report, advisor review |
 | M10, Apr 2 | End-to-end run of all 14 Musts (TC-18.2, TC-24.3) and regression of 45 Must cases | Advait | T24 report reviewed by all |
 | M11, Apr 16 | Constraint inspections (TC-30.1 to 35.1), clean install from runbook | All | Advisor sign-off |
 

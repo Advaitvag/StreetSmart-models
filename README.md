@@ -56,6 +56,10 @@ On Oct 30 the advisor review favored **Design 1**, a dedicated unit in each vehi
 - **Redrawn block diagram:** slide 5 of the [final presentation](Presentation/StreetSmart_Presentation_Final.pptx).
 - **Options compared:** [System Design Diagrams](StreetSmart_docs/System%20Design%20Diagrams.md).
 
+![Design 1: on-device detection](StreetSmart_docs/SeniorDesign/Design_Diagrams/Design1_On_Device_Detection.svg)
+
+*Design 1 as taken to the Oct 30 review. The [bill of materials](StreetSmart_docs/Design_1_Hardware_BOM.md) is the current version: it adds video retention (a ±5 s clip around each detection, full video on request), human review before any 311 request, and Community Responder vehicles as the first fleet. Cellular is left out of the prototype.*
+
 The baseline documents have **not** been updated for the pivot. These items in them conflict with it:
 
 | Item | What the baseline says | With on-device detection |
@@ -70,7 +74,7 @@ The baseline documents have **not** been updated for the pivot. These items in t
 
 ## 3. User Stories and Design Diagrams
 
-**Source documents:** [User Stories and Use Cases](StreetSmart_docs/SeniorDesign/User_Stories.md) · [Requirements Document](StreetSmart_docs/SeniorDesign/Requirements_Document.md) (v0.9) · [Technical Specification](StreetSmart_docs/SeniorDesign/Technical_Specification.md) (v0.9) · [Test Plan](StreetSmart_docs/SeniorDesign/Test_Plan.md) (v1.0) · [D0](StreetSmart_docs/SeniorDesign/D0_High_Level_Design.md) · [D1](StreetSmart_docs/SeniorDesign/D1_Detailed_Design.md) · [D2](StreetSmart_docs/SeniorDesign/D2_Detailed_Design.md) (Draft 1.4)
+**Source documents:** [User Stories and Use Cases](StreetSmart_docs/SeniorDesign/User_Stories.md) · [Requirements Document](StreetSmart_docs/SeniorDesign/Requirements_Document.md) (v0.9) · [Technical Specification](StreetSmart_docs/SeniorDesign/Technical_Specification.md) (v0.9) · [Test Plan](StreetSmart_docs/SeniorDesign/Test_Plan.md) (v1.1) · [D0](StreetSmart_docs/SeniorDesign/D0_High_Level_Design.md) · [D1](StreetSmart_docs/SeniorDesign/D1_Detailed_Design.md) · [D2](StreetSmart_docs/SeniorDesign/D2_Detailed_Design.md) (Draft 1.4)
 
 ### 3.1 User stories
 
@@ -240,14 +244,14 @@ Owners follow the [Task List](StreetSmart_docs/SeniorDesign/Task_List_and_Projec
 
 ### 3.7 Traceability matrix
 
-Built from [Technical Specification §6](StreetSmart_docs/SeniorDesign/Technical_Specification.md#6-traceability-matrix) and the [Test Plan](StreetSmart_docs/SeniorDesign/Test_Plan.md#4-test-cases). Every test case has status **Not Run**.
+Built from [Technical Specification §6](StreetSmart_docs/SeniorDesign/Technical_Specification.md#6-traceability-matrix) and the [Test Plan](StreetSmart_docs/SeniorDesign/Test_Plan.md#4-test-cases) v1.1. Every test case has status **Not Run**. REQ-14, REQ-15, and NFR-12 are Could items; their cases run if the component is built this release ([Test Plan §1](StreetSmart_docs/SeniorDesign/Test_Plan.md#1-scope)).
 
 | Check | Result |
 | --- | --- |
 | Requirements, NFRs, and constraints with a design element | 35 of 35 |
-| IDs with at least one test case | 32 of 35 |
-| **Gaps (Could priority): no test case** | **REQ-14, REQ-15, NFR-12** |
-| Test cases traced to an ID | 63 of 63 |
+| IDs with at least one test case | 35 of 35 |
+| Test cases traced to an ID | 66 of 66 |
+| Orphans in either direction | None |
 
 | ID | Requirement | Priority | Design element | Test cases |
 | --- | --- | --- | --- | --- |
@@ -264,8 +268,8 @@ Built from [Technical Specification §6](StreetSmart_docs/SeniorDesign/Technical
 | REQ-11 | Map display, clusters, filters, record panel | Should | Current Infrastructure Map (D0 I9, D2 §2.7) | TC-11.1 |
 | REQ-12 | Run lifecycle and resume | Should | Ingestion Pipeline, `RunController` (D2 Fig. 2.2, §2.6, E-12, PR-11) | TC-12.1 |
 | REQ-13 | Reject runs whose clocks do not overlap | Should | Ingestion Pipeline clock check (D2 §1.4 #3, PR-03, extends `GpsSynchronizer`) | TC-13.1 |
-| REQ-14 | One alert per failed run | Could | Notifications (D2 §1.4 #11, E-46 to E-49, T15) | **None written** (TC-14.1 reserved) |
-| REQ-15 | Unresolved list in run summary | Could | Ingestion Pipeline unresolved list (D2 §2.6, PR-09) | **None written** (TC-15.1 reserved) |
+| REQ-14 | One alert per failed run | Could | Notifications (D2 §1.4 #11, E-46 to E-49, T15) | TC-14.1 |
+| REQ-15 | Unresolved list in run summary | Could | Ingestion Pipeline unresolved list (D2 §2.6, PR-09) | TC-15.1 |
 | REQ-16 | Log each export | Should | Backend API, Structured logging and correlation (D2 §2.9, §2.12) | TC-16.1 |
 | REQ-17 | Signed, expiring image URLs | Should | Backend API, Supabase Storage (D1 §5.3, D2 §2.9) | TC-17.1 |
 | NFR-01 | 60 min of video in 1,200 s | Must | Model Inference and Ingestion Pipeline (D0 §5, D2 §2.5, budget in T10) | TC-18.1 to TC-18.3 |
@@ -279,7 +283,7 @@ Built from [Technical Specification §6](StreetSmart_docs/SeniorDesign/Technical
 | NFR-09 | WCAG 2.1 AA, keyboard, not color alone | Should | Current Infrastructure Map (D0 §6, D2 §2.7 steps 7, 8) | TC-26.1 |
 | NFR-10 | No duplicate detections or potholes | Must | PostgreSQL/PostGIS Database: unique key, area lock, transaction (D1 §3.1, D2 §2.8, E-18, E-19, E-22) | TC-27.1 to TC-27.3 |
 | NFR-11 | No record lost in a database outage | Should | Ingestion Pipeline local buffer and replay (D0 I7, D2 §2.6 step 8, E-24) | TC-28.1 |
-| NFR-12 | Versioned API paths | Could | Backend API, `/api/v1` prefix (D1 §5.4, D2 §2.13) | **None written** (TC-29.1 reserved) |
+| NFR-12 | Versioned API paths | Could | Backend API, `/api/v1` prefix (D1 §5.4, D2 §2.13) | TC-29.1 |
 | CON-01 | Economic | Constraint | Model Inference sampling setting, batch design (D0 Decision 1, D2 §2.11) | TC-30.1 |
 | CON-02 | Security | Constraint | Authentication and authorization, Ingestion Pipeline privacy step (D0 Decision 5, D2 §2.10, §2.6) | TC-31.1 |
 | CON-03 | Ethical | Constraint | PostgreSQL/PostGIS Database, confidence and matching (D1 §3.1, §3.2) | TC-32.1 |
@@ -377,7 +381,7 @@ Planned hours are each member's share of task effort across all tasks, from the 
 | Professional | Machine learning, backend, database, and deployment work must fit two semesters, so proven technologies are preferred. | CON-04 |
 | Trade-off | Processing more frames improves coverage but raises compute and storage cost. | CON-05 |
 
-**Related:** [Ethics and Responsible-Use Statement](Ethics_Statement.md).
+**Related:** [Ethics and Responsible-Use Statement](Ethics_Statement.md), including each member's use of generative AI ([§5 AI-Use Disclosure](Ethics_Statement.md#5-ai-use-disclosure)).
 
 ---
 
@@ -397,7 +401,7 @@ The deck reports a best score of 0.81 mAP@0.5 (see [§4.4](#44-readiness-for-spr
 
 | Member | Essay |
 | --- | --- |
-| Advait Vagerwal | Not yet in the repository |
+| Advait Vagerwal | [Self-assessment essay](StreetSmart_docs/SeniorDesign/vagerwal_self_assessment.md) |
 | Raihan Rafeek | [Self-assessment essay](StreetSmart_docs/SeniorDesign/rafeek_self_assessment.md) |
 | Sahil Thakare | Not yet in the repository |
 
@@ -407,7 +411,7 @@ The deck reports a best score of 0.81 mAP@0.5 (see [§4.4](#44-readiness-for-spr
 
 | Member | Summary | Biography |
 | --- | --- | --- |
-| Advait Vagerwal | | Not yet in the repository |
+| Advait Vagerwal | Senior Computer Science student who leads model training and testing, the dataset pipeline, and the Design 1 hardware design for StreetSmart. | [Advait Vagerwal](vagerwal_professional_bio.md) |
 | Raihan Rafeek | Senior Computer Science student interested in software engineering, AI and machine learning, and systems design, with internships at Benchmark Gensuite, Exelixi AI, and Idaho National Laboratory. | [Raihan Rafeek](raihan_professional_bio.md) |
 | Sahil Thakare | | Not yet in the repository |
 
@@ -466,7 +470,7 @@ Commits on `main` up to `ab9a0a8` (Nov 28), excluding merges:
 
 | Member | Commits | First to last | Timed sessions on record | Design notebook |
 | --- | --- | --- | --- | --- |
-| Advait Vagerwal | 35 | Sep 2 to Nov 28 | 4.5 h | Not yet in the repository |
+| Advait Vagerwal | 35 | Sep 2 to Nov 28 | 4.5 h | [vagerwal_notebook.md](notebooks/vagerwal_notebook.md): 81 h, Weeks 1 to 14, reconstructed |
 | Raihan Rafeek | 29 | Sep 16 to Nov 25 | 4.5 h | [rafeek_notebook.md](notebooks/rafeek_notebook.md): 45 h, Weeks 1 to 14, reconstructed |
 | Sahil Thakare | 4 | Oct 30 to Nov 26 | 4.5 h | Not yet in the repository |
 
