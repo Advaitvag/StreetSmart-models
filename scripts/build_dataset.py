@@ -17,7 +17,10 @@ Expected layout under ``--sources-dir`` (default ``<repo-root>/datasets``)::
     Pothole-detection-Yolov8/{train,valid,test}/{images,labels}
     dataset/{train,valid,test}/            (images and .txt labels co-located)
     PData/{images,labels}/                 (polygon segmentation labels)
-    RDD_SPLIT/{train,val}/{images,labels}  (5 classes; class 3 == pothole)
+    RDD_SPLIT/{train,val,test}/{images,labels}
+        5 classes; class 4 == D40 pothole. RDD_SPLIT/data.yaml calls class 3
+        "D40_pothole", but class 3 holds road markings, crosswalks and manhole
+        covers (checked by eye, 2026-11-27). China_Drone (top-down) is skipped.
 
 Cincinnati 311 imagery is opt-in via ``--cincinnati`` and is NOT part of the
 published dataset.
@@ -97,11 +100,13 @@ class Builder:
     # -- ingest -------------------------------------------------------------
 
     def add_yolo_dir(self, source: str, img_dir: Path, lbl_dir: Path,
-                     cls_map: dict[int, int] | None = None) -> None:
+                     cls_map: dict[int, int] | None = None,
+                     skip_prefixes: tuple[str, ...] = ()) -> None:
         """Add a plain YOLO-format directory, optionally remapping classes.
 
         ``cls_map`` maps *kept* source class ids to output class ids; any class
-        not present as a key is dropped.
+        not present as a key is dropped. Label files whose stem starts with one
+        of ``skip_prefixes`` are ignored.
         """
         if not lbl_dir.is_dir() or not img_dir.is_dir():
             print(f"  {source}: skipped (missing {img_dir} or {lbl_dir})")
@@ -109,6 +114,8 @@ class Builder:
 
         pairs: list[tuple[Path, list[str], str]] = []
         for lbl_file in sorted(lbl_dir.glob("*.txt")):
+            if lbl_file.stem.startswith(skip_prefixes):
+                continue
             image = self._find_image(img_dir, lbl_file.stem)
             if image is None:
                 continue
@@ -285,10 +292,14 @@ def build(args: argparse.Namespace) -> int:
     b.add_segmentation_dir("PData", sources / "PData" / "images",
                            sources / "PData" / "labels")
 
-    # 7. RDD2022 — keep class 3 (D40 pothole), remap to 0
-    for split in ("train", "val"):
+    # 7. RDD2022 — keep class 4 (D40 pothole), remap to 0. NOT class 3: the
+    #    RDD_SPLIT data.yaml names it D40, but its boxes are lane markings,
+    #    crosswalks and manhole covers (Japan/India "other" annotations).
+    #    China_Drone is top-down imagery a windshield camera never sees.
+    for split in ("train", "val", "test"):
         base = sources / "RDD_SPLIT" / split
-        b.add_yolo_dir("RDD", base / "images", base / "labels", cls_map={3: 0})
+        b.add_yolo_dir("RDD", base / "images", base / "labels", cls_map={4: 0},
+                       skip_prefixes=("China_Drone",))
 
     # 8. Cincinnati (opt-in only)
     if args.cincinnati:

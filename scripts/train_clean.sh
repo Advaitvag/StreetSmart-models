@@ -33,7 +33,7 @@ set -uo pipefail
 
 REPO="${STREETSMART_REPO:-/home/ad/potholes}"
 PY="$REPO/.venv/bin/python"
-SPLIT="$REPO/datasets/clean_split"
+SPLIT="${STREETSMART_SPLIT:-$REPO/datasets/clean_split}" # e.g. $REPO/datasets/clean_split_v2
 DATA="$SPLIT/data.yaml"
 MODEL="${STREETSMART_MODEL:-yolo26m}"
 INIT="${STREETSMART_INIT:-pretrained}" # pretrained (COCO .pt) | scratch (.yaml)
@@ -75,6 +75,10 @@ record() { # <event start|end> <epoch> <prec> <rec> <mAP50> <mAP50-95> <elapsed_
 }
 
 if [[ ! -f "$DATA" ]]; then
+  [[ "$SPLIT" == "$REPO/datasets/clean_split" ]] || {
+    notify critical "clean training aborted" "$DATA missing (build it with scripts/build_clean_split.py --out)"
+    exit 1
+  }
   log "building leak-free split -> $SPLIT"
   "$PY" scripts/build_clean_split.py --repo-root "$REPO" | tee -a "$LOG" || {
     notify critical "clean training aborted" "scripts/build_clean_split.py failed"
@@ -104,9 +108,11 @@ PY
 
 delta() { awk -v a="$1" -v b="$2" 'BEGIN { if (a == "") print "n/a"; else printf "%+.4f", b - a }'; }
 
-# results.csv epochs are 1-based: the run is trained once the last row says EPOCHS
+# results.csv epochs are 1-based: the run is trained once the last row says EPOCHS,
+# or once Ultralytics returned normally (.trained), e.g. after a patience stop
 trained() {
   local m
+  [[ -f "$RUN_DIR/.trained" ]] && return 0
   m="$(read_metrics "$RUN_DIR/results.csv" || true)"
   [[ -n "$m" ]] && ((${m%% *} >= EPOCHS))
 }
@@ -217,14 +223,18 @@ try:
             name=e["STREETSMART_NAME"],
             exist_ok=True,
             pretrained=not scratch,
-            patience=0,   # train the full budget; best.pt is picked on the clean val
-            seed=0,
+            # default: train the full budget; best.pt is picked on the clean val.
+            # STREETSMART_HYP="patience=N" stops after N epochs without a val gain.
+            patience=hyp.pop("patience", 0),
+            seed=hyp.pop("seed", 0),
             fraction=float(e["STREETSMART_FRACTION"]),
             **hyp,
         )
 except KeyboardInterrupt as err:
     print(f"Stopped: {err}. Re-run the script to resume from {last}")
     raise SystemExit(130)
+# train() returned: all epochs done, or early-stopped by patience
+open(os.path.join(e["STREETSMART_RUNDIR"], ".trained"), "w").write("ok\n")
 PY
   rc=$?
 
@@ -293,6 +303,24 @@ if unseen.exists():
         out["test_unseen_by_night"][cmp_name] = score(e["STREETSMART_COMPARE"], unseen, "val",
                                                       f"unseen_{cmp_name}", cmp_imgsz)
         out["test_unseen_by_night"]["compare_imgsz"] = cmp_imgsz
+# per-source test scores (sources.csv is written by build_clean_split.py)
+src_csv = split / "sources.csv"
+if src_csv.exists():
+    import csv
+    from collections import defaultdict
+    by_src = defaultdict(list)
+    for r in csv.DictReader(open(src_csv)):
+        if r["split"] == "test":
+            by_src[r["source"]].append(str(split / "test" / "images" / r["image"]))
+    tmp = rundir / "eval_sources"
+    tmp.mkdir(exist_ok=True)
+    out["test_per_source"] = {}
+    for src, files in sorted(by_src.items()):
+        (tmp / f"{src}.txt").write_text("\n".join(files) + "\n")
+        (tmp / f"{src}.yaml").write_text(
+            f"path: {tmp}\ntrain: {src}.txt\nval: {src}.txt\nnc: 1\nnames:\n  0: pothole\n")
+        out["test_per_source"][src] = {"images": len(files),
+                                       **score(best, tmp / f"{src}.yaml", "val", f"src_{src}")}
 (rundir / "test_metrics.json").write_text(json.dumps(out, indent=2) + "\n")
 print(json.dumps(out, indent=2))
 PY

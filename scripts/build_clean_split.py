@@ -22,13 +22,18 @@ Groups are formed from:
 1. identical file contents (MD5),
 2. the same Roboflow original (filename before ``.rf.``),
 3. the same drive: BharatPotHole clips < 2 min apart, GoPro frames < 20
-   numbers apart, PothRGBD captures < 60 s apart,
+   numbers apart, PothRGBD captures < 60 s apart, RDD2022 images of one
+   country <= 5 numbers apart,
 4. near-duplicates: 256-bit dHash (flip-aware) Hamming distance <=
-   ``--near-dup`` (22 by default; random road pairs sit at >= 43).
+   ``--near-dup`` (22 by default; random road pairs sit at >= 43),
+5. optional extra pairs from ``--extra-dups`` (``scripts/find_near_dups.py``:
+   CNN-embedding neighbours, which also catch crops and recolours that dHash
+   misses).
 
 Exact duplicate files are kept once. Labels are rewritten as clean boxes
 (polygon lines -> boxes, coordinates clipped to [0, 1], degenerate boxes
-dropped); images are relative symlinks into the pool.
+dropped); images are relative symlinks into the pool. ``sources.csv`` lists
+each output image with its split and upstream source.
 
 Cincinnati 311 imagery is refused: the build aborts if any pool image is
 byte-identical to a file under ``--cincinnati-images`` or is named ``SR*``.
@@ -83,6 +88,7 @@ RF_RE = re.compile(r"^(.+?)\.rf\.[0-9a-f]+$")
 BHARAT_RE = re.compile(r"^(?:(\d{14})_\d+|signal-(\d{4}-\d\d-\d\d-\d{6})(?:_\d+)?)_frame_\d+")
 GOPRO_RE = re.compile(r"^G(\d{3})(\d{4})$")
 PDATA_RE = re.compile(r"^(\d{8}_\d{6})_color")
+RDD_RE = re.compile(r"^(Japan|India|Czech|Norway|United_States|China_MotorBike|China_Drone)_(\d+)$")
 
 
 def list_images(root: Path) -> list[Path]:
@@ -139,6 +145,7 @@ def family_keys(paths: list[Path], sources: list[str]) -> list[list[str]]:
     keys: list[list[str]] = [[] for _ in paths]
     drive_times: dict[str, list[tuple[float, int]]] = defaultdict(list)
     gopro: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    rdd: dict[str, list[tuple[int, int]]] = defaultdict(list)
 
     for i, (p, src) in enumerate(zip(paths, sources)):
         stem = stem_of(p)
@@ -155,11 +162,14 @@ def family_keys(paths: list[Path], sources: list[str]) -> list[list[str]]:
         elif m := PDATA_RE.match(stem):
             t = datetime.strptime(m.group(1), "%Y%m%d_%H%M%S")
             drive_times["pdata"].append((t.timestamp(), i))
+        elif src == "RDD" and (m := RDD_RE.match(stem)):
+            rdd[m.group(1)].append((int(m.group(2)), i))
 
     # (series, max gap): consecutive members closer than the gap share a run
     runs = [("bharat", drive_times["bharat"], 120),
             ("pdata", drive_times["pdata"], 60)]
     runs += [(f"gopro{seq}", members, 20) for seq, members in gopro.items()]
+    runs += [(f"rdd{country}", members, 5) for country, members in rdd.items()]
     for name, members, gap in runs:
         members.sort()
         run, prev = 0, None
@@ -304,6 +314,20 @@ def build(args: argparse.Namespace) -> int:
         for k in ks:
             uf.union(i, first.setdefault(k, i))
     near = near_dup_pairs(dh, dh, dhf, args.near_dup, same=True)
+    if args.extra_dups:
+        # pool path -> position in `paths` (exact duplicates map to the kept copy)
+        pos_of = {orig: n for n, orig in enumerate(idx)}
+        index = {str(images[i].resolve()): pos_of[keep[m]]
+                 for i, (_, m, _, _) in enumerate(fp)}
+        extra = json.loads(rel(args.extra_dups).read_text())["pairs"]
+        n_extra = 0
+        for a, b, *_ in extra:
+            ia, ib = index.get(str(rel(a).resolve())), index.get(str(rel(b).resolve()))
+            if ia is None or ib is None or ia == ib:
+                continue
+            near.append((min(ia, ib), max(ia, ib)))
+            n_extra += 1
+        print(f"extra near-duplicate pairs from {args.extra_dups}: {n_extra} of {len(extra)}")
     for i, j in near:
         uf.union(i, j)
     groups: dict[int, list[int]] = defaultdict(list)
@@ -412,6 +436,8 @@ def build(args: argparse.Namespace) -> int:
             dict(Counter(sources[i] for i in unseen)) if night_fp else None),
     }
     (out / "split_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out / "sources.csv").write_text("split,image,source\n" + "".join(
+        f"{s},{d.name},{src}\n" for s, d, src in zip(split, out_paths, sources)))
 
     print("\n" + "=" * 60)
     print(f"{'source':<18s} {'train':>6s} {'val':>6s} {'test':>6s}")
@@ -448,6 +474,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--near-dup", type=int, default=22,
                    help="Max dHash Hamming distance (of 256 bits) for a "
                         "near-duplicate.")
+    p.add_argument("--extra-dups", default=None,
+                   help="JSON {'pairs': [[path_a, path_b, ...], ...]} of extra "
+                        "near-duplicate pool images (scripts/find_near_dups.py).")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     p.add_argument("--force", action="store_true",

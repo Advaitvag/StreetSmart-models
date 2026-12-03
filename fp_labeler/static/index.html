@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreetSmart · False Positive Labeler</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- START SCREEN -->
+  <div id="start-view" class="view active">
+    <header class="start-header">
+      <div>
+        <div class="eyebrow">StreetSmart · Hard-Negative &amp; Multi-Class Triage</div>
+        <h1>Select Your Name to Continue</h1>
+        <p class="subtitle">
+          Fixed, non-overlapping road images split equally across Advait, Raihan, and Sahil.
+          Start on <strong>Level 1 (&ge; 0.10)</strong> — finishing your level unlocks the next tier.
+        </p>
+      </div>
+      <div class="start-actions">
+        <button id="btn-refresh-state" class="btn btn-secondary" title="Reload annotations from disk (use after git pull)">
+          &#x21bb; Sync from Disk
+        </button>
+      </div>
+    </header>
+
+    <section class="team-banner">
+      <div class="team-banner-top">
+        <div>
+          <span class="team-title">Overall Team Progress</span>
+          <span id="team-count" class="mono muted">0 / 9,423</span>
+        </div>
+        <span id="team-pct" class="pct-pill">0%</span>
+      </div>
+      <div class="progress-track large">
+        <div id="team-progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="team-label-chips" class="chip-row"></div>
+      <div id="git-sync-bar" class="git-bar muted"></div>
+    </section>
+
+    <section id="people-grid" class="people-grid"></section>
+
+    <footer class="start-footer">
+      <div class="sync-note">
+        <strong>Git Sync Workflow:</strong> Your labels save automatically to your own file inside
+        <code>fp_labeler/annotations/</code>. Run <code>git add fp_labeler/annotations &amp;&amp; git commit -m "labels" &amp;&amp; git push</code>
+        to share progress, and click <strong>Sync from Disk</strong> after <code>git pull</code>.
+      </div>
+    </footer>
+  </div>
+
+  <!-- LABELING WORKSPACE -->
+  <div id="workspace-view" class="view">
+    <header class="ws-topbar">
+      <div class="ws-left">
+        <button id="btn-back-start" class="btn btn-ghost" title="Return to start screen">&larr; Start Screen</button>
+        <div id="ws-person-badge" class="person-badge">Advait</div>
+        <div id="level-tabs" class="level-tabs"></div>
+      </div>
+
+      <div class="ws-right">
+        <div class="ws-stats">
+          <span id="ws-pos" class="mono">Item 1 / 890</span>
+          <span class="dot">&middot;</span>
+          <span id="ws-done" class="mono">Done 0 / 890</span>
+          <span class="dot">&middot;</span>
+          <span id="ws-remaining" class="mono muted">890 left</span>
+        </div>
+        <div class="progress-track compact">
+          <div id="ws-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <button id="btn-next-unlabeled" class="btn btn-secondary btn-sm" title="Jump to next unlabeled item (U)">
+          Next Unlabeled (U)
+        </button>
+      </div>
+    </header>
+
+    <main class="ws-main">
+      <!-- IMAGES SIDE -->
+      <section class="visual-pane">
+        <div class="meta-strip">
+          <div class="meta-left">
+            <span id="meta-source" class="meta-tag">Source</span>
+            <span id="meta-kind" class="meta-tag">Kind</span>
+            <span id="meta-conf" class="meta-tag mono">conf 0.000</span>
+            <span id="meta-px" class="meta-tag mono">0&times;0 px</span>
+            <span id="meta-sibling" class="meta-tag highlight hidden">Box 1 of 1 in frame</span>
+          </div>
+          <div class="meta-controls">
+            <button id="btn-toggle-box" class="btn btn-ghost btn-xs" title="Toggle detection box (B)">Box: ON (B)</button>
+            <button id="btn-cycle-zoom" class="btn btn-ghost btn-xs" title="Cycle closeup zoom (Z)">Zoom: 2.2&times; (Z)</button>
+          </div>
+        </div>
+
+        <div class="canvas-pair">
+          <div class="canvas-card">
+            <div class="canvas-card-header">
+              <span>Closeup of Detection</span>
+              <span class="muted small">Dashed = exact box &middot; Surroundings shown for context</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-closeup"></canvas>
+            </div>
+          </div>
+
+          <div class="canvas-card">
+            <div class="canvas-card-header">
+              <span>Whole Picture</span>
+              <span class="muted small">Cyan = active box &middot; Faint = sibling proposals</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-full"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LABELS SIDEBAR -->
+      <aside class="label-pane">
+        <div class="label-pane-header">
+          <div>
+            <div class="eyebrow">Classify Detection</div>
+            <div id="saved-status" class="saved-status unlabeled">Unlabeled</div>
+          </div>
+          <div class="nav-pair">
+            <button id="btn-prev" class="btn btn-secondary btn-sm" title="Previous image ([)">[ Prev</button>
+            <button id="btn-next" class="btn btn-secondary btn-sm" title="Next image (])">Next ]</button>
+          </div>
+        </div>
+
+        <div id="label-grid" class="label-grid"></div>
+
+        <div id="other-box" class="other-box hidden">
+          <label for="other-input" class="other-label">
+            What is <strong>Other</strong>? <span class="muted">(required before saving)</span>
+          </label>
+          <div class="other-row">
+            <input
+              id="other-input"
+              type="text"
+              placeholder="e.g. tire mark, bridge joint, puddle, debris..."
+              autocomplete="off"
+            />
+            <button id="btn-save-other" class="btn btn-primary btn-sm">Save &amp; Next</button>
+          </div>
+        </div>
+
+        <div id="inline-feedback" class="inline-feedback"></div>
+
+        <div class="action-footer">
+          <button id="btn-confirm-highlighted" class="btn btn-primary btn-block">
+            Confirm Selected Label &amp; Next (Enter)
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- PERSISTENT KEYBIND BAR -->
+    <footer class="keybind-bar">
+      <div class="keybind-item"><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd> Move label</div>
+      <div class="keybind-item"><kbd>Enter</kbd> / <kbd>Space</kbd> Save &amp; next</div>
+      <div class="keybind-item"><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> Quick pick</div>
+      <div class="keybind-item"><kbd>[</kbd> Prev image</div>
+      <div class="keybind-item"><kbd>]</kbd> Next image</div>
+      <div class="keybind-item"><kbd>U</kbd> Next unlabeled</div>
+      <div class="keybind-item"><kbd>B</kbd> Toggle box</div>
+      <div class="keybind-item"><kbd>Z</kbd> Closeup zoom</div>
+      <div class="keybind-item"><kbd>Esc</kbd> Exit input / Start</div>
+    </footer>
+  </div>
+
+  <!-- LEVEL UNLOCK MODAL -->
+  <div id="unlock-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="eyebrow">Level Complete</div>
+      <h2 id="unlock-title">Level 2 Unlocked!</h2>
+      <p id="unlock-message" class="subtitle"></p>
+      <div class="modal-actions">
+        <button id="btn-unlock-stay" class="btn btn-secondary">Review Current Level</button>
+        <button id="btn-unlock-go" class="btn btn-primary">Start Next Level &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
