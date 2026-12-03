@@ -1,0 +1,6 @@
+path: /home/ad/potholes/runs/compare_v2_test
+train: fully_unseen.txt
+val: fully_unseen.txt
+nc: 1
+names:
+  0: pothole

@@ -1,0 +1,6 @@
+path: runs/compare_v2_test
+train: dataset-generic.txt
+val: dataset-generic.txt
+nc: 1
+names:
+  0: pothole

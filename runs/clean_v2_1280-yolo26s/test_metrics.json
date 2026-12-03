@@ -1,0 +1,87 @@
+{
+  "weights": "/home/ad/potholes/runs/clean_v2_1280-yolo26s/weights/best.pt",
+  "protocol": "imgsz 1280, conf 0.001, iou 0.7",
+  "test": {
+    "precision": 0.5548,
+    "recall": 0.3738,
+    "f1": 0.4466,
+    "mAP50": 0.3846,
+    "mAP50-95": 0.1788
+  },
+  "test_unseen_by_night": {
+    "images": 152,
+    "clean_v2_1280-yolo26s": {
+      "precision": 0.6133,
+      "recall": 0.513,
+      "f1": 0.5587,
+      "mAP50": 0.5231,
+      "mAP50-95": 0.2789
+    },
+    "night-yolo26m": {
+      "precision": 0.6244,
+      "recall": 0.2714,
+      "f1": 0.3783,
+      "mAP50": 0.3185,
+      "mAP50-95": 0.1882
+    },
+    "compare_imgsz": 640
+  },
+  "test_per_source": {
+    "BharatPotHole": {
+      "images": 412,
+      "precision": 0.3869,
+      "recall": 0.1903,
+      "f1": 0.2551,
+      "mAP50": 0.1851,
+      "mAP50-95": 0.0605
+    },
+    "CuratedRGB": {
+      "images": 34,
+      "precision": 0.7131,
+      "recall": 0.651,
+      "f1": 0.6806,
+      "mAP50": 0.6596,
+      "mAP50-95": 0.2226
+    },
+    "HRP4K": {
+      "images": 272,
+      "precision": 0.5779,
+      "recall": 0.4387,
+      "f1": 0.4988,
+      "mAP50": 0.4607,
+      "mAP50-95": 0.2493
+    },
+    "PData": {
+      "images": 100,
+      "precision": 0.8472,
+      "recall": 0.8273,
+      "f1": 0.8371,
+      "mAP50": 0.9114,
+      "mAP50-95": 0.5314
+    },
+    "RDD": {
+      "images": 362,
+      "precision": 0.7169,
+      "recall": 0.5208,
+      "f1": 0.6033,
+      "mAP50": 0.5984,
+      "mAP50-95": 0.2839
+    },
+    "Roboflow-YOLOv8": {
+      "images": 31,
+      "precision": 0.6075,
+      "recall": 0.4466,
+      "f1": 0.5148,
+      "mAP50": 0.5013,
+      "mAP50-95": 0.2234
+    },
+    "dataset-generic": {
+      "images": 177,
+      "precision": 0.7252,
+      "recall": 0.625,
+      "f1": 0.6714,
+      "mAP50": 0.6979,
+      "mAP50-95": 0.4023
+    }
+  }
+}

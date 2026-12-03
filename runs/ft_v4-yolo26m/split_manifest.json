@@ -1,0 +1,207 @@
+{
+  "built": "2026-11-27T05:46:35.097222+00:00",
+  "pool": "datasets/combined_v2",
+  "seed": 0,
+  "val_frac": 0.1,
+  "test_frac": 0.1,
+  "near_dup_threshold_bits_of_256": 22,
+  "pool_images": 13911,
+  "exact_duplicates_removed": 85,
+  "groups": 3933,
+  "largest_groups": [
+    1220,
+    743,
+    590,
+    420,
+    336,
+    335,
+    275,
+    260,
+    259,
+    232
+  ],
+  "near_duplicate_pairs": 36737,
+  "cross_split_links": 0,
+  "cincinnati_matches": 0,
+  "totals": {
+    "train": 11001,
+    "val": 1437,
+    "test": 1388
+  },
+  "boxes": {
+    "train": 23687,
+    "test": 3810,
+    "val": 2990
+  },
+  "per_source": {
+    "BharatPotHole": {
+      "test": 412,
+      "train": 3239,
+      "val": 460
+    },
+    "CuratedRGB": {
+      "train": 262,
+      "test": 34,
+      "val": 32
+    },
+    "HRP4K": {
+      "train": 2155,
+      "val": 270,
+      "test": 272
+    },
+    "PData": {
+      "train": 795,
+      "test": 100,
+      "val": 101
+    },
+    "RDD": {
+      "train": 2886,
+      "test": 362,
+      "val": 362
+    },
+    "Roboflow-YOLOv8": {
+      "train": 239,
+      "test": 31,
+      "val": 30
+    },
+    "dataset-generic": {
+      "train": 1425,
+      "test": 177,
+      "val": 182
+    }
+  },
+  "label_fixes": {
+    "clipped": 117,
+    "polygon_to_box": 363,
+    "duplicate_dropped": 1,
+    "degenerate_dropped": 1
+  },
+  "test_unseen_by_night": 152,
+  "test_unseen_by_night_per_source": {
+    "RDD": 82,
+    "dataset-generic": 46,
+    "CuratedRGB": 6,
+    "Roboflow-YOLOv8": 1,
+    "HRP4K": 16,
+    "BharatPotHole": 1
+  },
+  "materialized_from": "datasets/clean_split_v2",
+  "max_side": 1280,
+  "stellenbosch": {
+    "built": "2026-11-27T23:54:18.129763+00:00",
+    "base": "/home/ad/potholes/datasets/clean_split_v2_1280",
+    "store": "/home/ad/potholes/datasets/stellenbosch_1280",
+    "zips": {
+      "simplex": [
+        "Dataset 1 (Simplex)-20261127T223155Z-1-001.zip",
+        "Dataset 1 (Simplex)-20261127T223155Z-1-002.zip",
+        "Dataset 1 (Simplex)-20261127T223155Z-1-003.zip",
+        "Dataset 1 (Simplex)-20261127T223155Z-1-004.zip",
+        "Dataset 1 (Simplex)-20261127T223155Z-1-005.zip",
+        "Dataset 1 (Simplex)-20261127T223155Z-1-006.zip"
+      ],
+      "complex": [
+        "Dataset 2 (Complex)-20261127T223503Z-1-001.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-002.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-003.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-004.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-005.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-006.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-007.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-008.zip",
+        "Dataset 2 (Complex)-20261127T223503Z-1-009.zip"
+      ]
+    },
+    "photos_in_store": 13480,
+    "unique_photos": 8637,
+    "positive_negative_conflicts_dropped": 8,
+    "copy_label_agreement_f1": 0.9997,
+    "v2_south_africa_photos_removed_from_v2_splits": {
+      "train": 864,
+      "test": 97,
+      "val": 158
+    },
+    "v2_photos_replaced_by_store_copy": 999,
+    "label_agreement_with_v2_copies_f1": 0.9991,
+    "v2_photos_kept_and_resplit": 120,
+    "drives_by_exif_time": 65,
+    "groups": 50,
+    "linked_to_other_sources": 0,
+    "dropped_linked_to_two_splits": 0,
+    "images_per_split": {
+      "train": {
+        "positive": 2057,
+        "negative": 1355
+      },
+      "val": {
+        "positive": 258,
+        "negative": 53
+      },
+      "test": {
+        "positive": 258,
+        "negative": 172
+      }
+    },
+    "pothole_boxes_per_split": {
+      "train": 4980,
+      "val": 759,
+      "test": 495
+    },
+    "unused_negatives": 4604,
+    "drive_gap_s": 120,
+    "gap": 20,
+    "near_dup": 22,
+    "val_frac": 0.1,
+    "test_frac": 0.1,
+    "neg_frac": 0.1,
+    "seed": 0,
+    "tries": 500,
+    "test_v2_common_images": 1291
+  },
+  "negatives_added": {
+    "built": "2026-11-28T15:13:55",
+    "from": "/home/ad/potholes/datasets/negatives_v2_1280",
+    "parts": "train,val",
+    "excluded_sources": [
+      "BharatPotHole"
+    ],
+    "counts": {
+      "test base": 1721,
+      "train base": 13549,
+      "train negative HRP4K empty": 1389,
+      "train negative RDD cracks": 1175,
+      "train negative RDD empty": 957,
+      "train negative RDD markings": 375,
+      "val base": 1590,
+      "val negative RDD cracks": 56,
+      "val negative RDD empty": 29,
+      "val negative RDD markings": 45
+    }
+  },
+  "ignore_small_boxes": {
+    "built": "2026-11-28T15:24:41",
+    "base": "/home/ad/potholes/datasets/clean_split_v3neg_1280",
+    "min_area": 0.0005,
+    "grow": 0.3,
+    "inpaint_radius": 5,
+    "exclude_source": "BharatPotHole",
+    "exclude_prefix": "signal-",
+    "counts": {
+      "test linked unchanged": 1721,
+      "train excluded phone recording": 155,
+      "train images inpainted": 3566,
+      "train images left with no pothole box": 2306,
+      "train label files edited": 3676,
+      "train linked unchanged": 13614,
+      "train small boxes inpainted": 6736,
+      "train small boxes label_dropped_only": 306,
+      "val images inpainted": 512,
+      "val images left with no pothole box": 340,
+      "val label files edited": 530,
+      "val linked unchanged": 1190,
+      "val small boxes inpainted": 1118,
+      "val small boxes label_dropped_only": 44
+    },
+    "undo": "delete /home/ad/potholes/datasets/clean_split_v4_1280"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "model": "google/gemma-4-e4b",
+  "summary": {
+    "overall": {
+      "tp": {
+        "total": 2,
+        "kept_as_pothole": 0,
+        "keep_rate": 0.0,
+        "reject_rate": 1.0,
+        "parse_errors": 2,
+        "labels": {
+          "parse_error": 2
+        }
+      }
+    },
+    "by_conf_cut": {
+      "0.15": {
+        "tp": {
+          "total": 2,
+          "kept": 0,
+          "rate": 0.0
+        }
+      },
+      "0.25": {},
+      "0.45": {}
+    },
+    "by_neg_source": {},
+    "by_tp_source": {
+      "RDD": {
+        "total": 2,
+        "kept": 0,
+        "keep_rate": 0.0
+      }
+    },
+    "latency_s": {
+      "mean": 8.819,
+      "median": 8.819,
+      "p90": 8.896
+    }
+  },
+  "rows": [
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007168.jpg",
+      "box": [
+        0.6328125,
+        0.771484375,
+        1.0,
+        0.9070312976837158
+      ],
+      "conf": 0.2362060546875,
+      "area": 0.0497711356729269,
+      "id": 0,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 8.722,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 120,
+        "total_tokens": 589,
+        "completion_tokens_details": {
+          "reasoning_tokens": 117
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002016.jpg",
+      "box": [
+        0.725781261920929,
+        0.7582031488418579,
+        0.7761719226837158,
+        0.8031250238418579
+      ],
+      "conf": 0.234375,
+      "area": 0.002263642963953316,
+      "id": 1,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 8.915,
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 120,
+        "total_tokens": 590,
+        "completion_tokens_details": {
+          "reasoning_tokens": 117
+        }
+      }
+    }
+  ]
+}

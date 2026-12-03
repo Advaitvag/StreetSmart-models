@@ -1,0 +1,4443 @@
+{
+  "model": "google/gemma-4-e4b",
+  "summary": {
+    "overall": {
+      "tp": {
+        "total": 80,
+        "kept_as_pothole": 5,
+        "keep_rate": 0.0625,
+        "reject_rate": 0.9375,
+        "parse_errors": 22,
+        "labels": {
+          "other": 48,
+          "error": 22,
+          "pothole": 5,
+          "crack": 3,
+          "manhole": 1,
+          "patch": 1
+        }
+      },
+      "neg_fp": {
+        "total": 64,
+        "kept_as_pothole": 0,
+        "keep_rate": 0.0,
+        "reject_rate": 1.0,
+        "parse_errors": 64,
+        "labels": {
+          "error": 64
+        }
+      },
+      "pos_fp": {
+        "total": 60,
+        "kept_as_pothole": 0,
+        "keep_rate": 0.0,
+        "reject_rate": 1.0,
+        "parse_errors": 60,
+        "labels": {
+          "error": 60
+        }
+      }
+    },
+    "by_conf_cut": {
+      "0.15": {
+        "tp": {
+          "total": 80,
+          "kept": 5,
+          "rate": 0.0625
+        },
+        "neg_fp": {
+          "total": 64,
+          "kept": 0,
+          "rate": 0.0
+        },
+        "pos_fp": {
+          "total": 60,
+          "kept": 0,
+          "rate": 0.0
+        }
+      },
+      "0.25": {
+        "tp": {
+          "total": 54,
+          "kept": 4,
+          "rate": 0.0741
+        },
+        "neg_fp": {
+          "total": 35,
+          "kept": 0,
+          "rate": 0.0
+        },
+        "pos_fp": {
+          "total": 40,
+          "kept": 0,
+          "rate": 0.0
+        }
+      },
+      "0.45": {
+        "tp": {
+          "total": 28,
+          "kept": 1,
+          "rate": 0.0357
+        },
+        "neg_fp": {
+          "total": 20,
+          "kept": 0,
+          "rate": 0.0
+        },
+        "pos_fp": {
+          "total": 20,
+          "kept": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "by_neg_source": {
+      "RDD cracks": {
+        "total": 26,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "RDD empty": {
+        "total": 11,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "RDD markings": {
+        "total": 11,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "Stellenbosch empty": {
+        "total": 16,
+        "kept": 0,
+        "keep_rate": 0.0
+      }
+    },
+    "by_tp_source": {
+      "CuratedRGB": {
+        "total": 6,
+        "kept": 2,
+        "keep_rate": 0.3333
+      },
+      "HRP4K": {
+        "total": 11,
+        "kept": 1,
+        "keep_rate": 0.0909
+      },
+      "PData": {
+        "total": 4,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "RDD": {
+        "total": 45,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "Roboflow-YOLOv8": {
+        "total": 2,
+        "kept": 2,
+        "keep_rate": 1.0
+      },
+      "Stellenbosch": {
+        "total": 4,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "dataset-generic": {
+        "total": 8,
+        "kept": 0,
+        "keep_rate": 0.0
+      }
+    },
+    "latency_s": {
+      "mean": 0.629,
+      "median": 0.0,
+      "p90": 2.14
+    }
+  },
+  "rows": [
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007168.jpg",
+      "box": [
+        0.6328125,
+        0.771484375,
+        1.0,
+        0.9070312976837158
+      ],
+      "conf": 0.2362060546875,
+      "area": 0.0497711356729269,
+      "id": 0,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 1.442,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002016.jpg",
+      "box": [
+        0.725781261920929,
+        0.7582031488418579,
+        0.7761719226837158,
+        0.8031250238418579
+      ],
+      "conf": 0.234375,
+      "area": 0.002263642963953316,
+      "id": 1,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.073,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011591.jpg",
+      "box": [
+        0.337890625,
+        0.6130208373069763,
+        0.4058593809604645,
+        0.6468750238418579
+      ],
+      "conf": 0.153076171875,
+      "area": 0.0023010269428294094,
+      "id": 2,
+      "raw_reply": "```json\n{\n  \"label\": \"other\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.958,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 27,
+        "total_tokens": 450,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_005337.jpg",
+      "box": [
+        0.0,
+        0.8046875,
+        0.076416015625,
+        0.9937500357627869
+      ],
+      "conf": 0.2017822265625,
+      "area": 0.014447405686951242,
+      "id": 3,
+      "raw_reply": "```json\n{\n  \"label\": \"other\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.907,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 27,
+        "total_tokens": 486,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011951_test.jpg",
+      "box": [
+        0.4105468690395355,
+        0.5609375238418579,
+        0.4613281190395355,
+        0.5729166865348816
+      ],
+      "conf": 0.1705322265625,
+      "area": 0.0006083168555051088,
+      "id": 4,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.16,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 15,
+        "total_tokens": 435,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_005308.jpg",
+      "box": [
+        0.5179687738418579,
+        0.88671875,
+        0.653515636920929,
+        0.9664062857627869
+      ],
+      "conf": 0.216064453125,
+      "area": 0.010801395499147048,
+      "id": 5,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.144,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 15,
+        "total_tokens": 474,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007629.jpg",
+      "box": [
+        0.8773437738418579,
+        0.7992187738418579,
+        0.9554687738418579,
+        0.8375000357627869
+      ],
+      "conf": 0.2379150390625,
+      "area": 0.0029907235875725746,
+      "id": 6,
+      "raw_reply": "```json\n{\n  \"label\": \"other\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.823,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 27,
+        "total_tokens": 489,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_000914.jpg",
+      "box": [
+        0.8367187976837158,
+        0.7464843988418579,
+        0.9195312857627869,
+        0.8132812976837158
+      ],
+      "conf": 0.2213134765625,
+      "area": 0.005531617389060273,
+      "id": 7,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.046,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_012131.jpg",
+      "box": [
+        0.8328125476837158,
+        0.663281261920929,
+        0.8773437738418579,
+        0.6851562857627869
+      ],
+      "conf": 0.2393798828125,
+      "area": 0.0009741216339165248,
+      "id": 8,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.003,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/2081.jpg",
+      "box": [
+        0.719531238079071,
+        0.9409722685813904,
+        0.87109375,
+        1.0
+      ],
+      "conf": 0.1798095703125,
+      "area": 0.008946391246798413,
+      "id": 9,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.056,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 15,
+        "total_tokens": 416,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007899.jpg",
+      "box": [
+        0.4496093988418579,
+        0.882031261920929,
+        0.53515625,
+        0.9203125238418579
+      ],
+      "conf": 0.2281494140625,
+      "area": 0.003274841415695562,
+      "id": 10,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.073,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0048_jpg.rf.2b36bf4d40a1d18e723564b6938d0836.jpg",
+      "box": [
+        0.30781251192092896,
+        0.3460937440395355,
+        0.8109375238418579,
+        0.989062488079071
+      ],
+      "conf": 0.1639404296875,
+      "area": 0.32349365700967603,
+      "id": 11,
+      "raw_reply": "```json\n{\n  \"label\": \"pothole\",\n  \"is_pothole\": true\n}\n```",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 3.073,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 29,
+        "total_tokens": 492,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011556.jpg",
+      "box": [
+        0.698046863079071,
+        0.5744792222976685,
+        0.770312488079071,
+        0.5963541865348816
+      ],
+      "conf": 0.241455078125,
+      "area": 0.0015808079624548554,
+      "id": 12,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.012,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 15,
+        "total_tokens": 435,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_010764.jpg",
+      "box": [
+        0.16757813096046448,
+        0.509765625,
+        0.34687501192092896,
+        0.62109375
+      ],
+      "conf": 0.2021484375,
+      "area": 0.01996078557567671,
+      "id": 13,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.052,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20257.jpg",
+      "box": [
+        0.879687488079071,
+        0.6111111044883728,
+        0.9515625238418579,
+        0.6572917103767395
+      ],
+      "conf": 0.1500244140625,
+      "area": 0.003319232699773522,
+      "id": 14,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.024,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 15,
+        "total_tokens": 412,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Norway_002069.jpg",
+      "box": [
+        0.3499999940395355,
+        0.6279637217521667,
+        0.41015625,
+        0.6499302387237549
+      ],
+      "conf": 0.2486572265625,
+      "area": 0.0013214234175027428,
+      "id": 15,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.017,
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 15,
+        "total_tokens": 396,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/1973.jpg",
+      "box": [
+        0.667187511920929,
+        0.4854166805744171,
+        0.716796875,
+        0.49861112236976624
+      ],
+      "conf": 0.2379150390625,
+      "area": 0.0006545678536511446,
+      "id": 16,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.023,
+      "usage": {
+        "prompt_tokens": 394,
+        "completion_tokens": 15,
+        "total_tokens": 409,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_103915_color_png.rf.1608327c5b5e30949384a0e2bb0c38cd.jpg",
+      "box": [
+        0.0,
+        0.0,
+        1.0,
+        0.9229167103767395
+      ],
+      "conf": 0.18896484375,
+      "area": 0.9229167103767395,
+      "id": 17,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.001,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 15,
+        "total_tokens": 438,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/30098.jpg",
+      "box": [
+        0.3824218809604645,
+        0.8354166746139526,
+        0.4183593690395355,
+        0.8666666746139526
+      ],
+      "conf": 0.241455078125,
+      "area": 0.0011230465024709702,
+      "id": 18,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 1.995,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 15,
+        "total_tokens": 412,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_005944.jpg",
+      "box": [
+        0.579296886920929,
+        0.8046875,
+        0.6953125,
+        0.8851562738418579
+      ],
+      "conf": 0.2088623046875,
+      "area": 0.00933563413098426,
+      "id": 19,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.071,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_009009.jpg",
+      "box": [
+        0.733203113079071,
+        0.8218750357627869,
+        0.93359375,
+        0.90625
+      ],
+      "conf": 0.20947265625,
+      "area": 0.016907952823675743,
+      "id": 20,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.072,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_009977.jpg",
+      "box": [
+        0.21054688096046448,
+        0.870312511920929,
+        0.2886718809604645,
+        0.9031250476837158
+      ],
+      "conf": 0.248046875,
+      "area": 0.002563479356467724,
+      "id": 21,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.261,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_004882.jpg",
+      "box": [
+        0.0,
+        0.8062500357627869,
+        0.07167968899011612,
+        0.8921875357627869
+      ],
+      "conf": 0.2337646484375,
+      "area": 0.006159973272588104,
+      "id": 22,
+      "raw_reply": "```json\n{\n  \"label\": \"crack\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "crack",
+      "pred_is_pothole": false,
+      "latency_s": 3.047,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 27,
+        "total_tokens": 486,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-216_jpg.rf.1a3dd495b3e6ba5f9cc43cec992021d7.jpg",
+      "box": [
+        0.35078126192092896,
+        0.19140625,
+        0.5746093988418579,
+        0.3042968809604645
+      ],
+      "conf": 0.153564453125,
+      "area": 0.025268099603708905,
+      "id": 23,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.332,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20283.jpg",
+      "box": [
+        0.14531250298023224,
+        0.6156250238418579,
+        0.17744140326976776,
+        0.6468750238418579
+      ],
+      "conf": 0.2186279296875,
+      "area": 0.001004028134047985,
+      "id": 24,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.233,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 15,
+        "total_tokens": 412,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002009.jpg",
+      "box": [
+        0.3511718809604645,
+        0.7054687738418579,
+        0.40507814288139343,
+        0.7390625476837158
+      ],
+      "conf": 0.203125,
+      "area": 0.0018109147716316443,
+      "id": 25,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.272,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_84_jpg.rf.400b2df42b2907fdf34b4bf10386d9ef.jpg",
+      "box": [
+        0.36113283038139343,
+        0.51171875,
+        0.40234375,
+        0.5503906607627869
+      ],
+      "conf": 0.25390625,
+      "area": 0.0015937050059431357,
+      "id": 26,
+      "raw_reply": "{\"label\":\"pothole\", \"is_pothole\": true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 2.34,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 17,
+        "total_tokens": 480,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_012280.jpg",
+      "box": [
+        0.3277343809604645,
+        0.7425781488418579,
+        0.369140625,
+        0.7660156488418579
+      ],
+      "conf": 0.418701171875,
+      "area": 0.0009704588446766138,
+      "id": 27,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.215,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_012578.jpg",
+      "box": [
+        0.2779296934604645,
+        0.7542968988418579,
+        0.3203125,
+        0.780468761920929
+      ],
+      "conf": 0.401611328125,
+      "area": 0.0011092370096594806,
+      "id": 28,
+      "raw_reply": "```json\n{\n  \"label\": \"other\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.965,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 27,
+        "total_tokens": 481,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/2126.jpg",
+      "box": [
+        0.5953125357627869,
+        0.4288194477558136,
+        0.658203125,
+        0.46388891339302063
+      ],
+      "conf": 0.37841796875,
+      "area": 0.0022055393581581484,
+      "id": 29,
+      "raw_reply": "{\"label\":\"manhole\",\"is_pothole\":false}",
+      "pred_label": "manhole",
+      "pred_is_pothole": false,
+      "latency_s": 2.115,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 15,
+        "total_tokens": 412,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-529_jpg.rf.395bedb53c0403cfb0f83578d822b6b8.jpg",
+      "box": [
+        0.3232421875,
+        0.23291015625,
+        0.506640613079071,
+        0.41191408038139343
+      ],
+      "conf": 0.443603515625,
+      "area": 0.03282903785817304,
+      "id": 30,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.0,
+      "usage": {
+        "prompt_tokens": 370,
+        "completion_tokens": 15,
+        "total_tokens": 385,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011765_test.jpg",
+      "box": [
+        0.6019531488418579,
+        0.5687500238418579,
+        0.638671875,
+        0.5838541984558105
+      ],
+      "conf": 0.34521484375,
+      "area": 0.0005546060514944884,
+      "id": 31,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.126,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 15,
+        "total_tokens": 438,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-135_jpg.rf.5f0fb06ed79bee89c8378fc74adf59ec.jpg",
+      "box": [
+        0.689453125,
+        0.07724609225988388,
+        1.0,
+        0.21210938692092896
+      ],
+      "conf": 0.37060546875,
+      "area": 0.04188137470919173,
+      "id": 32,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.142,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_012975.jpg",
+      "box": [
+        0.737500011920929,
+        0.8296875357627869,
+        0.7898437976837158,
+        0.866406261920929
+      ],
+      "conf": 0.316650390625,
+      "area": 0.0019219971355042276,
+      "id": 33,
+      "raw_reply": "```json\n{\n  \"label\": \"other\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.987,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 27,
+        "total_tokens": 481,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/United_States_000102.jpg",
+      "box": [
+        0.586718738079071,
+        0.642578125,
+        0.6332031488418579,
+        0.663281261920929
+      ],
+      "conf": 0.39599609375,
+      "area": 0.00096237312071068,
+      "id": 34,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.084,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-531_jpg.rf.336a27c3846e69f905fb235a9a58a4bc.jpg",
+      "box": [
+        0.38593748211860657,
+        0.8739583492279053,
+        0.69140625,
+        0.9989583492279053
+      ],
+      "conf": 0.32177734375,
+      "area": 0.03818359598517418,
+      "id": 35,
+      "raw_reply": "{\"label\":\"patch\", \"is_pothole\": false}",
+      "pred_label": "patch",
+      "pred_is_pothole": false,
+      "latency_s": 2.015,
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 15,
+        "total_tokens": 386,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_006544.jpg",
+      "box": [
+        0.6597656607627869,
+        0.73828125,
+        0.90234375,
+        0.8648437857627869
+      ],
+      "conf": 0.3388671875,
+      "area": 0.03070129809435329,
+      "id": 36,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.029,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002317.jpg",
+      "box": [
+        0.5707031488418579,
+        0.8148437738418579,
+        0.721875011920929,
+        0.905468761920929
+      ],
+      "conf": 0.42431640625,
+      "area": 0.013699948289431774,
+      "id": 37,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.086,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-392_jpg.rf.a74441b6f7c2332e3e553548670a315b.jpg",
+      "box": [
+        0.47773441672325134,
+        0.6331602334976196,
+        0.751953125,
+        0.6898698210716248
+      ],
+      "conf": 0.29833984375,
+      "area": 0.015550829851450843,
+      "id": 38,
+      "raw_reply": "{\"label\":\"crack\", \"is_pothole\": false}",
+      "pred_label": "crack",
+      "pred_is_pothole": false,
+      "latency_s": 2.054,
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 15,
+        "total_tokens": 382,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_000454.jpg",
+      "box": [
+        0.6781250238418579,
+        0.7925781607627869,
+        0.7582031488418579,
+        0.842968761920929
+      ],
+      "conf": 0.26220703125,
+      "area": 0.004035184858366847,
+      "id": 39,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.053,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 15,
+        "total_tokens": 477,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_254_jpg.rf.034712af5a41ffcd4cfe2eac2df53d4e.jpg",
+      "box": [
+        0.4457031190395355,
+        0.2855468690395355,
+        0.516406238079071,
+        0.3724609315395355
+      ],
+      "conf": 0.35498046875,
+      "area": 0.00614509530714713,
+      "id": 40,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.037,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0002_jpg.rf.eb4a95fcb39eb2b737b1aebcd94a52e7.jpg",
+      "box": [
+        0.35859376192092896,
+        0.38066408038139343,
+        0.41289064288139343,
+        0.41132813692092896
+      ],
+      "conf": 0.43310546875,
+      "area": 0.0016649626276921126,
+      "id": 41,
+      "raw_reply": "{\"label\":\"pothole\", \"is_pothole\": true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 2.26,
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 17,
+        "total_tokens": 479,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_009009.jpg",
+      "box": [
+        0.7250000238418579,
+        0.6304687857627869,
+        0.9984375238418579,
+        0.78515625
+      ],
+      "conf": 0.294921875,
+      "area": 0.04229735350236297,
+      "id": 42,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.085,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002819.jpg",
+      "box": [
+        0.04736328125,
+        0.6664062738418579,
+        0.17314453423023224,
+        0.7242187857627869
+      ],
+      "conf": 0.404541015625,
+      "area": 0.007271730187349057,
+      "id": 43,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.033,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Norway_006926.jpg",
+      "box": [
+        0.21210937201976776,
+        0.8702929019927979,
+        0.24453125894069672,
+        0.9170153141021729
+      ],
+      "conf": 0.35498046875,
+      "area": 0.001514828762083198,
+      "id": 44,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.063,
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 15,
+        "total_tokens": 391,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-245_jpg.rf.1c9b49a366bda1cf64dbfac2a946cd38.jpg",
+      "box": [
+        0.5113281607627869,
+        0.3052734434604645,
+        0.667187511920929,
+        0.45390626788139343
+      ],
+      "conf": 0.394287109375,
+      "area": 0.023165815575048043,
+      "id": 45,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.134,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_002735.jpg",
+      "box": [
+        0.557812511920929,
+        0.6156250238418579,
+        0.999218761920929,
+        0.803906261920929
+      ],
+      "conf": 0.267822265625,
+      "area": 0.08310851524583995,
+      "id": 46,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.114,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_008079.jpg",
+      "box": [
+        0.600390613079071,
+        0.5707031488418579,
+        0.6519531607627869,
+        0.6214843988418579
+      ],
+      "conf": 0.318359375,
+      "area": 0.002618410624563694,
+      "id": 47,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.128,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007611.jpg",
+      "box": [
+        0.0,
+        0.8375000357627869,
+        0.09038086235523224,
+        0.9375
+      ],
+      "conf": 0.277587890625,
+      "area": 0.009038083003251707,
+      "id": 48,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.103,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 15,
+        "total_tokens": 474,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_008925.jpg",
+      "box": [
+        0.20859375596046448,
+        0.34843751788139343,
+        0.29179689288139343,
+        0.4175781309604645
+      ],
+      "conf": 0.43017578125,
+      "area": 0.0057527158968149195,
+      "id": 49,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.02,
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 15,
+        "total_tokens": 478,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/537.jpg",
+      "box": [
+        0.02609863318502903,
+        0.6510416865348816,
+        0.07890625298023224,
+        0.6833333373069763
+      ],
+      "conf": 0.275146484375,
+      "area": 0.0017052452165322585,
+      "id": 50,
+      "raw_reply": "{\"label\":\"pothole\", \"is_pothole\": true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 2.214,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 17,
+        "total_tokens": 414,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/455.jpg",
+      "box": [
+        0.645312488079071,
+        0.4236111342906952,
+        0.6910156607627869,
+        0.44305557012557983
+      ],
+      "conf": 0.2509765625,
+      "area": 0.0008886724086991649,
+      "id": 51,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.04,
+      "usage": {
+        "prompt_tokens": 394,
+        "completion_tokens": 15,
+        "total_tokens": 409,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007634.jpg",
+      "box": [
+        0.49101564288139343,
+        0.2750000059604645,
+        0.639453113079071,
+        0.3785156309604645
+      ],
+      "conf": 0.8154296875,
+      "area": 0.015365597500931472,
+      "id": 52,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.092,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_36_jpg.rf.f9a7eb4ed3e443f5a88a45c3b6c5e8ab.jpg",
+      "box": [
+        0.88671875,
+        0.66015625,
+        1.0,
+        0.996874988079071
+      ],
+      "conf": 0.5185546875,
+      "area": 0.03814391954801977,
+      "id": 53,
+      "raw_reply": "```json\n{\n  \"label\": \"pothole\",\n  \"is_pothole\": true\n}\n```",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 3.027,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 29,
+        "total_tokens": 488,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20251.jpg",
+      "box": [
+        0.694531261920929,
+        0.6621527671813965,
+        0.735546886920929,
+        0.6833333373069763
+      ],
+      "conf": 0.4775390625,
+      "area": 0.0008687343215569854,
+      "id": 54,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.088,
+      "usage": {
+        "prompt_tokens": 394,
+        "completion_tokens": 15,
+        "total_tokens": 409,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007250.jpg",
+      "box": [
+        0.28632813692092896,
+        0.6695312857627869,
+        0.4144531488418579,
+        0.7621093988418579
+      ],
+      "conf": 0.70068359375,
+      "area": 0.011861571841873086,
+      "id": 55,
+      "raw_reply": "{\"label\":\"crack\", \"is_pothole\": false}",
+      "pred_label": "crack",
+      "pred_is_pothole": false,
+      "latency_s": 2.113,
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 15,
+        "total_tokens": 469,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002319.jpg",
+      "box": [
+        0.3179687559604645,
+        0.8796875476837158,
+        0.45585939288139343,
+        0.95703125
+      ],
+      "conf": 0.81982421875,
+      "area": 0.010664972374215154,
+      "id": 56,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.19,
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 15,
+        "total_tokens": 474,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_114841_color_png.rf.0a855d7c1c5e5d848108df9add099fa9.jpg",
+      "box": [
+        0.115234375,
+        0.10729166865348816,
+        0.776562511920929,
+        0.9354166984558105
+      ],
+      "conf": 0.8544921875,
+      "area": 0.5476623830967586,
+      "id": 57,
+      "raw_reply": "{\"label\":\"other\", \"is_pothole\": false}",
+      "pred_label": "other",
+      "pred_is_pothole": false,
+      "latency_s": 2.172,
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 15,
+        "total_tokens": 438,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002393.jpg",
+      "box": [
+        0.36328125,
+        0.82421875,
+        0.4253906309604645,
+        0.8578125238418579
+      ],
+      "conf": 0.6416015625,
+      "area": 0.0020864884974436393,
+      "id": 58,
+      "raw_reply": "ERROR: Remote end closed connection without response",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_010766.jpg",
+      "box": [
+        0.8296875357627869,
+        0.753125011920929,
+        0.928906261920929,
+        0.8062500357627869
+      ],
+      "conf": 0.5546875,
+      "area": 0.00527099719271007,
+      "id": 59,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_111554_color_png.rf.9d6109e1701f6ba9ff2b1af49bcf2005.jpg",
+      "box": [
+        0.31171876192092896,
+        0.13645833730697632,
+        0.7710937857627869,
+        0.8036458492279053
+      ],
+      "conf": 0.82666015625,
+      "area": 0.3064892791956666,
+      "id": 60,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-544_jpg.rf.1696075b72562916060477389b97635d.jpg",
+      "box": [
+        0.23554687201976776,
+        0.5979166626930237,
+        0.8843749761581421,
+        0.846875011920929
+      ],
+      "conf": 0.7724609375,
+      "area": 0.1615311737389611,
+      "id": 61,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007343.jpg",
+      "box": [
+        0.05917968973517418,
+        0.82421875,
+        0.20976562798023224,
+        0.9000000357627869
+      ],
+      "conf": 0.546875,
+      "area": 0.01141159601800612,
+      "id": 62,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_6_jpg.rf.119290a13ef86209e5efa823cfdd3b84.jpg",
+      "box": [
+        0.4375,
+        0.48046875,
+        0.7835937738418579,
+        0.848437488079071
+      ],
+      "conf": 0.482421875,
+      "area": 0.12735168921761186,
+      "id": 63,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/United_States_001534.jpg",
+      "box": [
+        0.5738281607627869,
+        0.647265613079071,
+        0.6214843988418579,
+        0.6695312857627869
+      ],
+      "conf": 0.494140625,
+      "area": 0.0010610981984058299,
+      "id": 64,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_009181.jpg",
+      "box": [
+        0.590624988079071,
+        0.7605469226837158,
+        0.669140636920929,
+        0.798046886920929
+      ],
+      "conf": 0.7177734375,
+      "area": 0.0029443340236312565,
+      "id": 65,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_000809.jpg",
+      "box": [
+        0.858593761920929,
+        0.885937511920929,
+        0.964062511920929,
+        0.969531238079071
+      ],
+      "conf": 0.7646484375,
+      "area": 0.008816525805741549,
+      "id": 66,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-222_jpg.rf.a00c413e9a6bafb705147f7534664ed3.jpg",
+      "box": [
+        0.361328125,
+        0.3115234375,
+        0.6050781607627869,
+        0.6773437857627869
+      ],
+      "conf": 0.8515625,
+      "area": 0.08916872297180944,
+      "id": 67,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007635.jpg",
+      "box": [
+        0.4375,
+        0.1416015625,
+        0.590624988079071,
+        0.21699218451976776
+      ],
+      "conf": 0.71875,
+      "area": 0.01154418809805069,
+      "id": 68,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20867.jpg",
+      "box": [
+        0.15839843451976776,
+        0.9305555820465088,
+        0.22148437798023224,
+        0.9666666984558105
+      ],
+      "conf": 0.5185546875,
+      "area": 0.0022781038480914617,
+      "id": 69,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_20_jpg.rf.21b38c33247bb1b5a6ebd531060a9346.jpg",
+      "box": [
+        0.19511719048023224,
+        0.12617187201976776,
+        0.45703125,
+        0.34296876192092896
+      ],
+      "conf": 0.7265625,
+      "area": 0.05678215352527327,
+      "id": 70,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_011881.jpg",
+      "box": [
+        0.25566408038139343,
+        0.854687511920929,
+        0.2900390625,
+        0.8890625238418579
+      ],
+      "conf": 0.78515625,
+      "area": 0.0011816404201088204,
+      "id": 71,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_011628.jpg",
+      "box": [
+        0.530078113079071,
+        0.655468761920929,
+        0.563671886920929,
+        0.6753906607627869
+      ],
+      "conf": 0.6162109375,
+      "area": 0.0006692517641937457,
+      "id": 72,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/64.jpg",
+      "box": [
+        0.612500011920929,
+        0.4472222328186035,
+        0.7027344107627869,
+        0.5090277791023254
+      ],
+      "conf": 0.70166015625,
+      "area": 0.005576986314004273,
+      "id": 73,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_111558_color_png.rf.620b7141ec6df6dc460dcc8a22bab289.jpg",
+      "box": [
+        0.45703125,
+        0.22122396528720856,
+        0.788281261920929,
+        0.5906250476837158
+      ],
+      "conf": 0.82421875,
+      "area": 0.12236411294744709,
+      "id": 74,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_153_jpg.rf.207afbf4f7840b23e34e28e7751bd078.jpg",
+      "box": [
+        0.2933593690395355,
+        0.49921876192092896,
+        0.62890625,
+        0.6996093988418579
+      ],
+      "conf": 0.66650390625,
+      "area": 0.0672404531924986,
+      "id": 75,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_009638.jpg",
+      "box": [
+        0.6507812738418579,
+        0.666796863079071,
+        0.8210937976837158,
+        0.7406250238418579
+      ],
+      "conf": 0.4970703125,
+      "area": 0.012573860390112657,
+      "id": 76,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_012576.jpg",
+      "box": [
+        0.604296863079071,
+        0.9085937738418579,
+        0.693359375,
+        0.956250011920929
+      ],
+      "conf": 0.61767578125,
+      "area": 0.004244384272023893,
+      "id": 77,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_001542.jpg",
+      "box": [
+        0.3531250059604645,
+        0.936718761920929,
+        0.41015625,
+        0.995312511920929
+      ],
+      "conf": 0.6513671875,
+      "area": 0.0033416744554415345,
+      "id": 78,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_011627.jpg",
+      "box": [
+        0.49687501788139343,
+        0.26835939288139343,
+        0.6175781488418579,
+        0.3570312559604645
+      ],
+      "conf": 0.8154296875,
+      "area": 0.010702971501741487,
+      "id": 79,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0034205_neg.jpg",
+      "box": [
+        0.5328125357627869,
+        0.5541666746139526,
+        0.587109386920929,
+        0.5661458373069763
+      ],
+      "conf": 0.2744140625,
+      "area": 0.0006504308137422754,
+      "id": 80,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036014_neg.jpg",
+      "box": [
+        0.19140625,
+        0.5354167222976685,
+        0.24257813394069672,
+        0.5546875
+      ],
+      "conf": 0.64599609375,
+      "area": 0.0009861220000306758,
+      "id": 81,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+      "box": [
+        0.9632812738418579,
+        0.565625011920929,
+        0.999218761920929,
+        0.5843750238418579
+      ],
+      "conf": 0.39697265625,
+      "area": 0.0006738283298908243,
+      "id": 82,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+      "box": [
+        0.24531249701976776,
+        0.4950520992279053,
+        0.3125,
+        0.5161458849906921
+      ],
+      "conf": 0.1865234375,
+      "area": 0.0014172387938016229,
+      "id": 83,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+      "box": [
+        0.9085937738418579,
+        0.5625,
+        0.9437500238418579,
+        0.5776041746139526
+      ],
+      "conf": 0.1556396484375,
+      "area": 0.0005310061387717724,
+      "id": 84,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036030_neg.jpg",
+      "box": [
+        0.903124988079071,
+        0.5447916984558105,
+        0.948437511920929,
+        0.5583333373069763
+      ],
+      "conf": 0.4140625,
+      "area": 0.0006136058333012784,
+      "id": 85,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036030_neg.jpg",
+      "box": [
+        0.9046875238418579,
+        0.5442708730697632,
+        0.9453125,
+        0.5567708611488342
+      ],
+      "conf": 0.1865234375,
+      "area": 0.0005078117176893215,
+      "id": 86,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0365583_neg.jpg",
+      "box": [
+        0.5152344107627869,
+        0.5609375238418579,
+        0.553515613079071,
+        0.5765625238418579
+      ],
+      "conf": 0.68701171875,
+      "area": 0.0005981437861919403,
+      "id": 87,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0455698_neg.jpg",
+      "box": [
+        0.3658203184604645,
+        0.52734375,
+        0.4019531309604645,
+        0.5447916984558105
+      ],
+      "conf": 0.24072265625,
+      "area": 0.000630443450063467,
+      "id": 88,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0485754_neg.jpg",
+      "box": [
+        0.4273437559604645,
+        0.5682291984558105,
+        0.48320314288139343,
+        0.5895833373069763
+      ],
+      "conf": 0.6826171875,
+      "area": 0.0011928291044505102,
+      "id": 89,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0495893_neg.jpg",
+      "box": [
+        0.571093738079071,
+        0.6343750357627869,
+        0.596875011920929,
+        0.6567708849906921
+      ],
+      "conf": 0.21142578125,
+      "area": 0.0005773935218655879,
+      "id": 90,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0495898_neg.jpg",
+      "box": [
+        0.33417969942092896,
+        0.5234375,
+        0.38164064288139343,
+        0.5369791984558105
+      ],
+      "conf": 0.1961669921875,
+      "area": 0.0006427017847698835,
+      "id": 91,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_002060.jpg",
+      "box": [
+        0.6148437857627869,
+        0.7898437976837158,
+        0.702343761920929,
+        0.831250011920929
+      ],
+      "conf": 0.583984375,
+      "area": 0.003623042758555073,
+      "id": 92,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+      "box": [
+        0.251953125,
+        0.7585937976837158,
+        0.3931640684604645,
+        0.8093750476837158
+      ],
+      "conf": 0.57861328125,
+      "area": 0.007170868222601712,
+      "id": 93,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+      "box": [
+        0.259765625,
+        0.7644531726837158,
+        0.37968751788139343,
+        0.8070312738418579
+      ],
+      "conf": 0.4619140625,
+      "area": 0.005106046486179849,
+      "id": 94,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003082.jpg",
+      "box": [
+        0.39042970538139343,
+        0.60546875,
+        0.5289062857627869,
+        0.651171863079071
+      ],
+      "conf": 0.2451171875,
+      "area": 0.006328810811973895,
+      "id": 95,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_001666.jpg",
+      "box": [
+        0.0,
+        0.5757812857627869,
+        0.41718751192092896,
+        0.984375
+      ],
+      "conf": 0.59716796875,
+      "area": 0.170460195029154,
+      "id": 96,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_001666.jpg",
+      "box": [
+        0.0,
+        0.5679687857627869,
+        0.375,
+        0.995312511920929
+      ],
+      "conf": 0.217041015625,
+      "area": 0.16025389730930328,
+      "id": 97,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_004153.jpg",
+      "box": [
+        0.909375011920929,
+        0.8304687738418579,
+        0.9898437857627869,
+        0.8757812976837158
+      ],
+      "conf": 0.611328125,
+      "area": 0.0036462432332342587,
+      "id": 98,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_004153.jpg",
+      "box": [
+        0.9109375476837158,
+        0.8304687738418579,
+        0.9906250238418579,
+        0.874218761920929
+      ],
+      "conf": 0.1683349609375,
+      "area": 0.0034863261319699745,
+      "id": 99,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_004157.jpg",
+      "box": [
+        0.501171886920929,
+        0.665234386920929,
+        0.5390625,
+        0.6917968988418579
+      ],
+      "conf": 0.5263671875,
+      "area": 0.0010064698616041312,
+      "id": 100,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_004242.jpg",
+      "box": [
+        0.7710937857627869,
+        0.5316406488418579,
+        0.82421875,
+        0.574999988079071
+      ],
+      "conf": 0.51953125,
+      "area": 0.00230346334632614,
+      "id": 101,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_004242.jpg",
+      "box": [
+        0.729296863079071,
+        0.8562500476837158,
+        0.862500011920929,
+        0.991406261920929
+      ],
+      "conf": 0.1787109375,
+      "area": 0.018003233321941536,
+      "id": 102,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_009627.jpg",
+      "box": [
+        0.7265625,
+        0.706250011920929,
+        0.8828125,
+        0.8031250238418579
+      ],
+      "conf": 0.75439453125,
+      "area": 0.01513672061264515,
+      "id": 103,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_000303.jpg",
+      "box": [
+        0.8031250238418579,
+        0.8882812857627869,
+        0.9078125357627869,
+        0.9976562857627869
+      ],
+      "conf": 0.401611328125,
+      "area": 0.011450196616351604,
+      "id": 104,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_000636.jpg",
+      "box": [
+        0.06484375149011612,
+        0.9031250476837158,
+        0.2523437440395355,
+        0.9968750476837158
+      ],
+      "conf": 0.30908203125,
+      "area": 0.01757812430150807,
+      "id": 105,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_001429.jpg",
+      "box": [
+        0.31464844942092896,
+        0.662109375,
+        0.45703125,
+        0.733203113079071
+      ],
+      "conf": 0.256103515625,
+      "area": 0.010122525531333082,
+      "id": 106,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_003164.jpg",
+      "box": [
+        0.505078136920929,
+        0.4371093809604645,
+        0.74609375,
+        0.6156250238418579
+      ],
+      "conf": 0.783203125,
+      "area": 0.04302505711326354,
+      "id": 107,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_003164.jpg",
+      "box": [
+        0.21523438394069672,
+        0.25605469942092896,
+        0.37617188692092896,
+        0.3519531190395355
+      ],
+      "conf": 0.2281494140625,
+      "area": 0.015433652193169056,
+      "id": 108,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_003405.jpg",
+      "box": [
+        0.359375,
+        0.667187511920929,
+        0.4957031309604645,
+        0.7859375476837158
+      ],
+      "conf": 0.76708984375,
+      "area": 0.016188970427029048,
+      "id": 109,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_004867.jpg",
+      "box": [
+        0.4761718809604645,
+        0.36406251788139343,
+        0.5894531607627869,
+        0.4515625238418579
+      ],
+      "conf": 0.5166015625,
+      "area": 0.009912112657912253,
+      "id": 110,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_005187.jpg",
+      "box": [
+        0.807812511920929,
+        0.6363281607627869,
+        1.0,
+        0.755078136920929
+      ],
+      "conf": 0.2081298828125,
+      "area": 0.022822259627282904,
+      "id": 111,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_005358.jpg",
+      "box": [
+        0.06582031399011612,
+        0.723828136920929,
+        0.15361328423023224,
+        0.7679687738418579
+      ],
+      "conf": 0.2371826171875,
+      "area": 0.0038752376235788866,
+      "id": 112,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_007292.jpg",
+      "box": [
+        0.34101563692092896,
+        0.7281250357627869,
+        0.498046875,
+        0.8070312738418579
+      ],
+      "conf": 0.5458984375,
+      "area": 0.012390744257718467,
+      "id": 113,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_007292.jpg",
+      "box": [
+        0.897656261920929,
+        0.8296875357627869,
+        0.999218761920929,
+        0.9984375238418579
+      ],
+      "conf": 0.1663818359375,
+      "area": 0.017138670664280653,
+      "id": 114,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_007567.jpg",
+      "box": [
+        0.66015625,
+        0.8812500238418579,
+        0.7484375238418579,
+        0.9710937738418579
+      ],
+      "conf": 0.3251953125,
+      "area": 0.007931520696729422,
+      "id": 115,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_007567.jpg",
+      "box": [
+        0.6695312857627869,
+        0.8960937857627869,
+        0.7476562857627869,
+        0.9671875238418579
+      ],
+      "conf": 0.153564453125,
+      "area": 0.005554198287427425,
+      "id": 116,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_008920.jpg",
+      "box": [
+        0.6292968988418579,
+        0.84375,
+        0.987500011920929,
+        0.9984375238418579
+      ],
+      "conf": 0.2017822265625,
+      "area": 0.05540955259464653,
+      "id": 117,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_009188.jpg",
+      "box": [
+        0.6851562857627869,
+        0.666796863079071,
+        0.7574219107627869,
+        0.721484363079071
+      ],
+      "conf": 0.2220458984375,
+      "area": 0.0039520263671875,
+      "id": 118,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_009188.jpg",
+      "box": [
+        0.684765636920929,
+        0.658984363079071,
+        0.7761719226837158,
+        0.723828136920929
+      ],
+      "conf": 0.218017578125,
+      "area": 0.005927128521726388,
+      "id": 119,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_009188.jpg",
+      "box": [
+        0.7578125,
+        0.8562500476837158,
+        0.8843750357627869,
+        0.9242187738418579
+      ],
+      "conf": 0.2001953125,
+      "area": 0.008602294335140925,
+      "id": 120,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_009979.jpg",
+      "box": [
+        0.5660156011581421,
+        0.719531238079071,
+        0.647265613079071,
+        0.772656261920929
+      ],
+      "conf": 0.22607421875,
+      "area": 0.00431640882045059,
+      "id": 121,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_009979.jpg",
+      "box": [
+        0.910937488079071,
+        0.12656249105930328,
+        1.0,
+        0.16289062798023224
+      ],
+      "conf": 0.1993408203125,
+      "area": 0.0032354751275853744,
+      "id": 122,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_011692.jpg",
+      "box": [
+        0.5835937857627869,
+        0.6449218988418579,
+        0.9226562976837158,
+        0.87890625
+      ],
+      "conf": 0.322021484375,
+      "area": 0.07933532185386838,
+      "id": 123,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_012130.jpg",
+      "box": [
+        0.84375,
+        0.9343750476837158,
+        0.9812500476837158,
+        1.0
+      ],
+      "conf": 0.19775390625,
+      "area": 0.009023434072730652,
+      "id": 124,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_012136.jpg",
+      "box": [
+        0.783203125,
+        0.6519531607627869,
+        0.835156261920929,
+        0.689453125
+      ],
+      "conf": 0.312255859375,
+      "area": 0.0019482407765458731,
+      "id": 125,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_012582.jpg",
+      "box": [
+        0.86328125,
+        0.9515625238418579,
+        0.9507812857627869,
+        0.999218761920929
+      ],
+      "conf": 0.2120361328125,
+      "area": 0.004169922536238602,
+      "id": 126,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_012722.jpg",
+      "box": [
+        0.8179687857627869,
+        0.8523437976837158,
+        0.944531261920929,
+        0.897656261920929
+      ],
+      "conf": 0.5166015625,
+      "area": 0.0057348576746889535,
+      "id": 127,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD markings",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Japan_012722.jpg",
+      "box": [
+        0.81640625,
+        0.8492187857627869,
+        0.9507812857627869,
+        0.9000000357627869
+      ],
+      "conf": 0.33544921875,
+      "area": 0.0068237322848290205,
+      "id": 128,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_000006.jpg",
+      "box": [
+        0.3125,
+        0.6464435458183289,
+        0.3499999940395355,
+        0.7057182788848877
+      ],
+      "conf": 0.187744140625,
+      "area": 0.0022228021366910156,
+      "id": 129,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_000128.jpg",
+      "box": [
+        0.3687500059604645,
+        0.8891472816467285,
+        0.41484376788139343,
+        0.9279069900512695
+      ],
+      "conf": 0.43115234375,
+      "area": 0.0017865807713235426,
+      "id": 130,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_000132.jpg",
+      "box": [
+        0.42070314288139343,
+        0.7635983228683472,
+        0.4417968690395355,
+        0.7887029051780701
+      ],
+      "conf": 0.33642578125,
+      "area": 0.0005295491845558331,
+      "id": 131,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_001224.jpg",
+      "box": [
+        0.1123046875,
+        0.7175732254981995,
+        0.15097656846046448,
+        0.7824267745018005
+      ],
+      "conf": 0.30322265625,
+      "area": 0.0025080087269309104,
+      "id": 132,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_001224.jpg",
+      "box": [
+        0.17021484673023224,
+        0.6345885396003723,
+        0.23515625298023224,
+        0.6806136965751648
+      ],
+      "conf": 0.20751953125,
+      "area": 0.0029889384168200195,
+      "id": 133,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_003035.jpg",
+      "box": [
+        0.750781238079071,
+        0.6617852449417114,
+        0.914843738079071,
+        0.8451882600784302
+      ],
+      "conf": 0.5419921875,
+      "area": 0.03008955717086792,
+      "id": 134,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_005264.jpg",
+      "box": [
+        0.778124988079071,
+        0.9519379734992981,
+        0.8460937738418579,
+        0.9968992471694946
+      ],
+      "conf": 0.5322265625,
+      "area": 0.003055963177711618,
+      "id": 135,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_005350.jpg",
+      "box": [
+        0.10195312649011612,
+        0.65969318151474,
+        0.13115234673023224,
+        0.6799163222312927
+      ],
+      "conf": 0.1900634765625,
+      "area": 0.000590499939729483,
+      "id": 136,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Norway_007780.jpg",
+      "box": [
+        0.34785157442092896,
+        0.9177126884460449,
+        0.3824218809604645,
+        0.9497907757759094
+      ],
+      "conf": 0.1505126953125,
+      "area": 0.0011089493121954064,
+      "id": 137,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_United_States_004254.jpg",
+      "box": [
+        0.20820312201976776,
+        0.768359363079071,
+        0.23496094346046448,
+        0.7875000238418579
+      ],
+      "conf": 0.1661376953125,
+      "area": 0.0005121623829476007,
+      "id": 138,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_United_States_004647.jpg",
+      "box": [
+        0.591796875,
+        0.771484375,
+        0.625,
+        0.797656238079071
+      ],
+      "conf": 0.61767578125,
+      "area": 0.0008689876412972808,
+      "id": 139,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/stellenbosch_1280/images/sa_complex_G0064339_neg.jpg",
+      "box": [
+        0.516406238079071,
+        0.5661458373069763,
+        0.5621094107627869,
+        0.5833333730697632
+      ],
+      "conf": 0.7568359375,
+      "area": 0.0007855249149741894,
+      "id": 140,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/stellenbosch_1280/images/sa_complex_G0365574_neg.jpg",
+      "box": [
+        0.40742188692092896,
+        0.5973958373069763,
+        0.4410156309604645,
+        0.6166666746139526
+      ],
+      "conf": 0.404541015625,
+      "area": 0.0006473795759180945,
+      "id": 141,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/stellenbosch_1280/images/sa_complex_G0485790_neg.jpg",
+      "box": [
+        0.7476562857627869,
+        0.6088541746139526,
+        0.8218750357627869,
+        0.6520833969116211
+      ],
+      "conf": 0.2213134765625,
+      "area": 0.003208418842405081,
+      "id": 142,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/stellenbosch_1280/images/sa_complex_G0485861_neg.jpg",
+      "box": [
+        0.928906261920929,
+        0.1015625074505806,
+        0.961718738079071,
+        0.1328125
+      ],
+      "conf": 0.263671875,
+      "area": 0.001025389635469942,
+      "id": 143,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_009638.jpg",
+      "box": [
+        0.3470703065395355,
+        0.602343738079071,
+        0.639843761920929,
+        0.711718738079071
+      ],
+      "conf": 0.22607421875,
+      "area": 0.03202209668233991,
+      "id": 144,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_009928.jpg",
+      "box": [
+        0.49687501788139343,
+        0.4613281190395355,
+        0.58203125,
+        0.501171886920929
+      ],
+      "conf": 0.1571044921875,
+      "area": 0.00339294514618782,
+      "id": 145,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20568.jpg",
+      "box": [
+        0.90234375,
+        0.7402777671813965,
+        0.9390625357627869,
+        0.7708333730697632
+      ],
+      "conf": 0.161376953125,
+      "area": 0.0011219647464670857,
+      "id": 146,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007616.jpg",
+      "box": [
+        0.5234375,
+        0.936718761920929,
+        0.677734375,
+        1.0
+      ],
+      "conf": 0.2288818359375,
+      "area": 0.009764097281731665,
+      "id": 147,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0455_jpg.rf.1b0cd7e8dc9d78d147d7238dcec645db.jpg",
+      "box": [
+        0.19511719048023224,
+        0.3583984375,
+        0.34257814288139343,
+        0.5648437738418579
+      ],
+      "conf": 0.2039794921875,
+      "area": 0.030442625915748422,
+      "id": 148,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-529_jpg.rf.395bedb53c0403cfb0f83578d822b6b8.jpg",
+      "box": [
+        0.3187499940395355,
+        0.23203125596046448,
+        0.583203136920929,
+        0.4341796934604645
+      ],
+      "conf": 0.186279296875,
+      "area": 0.05345878962543793,
+      "id": 149,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0023_jpg.rf.f81bee6d395ed23eaa2b6b530d79db03.jpg",
+      "box": [
+        0.15419922769069672,
+        0.35546875,
+        0.29179689288139343,
+        0.3960937559604645
+      ],
+      "conf": 0.20556640625,
+      "area": 0.00558990596851805,
+      "id": 150,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-165_jpg.rf.a4b4be5d004a62f1bbf126232edb2785.jpg",
+      "box": [
+        0.3062500059604645,
+        0.4214843809604645,
+        0.6636719107627869,
+        0.6207031607627869
+      ],
+      "conf": 0.2340087890625,
+      "area": 0.0712051557493405,
+      "id": 151,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-398_jpg.rf.0c484369fdb23fdec1b9250477fc5d1d.jpg",
+      "box": [
+        0.17265625298023224,
+        0.029835939407348633,
+        0.24785156548023224,
+        0.07080469280481339
+      ],
+      "conf": 0.15869140625,
+      "area": 0.0030806582144577987,
+      "id": 152,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0495898_neg.jpg",
+      "box": [
+        0.33417969942092896,
+        0.5234375,
+        0.38164064288139343,
+        0.5369791984558105
+      ],
+      "conf": 0.1961669921875,
+      "area": 0.0006427017847698835,
+      "id": 153,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-72_jpg.rf.02fb39f41fc685d8b616b0751976a8a3.jpg",
+      "box": [
+        0.6703125238418579,
+        0.653515636920929,
+        0.7578125,
+        0.69921875
+      ],
+      "conf": 0.2069091796875,
+      "area": 0.003999021304771588,
+      "id": 154,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011712_test.jpg",
+      "box": [
+        0.5601562857627869,
+        0.5333333611488342,
+        0.600390613079071,
+        0.5458333492279053
+      ],
+      "conf": 0.2288818359375,
+      "area": 0.0005029286118229948,
+      "id": 155,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+      "box": [
+        0.9085937738418579,
+        0.5625,
+        0.9437500238418579,
+        0.5776041746139526
+      ],
+      "conf": 0.1556396484375,
+      "area": 0.0005310061387717724,
+      "id": 156,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_114119_color_png.rf.b896ea50e332c4dcbb6dc7c2557031e1.jpg",
+      "box": [
+        0.8453125357627869,
+        0.5791667103767395,
+        1.0,
+        0.9166666865348816
+      ],
+      "conf": 0.2493896484375,
+      "area": 0.05220701549202289,
+      "id": 157,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_008425.jpg",
+      "box": [
+        0.4488281309604645,
+        0.735156238079071,
+        0.567187488079071,
+        0.8070312738418579
+      ],
+      "conf": 0.196533203125,
+      "area": 0.00850708302576031,
+      "id": 158,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011760_test.jpg",
+      "box": [
+        0.35078126192092896,
+        0.6302083730697632,
+        0.3990234434604645,
+        0.6447917222976685
+      ],
+      "conf": 0.161865234375,
+      "area": 0.0007035325809070514,
+      "id": 159,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011195.jpg",
+      "box": [
+        0.7054687738418579,
+        0.5786458849906921,
+        0.7691406607627869,
+        0.596875011920929
+      ],
+      "conf": 0.193115234375,
+      "area": 0.0011606829085692993,
+      "id": 160,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/535.jpg",
+      "box": [
+        0.7734375,
+        0.5791667103767395,
+        0.8179687857627869,
+        0.6052083373069763
+      ],
+      "conf": 0.1806640625,
+      "area": 0.0011596671305582618,
+      "id": 161,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002024.jpg",
+      "box": [
+        0.2529296875,
+        0.671093761920929,
+        0.4429687559604645,
+        0.7457031607627869
+      ],
+      "conf": 0.248046875,
+      "area": 0.014178700654301934,
+      "id": 162,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_005193.jpg",
+      "box": [
+        0.3916015625,
+        0.8421875238418579,
+        0.46601563692092896,
+        0.90234375
+      ],
+      "conf": 0.1895751953125,
+      "area": 0.004476469890214219,
+      "id": 163,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011875_test.jpg",
+      "box": [
+        0.716015636920929,
+        0.6156250238418579,
+        0.75,
+        0.6328125596046448
+      ],
+      "conf": 0.4091796875,
+      "area": 0.0005841074557970671,
+      "id": 164,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_000085.jpg",
+      "box": [
+        0.719531238079071,
+        0.9500000476837158,
+        0.827343761920929,
+        1.0
+      ],
+      "conf": 0.35498046875,
+      "area": 0.005390621051191147,
+      "id": 165,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Norway_007540.jpg",
+      "box": [
+        0.4117187559604645,
+        0.7343096137046814,
+        0.43046876788139343,
+        0.7726638913154602
+      ],
+      "conf": 0.361083984375,
+      "area": 0.0007191431624207212,
+      "id": 166,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0043_jpg.rf.4886df4634009fa5cffcb821be5bfdcd.jpg",
+      "box": [
+        0.823437511920929,
+        0.23261718451976776,
+        0.8890625238418579,
+        0.2662109434604645
+      ],
+      "conf": 0.29248046875,
+      "area": 0.0022045908309520357,
+      "id": 167,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-558_jpg.rf.8ea5bd335e315b5c35f3f933216a2fe8.jpg",
+      "box": [
+        0.673828125,
+        0.4598958492279053,
+        0.8187499642372131,
+        0.5322916507720947
+      ],
+      "conf": 0.32080078125,
+      "area": 0.01049173271283621,
+      "id": 168,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_011338.jpg",
+      "box": [
+        0.65234375,
+        0.731640636920929,
+        0.710156261920929,
+        0.764843761920929
+      ],
+      "conf": 0.260498046875,
+      "area": 0.0019195560598745942,
+      "id": 169,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_000809.jpg",
+      "box": [
+        0.905468761920929,
+        0.4195312559604645,
+        0.996874988079071,
+        0.482421875
+      ],
+      "conf": 0.362060546875,
+      "area": 0.005748594147153341,
+      "id": 170,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_004885.jpg",
+      "box": [
+        0.4437500238418579,
+        0.6714844107627869,
+        0.5121093988418579,
+        0.7144531607627869
+      ],
+      "conf": 0.307373046875,
+      "area": 0.00293731689453125,
+      "id": 171,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/1503.jpg",
+      "box": [
+        0.0,
+        0.9173611402511597,
+        0.06230468675494194,
+        0.9986111521720886
+      ],
+      "conf": 0.31494140625,
+      "area": 0.005062256541568777,
+      "id": 172,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_002860.jpg",
+      "box": [
+        0.2750000059604645,
+        0.9304687976837158,
+        0.34843751788139343,
+        0.9976562857627869
+      ],
+      "conf": 0.275146484375,
+      "area": 0.004934081956744052,
+      "id": 173,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_021757_color_png.rf.8e44f95d4ac1c18b02b69125bb0794f4.jpg",
+      "box": [
+        0.22382812201976776,
+        0.14231115579605103,
+        0.8015625476837158,
+        0.8088017106056213
+      ],
+      "conf": 0.401123046875,
+      "area": 0.3850545378933532,
+      "id": 174,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_001940.jpg",
+      "box": [
+        0.5542969107627869,
+        0.7718750238418579,
+        0.672656238079071,
+        0.8640625476837158
+      ],
+      "conf": 0.291015625,
+      "area": 0.010911253308876212,
+      "id": 175,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Czech_002819.jpg",
+      "box": [
+        0.06645508110523224,
+        0.6722656488418579,
+        0.16933594644069672,
+        0.7230468988418579
+      ],
+      "conf": 0.2705078125,
+      "area": 0.0052244189428165555,
+      "id": 176,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007343.jpg",
+      "box": [
+        0.05751953274011612,
+        0.721484363079071,
+        0.1689453125,
+        0.7890625
+      ],
+      "conf": 0.260498046875,
+      "area": 0.007529946601134707,
+      "id": 177,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Norway_007540.jpg",
+      "box": [
+        0.22675780951976776,
+        0.6642259359359741,
+        0.2572265565395355,
+        0.7001394629478455
+      ],
+      "conf": 0.28466796875,
+      "area": 0.0010942401691123038,
+      "id": 178,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/434.jpg",
+      "box": [
+        0.32695314288139343,
+        0.7243055701255798,
+        0.3568359315395355,
+        0.8138889074325562
+      ],
+      "conf": 0.28857421875,
+      "area": 0.002676999936035429,
+      "id": 179,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/64.jpg",
+      "box": [
+        0.69140625,
+        0.5486111044883728,
+        0.75390625,
+        0.6076388955116272
+      ],
+      "conf": 0.29833984375,
+      "area": 0.0036892369389533997,
+      "id": 180,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/26.jpg",
+      "box": [
+        0.8453125357627869,
+        0.800000011920929,
+        0.934374988079071,
+        0.863194465637207
+      ],
+      "conf": 0.302490234375,
+      "area": 0.005628253020759644,
+      "id": 181,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/977.jpg",
+      "box": [
+        0.43867188692092896,
+        0.8798611164093018,
+        0.466796875,
+        0.9055556058883667
+      ],
+      "conf": 0.277587890625,
+      "area": 0.0007226572102965179,
+      "id": 182,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Roboflow-YOLOv8",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/0083_jpg.rf.b188224840bd444a0fcebcf750681fd4.jpg",
+      "box": [
+        0.14492188394069672,
+        0.265625,
+        0.28437501192092896,
+        0.31132814288139343
+      ],
+      "conf": 0.25390625,
+      "area": 0.006373446233337798,
+      "id": 183,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/255.jpg",
+      "box": [
+        0.03632812574505806,
+        0.8958333730697632,
+        0.07124023884534836,
+        0.9229167103767395
+      ],
+      "conf": 0.67919921875,
+      "area": 0.0009455365351944689,
+      "id": 184,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/301.jpg",
+      "box": [
+        0.15000000596046448,
+        0.6777777671813965,
+        0.21816407144069672,
+        0.7048611044883728
+      ],
+      "conf": 0.455078125,
+      "area": 0.0018461103776159504,
+      "id": 185,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/India_007342.jpg",
+      "box": [
+        0.47578126192092896,
+        0.7886719107627869,
+        0.51171875,
+        0.8179687857627869
+      ],
+      "conf": 0.662109375,
+      "area": 0.0010528560960665345,
+      "id": 186,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-135_jpg.rf.5f0fb06ed79bee89c8378fc74adf59ec.jpg",
+      "box": [
+        0.828125,
+        0.10507813096046448,
+        1.0,
+        0.20917969942092896
+      ],
+      "conf": 0.6513671875,
+      "area": 0.017892457079142332,
+      "id": 187,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_009490.jpg",
+      "box": [
+        0.5859375,
+        0.9281250238418579,
+        0.757031261920929,
+        0.984375
+      ],
+      "conf": 0.69677734375,
+      "area": 0.009624020028859093,
+      "id": 188,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0485754_neg.jpg",
+      "box": [
+        0.4273437559604645,
+        0.5682291984558105,
+        0.48320314288139343,
+        0.5895833373069763
+      ],
+      "conf": 0.6826171875,
+      "area": 0.0011928291044505102,
+      "id": 189,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_005304.jpg",
+      "box": [
+        0.7683594226837158,
+        0.8132812976837158,
+        0.870312511920929,
+        0.8882812857627869
+      ],
+      "conf": 0.466796875,
+      "area": 0.0076464804774154516,
+      "id": 190,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_011700.jpg",
+      "box": [
+        0.330078125,
+        0.9460937976837158,
+        0.38203126192092896,
+        0.9898437857627869
+      ],
+      "conf": 0.501953125,
+      "area": 0.0022729491209609876,
+      "id": 191,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/30579.jpg",
+      "box": [
+        0.45625001192092896,
+        0.8180555701255798,
+        0.48710939288139343,
+        0.8381944894790649
+      ],
+      "conf": 0.5361328125,
+      "area": 0.0006214745844612679,
+      "id": 192,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_000302.jpg",
+      "box": [
+        0.6949219107627869,
+        0.7152343988418579,
+        0.8687500357627869,
+        0.8132812976837158
+      ],
+      "conf": 0.63525390625,
+      "area": 0.017043308587744832,
+      "id": 193,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_041332_color_png.rf.02ac0e8130dab6565574d4bff41423a4.jpg",
+      "box": [
+        0.12968750298023224,
+        0.16770833730697632,
+        0.809374988079071,
+        0.6760417222976685
+      ],
+      "conf": 0.650390625,
+      "area": 0.34550784003610335,
+      "id": 194,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-216_jpg.rf.1a3dd495b3e6ba5f9cc43cec992021d7.jpg",
+      "box": [
+        0.23105469346046448,
+        0.16582031548023224,
+        0.58203125,
+        0.3095703125
+      ],
+      "conf": 0.70751953125,
+      "area": 0.05045287895656658,
+      "id": 195,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20492.jpg",
+      "box": [
+        0.13847656548023224,
+        0.5861111283302307,
+        0.20683594048023224,
+        0.6055555939674377
+      ],
+      "conf": 0.53125,
+      "area": 0.0013292115181684494,
+      "id": 196,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_008734.jpg",
+      "box": [
+        0.06118164211511612,
+        0.12392578274011612,
+        0.11533202975988388,
+        0.16396485269069672
+      ],
+      "conf": 0.5244140625,
+      "area": 0.0021681311587599117,
+      "id": 197,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/184.jpg",
+      "box": [
+        0.42070314288139343,
+        0.6819444894790649,
+        0.4632812440395355,
+        0.706250011920929
+      ],
+      "conf": 0.58056640625,
+      "area": 0.0010348829932311787,
+      "id": 198,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_000623.jpg",
+      "box": [
+        0.31562501192092896,
+        0.4117187559604645,
+        0.4749999940395355,
+        0.5054687857627869
+      ],
+      "conf": 0.67919921875,
+      "area": 0.014941409323363963,
+      "id": 199,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Surface_188_jpg.rf.53b948a53cd07fdad5ede9d3815920f9.jpg",
+      "box": [
+        0.61328125,
+        0.08872070163488388,
+        0.7398437857627869,
+        0.17128907144069672
+      ],
+      "conf": 0.466796875,
+      "area": 0.010450062256423198,
+      "id": 200,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20136.jpg",
+      "box": [
+        0.574999988079071,
+        0.6868055462837219,
+        0.6617187857627869,
+        0.7277777791023254
+      ],
+      "conf": 0.609375,
+      "area": 0.00355306276844658,
+      "id": 201,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "Stellenbosch",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0011988_test.jpg",
+      "box": [
+        0.74609375,
+        0.5520833730697632,
+        0.7953125238418579,
+        0.5625
+      ],
+      "conf": 0.740234375,
+      "area": 0.0005126936050743325,
+      "id": 202,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    },
+    {
+      "kind": "pos_fp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_009293.jpg",
+      "box": [
+        0.369140625,
+        0.9007812738418579,
+        0.43281251192092896,
+        0.9421875476837158
+      ],
+      "conf": 0.68359375,
+      "area": 0.0026364155858757954,
+      "id": 203,
+      "raw_reply": "ERROR: <urlopen error [Errno 111] Connection refused>",
+      "pred_label": "error",
+      "pred_is_pothole": null,
+      "latency_s": 0.0,
+      "usage": {}
+    }
+  ]
+}

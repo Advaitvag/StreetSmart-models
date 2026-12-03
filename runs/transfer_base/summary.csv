@@ -1,0 +1,8 @@
+config,train_images,source,val_images,mAP50,mAP50-95,d_mAP50_vs_all,d_mAP50-95_vs_all
+-dataset-generic,9576,BharatPotHole,460,0.1961,0.0601,,
+-dataset-generic,9576,CuratedRGB,32,0.6896,0.221,,
+-dataset-generic,9576,HRP4K,270,0.3872,0.1874,,
+-dataset-generic,9576,PData,101,0.8998,0.5286,,
+-dataset-generic,9576,RDD,362,0.5587,0.2552,,
+-dataset-generic,9576,Roboflow-YOLOv8,30,0.6188,0.2646,,
+-dataset-generic,9576,dataset-generic,182,0.2783,0.1038,,

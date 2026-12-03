@@ -1,0 +1,83 @@
+{
+  "fit_counts": {
+    "0": {
+      "potholes": 6964,
+      "false_alarms": 4567,
+      "background": 80520
+    },
+    "1": {
+      "potholes": 2573,
+      "false_alarms": 593,
+      "background": 20149
+    },
+    "2": {
+      "potholes": 1113,
+      "false_alarms": 105,
+      "background": 5067
+    }
+  },
+  "val": {
+    "counts": {
+      "potholes": 1412,
+      "false_alarms": 157
+    },
+    "model_logit": {
+      "auc": 0.8591643961675177,
+      "fa_kept_at_90pct_recall": 0.4968152866242038
+    },
+    "P": {
+      "probe_alone": {
+        "auc": 0.875110517673806,
+        "fa_kept_at_90pct_recall": 0.42038216560509556
+      },
+      "alpha_0.25": {
+        "auc": 0.8725438010862309,
+        "fa_kept_at_90pct_recall": 0.40764331210191085
+      },
+      "alpha_0.5": {
+        "auc": 0.8765585247469371,
+        "fa_kept_at_90pct_recall": 0.40764331210191085
+      },
+      "alpha_1": {
+        "auc": 0.8783538730806012,
+        "fa_kept_at_90pct_recall": 0.4140127388535032
+      },
+      "alpha_2": {
+        "auc": 0.8781959906894499,
+        "fa_kept_at_90pct_recall": 0.42038216560509556
+      },
+      "background_logit_change_at_alpha_1": {
+        "mean": -64.5785665663621,
+        "max": 2570.8967615222437,
+        "share_raised": 0.6987859097127223
+      }
+    },
+    "PB": {
+      "probe_alone": {
+        "auc": 0.8786967034156727,
+        "fa_kept_at_90pct_recall": 0.36942675159235666
+      },
+      "alpha_0.25": {
+        "auc": 0.8674599880911568,
+        "fa_kept_at_90pct_recall": 0.43312101910828027
+      },
+      "alpha_0.5": {
+        "auc": 0.8702973602064199,
+        "fa_kept_at_90pct_recall": 0.4140127388535032
+      },
+      "alpha_1": {
+        "auc": 0.8735858248678299,
+        "fa_kept_at_90pct_recall": 0.36942675159235666
+      },
+      "alpha_2": {
+        "auc": 0.8761480305299435,
+        "fa_kept_at_90pct_recall": 0.3630573248407643
+      },
+      "background_logit_change_at_alpha_1": {
+        "mean": -13.324453724900513,
+        "max": 1.3049570279778546,
+        "share_raised": 8.549931600547196e-05
+      }
+    }
+  }
+}

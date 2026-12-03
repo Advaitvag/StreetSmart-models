@@ -1,0 +1,6 @@
+timestamp,model,event,epoch,precision,recall,mAP50,mAP50-95,elapsed_s,exit
+2026-11-28T14:57:49-05:00,ft_v3neg-yolo26m,start,0,,,,,,
+2026-11-28T15:13:59-05:00,ft_v3neg-yolo26m,start,0,,,,,,
+2026-11-28T15:22:43-05:00,ft_v3neg-yolo26m,end,1,0.5713,0.4239,0.4301,0.1901,524,1
+2026-11-28T19:42:14-05:00,ft_v3neg-yolo26m,start,1,0.5713,0.4239,0.4301,0.1901,,
+2026-11-28T21:06:05-05:00,ft_v3neg-yolo26m,end,11,0.5620,0.4264,0.4278,0.1911,5031,130

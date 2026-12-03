@@ -1,0 +1,60 @@
+{
+  "config": "all",
+  "excluded": [],
+  "train_images": 11001,
+  "model": "yolo26s",
+  "epochs": 25,
+  "imgsz": 640,
+  "weights": "/home/ad/potholes/runs/ablate_sources_v2/all/train/weights/last.pt",
+  "val_per_source": {
+    "BharatPotHole": {
+      "images": 460,
+      "mAP50": 0.1867,
+      "mAP50-95": 0.0547,
+      "precision": 0.303,
+      "recall": 0.2772
+    },
+    "CuratedRGB": {
+      "images": 32,
+      "mAP50": 0.5267,
+      "mAP50-95": 0.1437,
+      "precision": 0.543,
+      "recall": 0.5676
+    },
+    "HRP4K": {
+      "images": 270,
+      "mAP50": 0.4106,
+      "mAP50-95": 0.2057,
+      "precision": 0.577,
+      "recall": 0.3616
+    },
+    "PData": {
+      "images": 101,
+      "mAP50": 0.8872,
+      "mAP50-95": 0.5482,
+      "precision": 0.7995,
+      "recall": 0.8614
+    },
+    "RDD": {
+      "images": 362,
+      "mAP50": 0.5585,
+      "mAP50-95": 0.2565,
+      "precision": 0.602,
+      "recall": 0.5316
+    },
+    "Roboflow-YOLOv8": {
+      "images": 30,
+      "mAP50": 0.7065,
+      "mAP50-95": 0.3684,
+      "precision": 0.6678,
+      "recall": 0.6667
+    },
+    "dataset-generic": {
+      "images": 182,
+      "mAP50": 0.6217,
+      "mAP50-95": 0.3001,
+      "precision": 0.6807,
+      "recall": 0.5615
+    }
+  }
+}

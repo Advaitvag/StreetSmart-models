@@ -1,0 +1,310 @@
+{
+  "clean_v2": {
+    "baseline": {
+      "AP50_full": 0.3979,
+      "stepAP50_full": 0.3909,
+      "AP50_no_phone": 0.5199,
+      "AP50_no_phone_ign0005": 0.6134,
+      "conf0.25": {
+        "found": 1449,
+        "recall": 0.357,
+        "precision": 0.6161,
+        "false_boxes": 903
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 64,
+          "share_flagged": 0.1416,
+          "false_boxes_per_frame": 0.155
+        },
+        "conf0.45": {
+          "frames_flagged": 22,
+          "share_flagged": 0.0487,
+          "false_boxes_per_frame": 0.053
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 33,
+          "share_flagged": 0.073,
+          "false_boxes_per_frame": 0.077
+        },
+        "conf0.45": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.044
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.3674,
+      "stepAP50_full": 0.3588,
+      "AP50_no_phone": 0.4734,
+      "AP50_no_phone_ign0005": 0.5612,
+      "conf0.25": {
+        "found": 1317,
+        "recall": 0.3245,
+        "precision": 0.6189,
+        "false_boxes": 811
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 54,
+          "share_flagged": 0.1195,
+          "false_boxes_per_frame": 0.133
+        },
+        "conf0.45": {
+          "frames_flagged": 20,
+          "share_flagged": 0.0442,
+          "false_boxes_per_frame": 0.049
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 29,
+          "share_flagged": 0.0642,
+          "false_boxes_per_frame": 0.069
+        },
+        "conf0.45": {
+          "frames_flagged": 18,
+          "share_flagged": 0.0398,
+          "false_boxes_per_frame": 0.042
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.3868,
+      "stepAP50_full": 0.3788,
+      "AP50_no_phone": 0.5007,
+      "AP50_no_phone_ign0005": 0.5949,
+      "conf0.25": {
+        "found": 1394,
+        "recall": 0.3434,
+        "precision": 0.6179,
+        "false_boxes": 862
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 56,
+          "share_flagged": 0.1239,
+          "false_boxes_per_frame": 0.137
+        },
+        "conf0.45": {
+          "frames_flagged": 20,
+          "share_flagged": 0.0442,
+          "false_boxes_per_frame": 0.049
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 30,
+          "share_flagged": 0.0664,
+          "false_boxes_per_frame": 0.071
+        },
+        "conf0.45": {
+          "frames_flagged": 18,
+          "share_flagged": 0.0398,
+          "false_boxes_per_frame": 0.042
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.3918,
+      "stepAP50_full": 0.3843,
+      "AP50_no_phone": 0.5096,
+      "AP50_no_phone_ign0005": 0.6016,
+      "conf0.25": {
+        "found": 1386,
+        "recall": 0.3415,
+        "precision": 0.6249,
+        "false_boxes": 832
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 56,
+          "share_flagged": 0.1239,
+          "false_boxes_per_frame": 0.137
+        },
+        "conf0.45": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.046
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 30,
+          "share_flagged": 0.0664,
+          "false_boxes_per_frame": 0.071
+        },
+        "conf0.45": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.04
+        }
+      }
+    }
+  },
+  "soup3": {
+    "baseline": {
+      "AP50_full": 0.3847,
+      "stepAP50_full": 0.3689,
+      "AP50_no_phone": 0.5183,
+      "AP50_no_phone_ign0005": 0.6147,
+      "conf0.25": {
+        "found": 1295,
+        "recall": 0.319,
+        "precision": 0.6574,
+        "false_boxes": 675
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 24,
+          "share_flagged": 0.0531,
+          "false_boxes_per_frame": 0.06
+        },
+        "conf0.45": {
+          "frames_flagged": 10,
+          "share_flagged": 0.0221,
+          "false_boxes_per_frame": 0.022
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.042
+        },
+        "conf0.45": {
+          "frames_flagged": 9,
+          "share_flagged": 0.0199,
+          "false_boxes_per_frame": 0.02
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.3545,
+      "stepAP50_full": 0.3364,
+      "AP50_no_phone": 0.4693,
+      "AP50_no_phone_ign0005": 0.5585,
+      "conf0.25": {
+        "found": 1167,
+        "recall": 0.2875,
+        "precision": 0.6552,
+        "false_boxes": 614
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 23,
+          "share_flagged": 0.0509,
+          "false_boxes_per_frame": 0.058
+        },
+        "conf0.45": {
+          "frames_flagged": 10,
+          "share_flagged": 0.0221,
+          "false_boxes_per_frame": 0.022
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.042
+        },
+        "conf0.45": {
+          "frames_flagged": 9,
+          "share_flagged": 0.0199,
+          "false_boxes_per_frame": 0.02
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.3743,
+      "stepAP50_full": 0.3574,
+      "AP50_no_phone": 0.4999,
+      "AP50_no_phone_ign0005": 0.5961,
+      "conf0.25": {
+        "found": 1246,
+        "recall": 0.307,
+        "precision": 0.6572,
+        "false_boxes": 650
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 23,
+          "share_flagged": 0.0509,
+          "false_boxes_per_frame": 0.058
+        },
+        "conf0.45": {
+          "frames_flagged": 10,
+          "share_flagged": 0.0221,
+          "false_boxes_per_frame": 0.022
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.042
+        },
+        "conf0.45": {
+          "frames_flagged": 9,
+          "share_flagged": 0.0199,
+          "false_boxes_per_frame": 0.02
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.3793,
+      "stepAP50_full": 0.3631,
+      "AP50_no_phone": 0.5089,
+      "AP50_no_phone_ign0005": 0.6028,
+      "conf0.25": {
+        "found": 1241,
+        "recall": 0.3057,
+        "precision": 0.6629,
+        "false_boxes": 631
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 23,
+          "share_flagged": 0.0509,
+          "false_boxes_per_frame": 0.058
+        },
+        "conf0.45": {
+          "frames_flagged": 10,
+          "share_flagged": 0.0221,
+          "false_boxes_per_frame": 0.022
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.042
+        },
+        "conf0.45": {
+          "frames_flagged": 9,
+          "share_flagged": 0.0199,
+          "false_boxes_per_frame": 0.02
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "classical": {
+    "baseline": {
+      "AP50_full": 0.0054,
+      "stepAP50_full": 0.0005,
+      "AP50_no_phone": 0.0038,
+      "AP50_no_phone_ign0005": 0.0039,
+      "conf0.25": {
+        "found": 145,
+        "recall": 0.0357,
+        "precision": 0.0101,
+        "false_boxes": 14207
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 447,
+          "share_flagged": 0.9889,
+          "false_boxes_per_frame": 6.94
+        },
+        "conf0.45": {
+          "frames_flagged": 447,
+          "share_flagged": 0.9889,
+          "false_boxes_per_frame": 6.94
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 446,
+          "share_flagged": 0.9867,
+          "false_boxes_per_frame": 6.217
+        },
+        "conf0.45": {
+          "frames_flagged": 446,
+          "share_flagged": 0.9867,
+          "false_boxes_per_frame": 6.217
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.0069,
+      "stepAP50_full": 0.0007,
+      "AP50_no_phone": 0.0052,
+      "AP50_no_phone_ign0005": 0.0053,
+      "conf0.25": {
+        "found": 143,
+        "recall": 0.0352,
+        "precision": 0.0129,
+        "false_boxes": 10946
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 418,
+          "share_flagged": 0.9248,
+          "false_boxes_per_frame": 4.162
+        },
+        "conf0.45": {
+          "frames_flagged": 418,
+          "share_flagged": 0.9248,
+          "false_boxes_per_frame": 4.162
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 409,
+          "share_flagged": 0.9049,
+          "false_boxes_per_frame": 3.816
+        },
+        "conf0.45": {
+          "frames_flagged": 409,
+          "share_flagged": 0.9049,
+          "false_boxes_per_frame": 3.816
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.0063,
+      "stepAP50_full": 0.0006,
+      "AP50_no_phone": 0.0047,
+      "AP50_no_phone_ign0005": 0.0047,
+      "conf0.25": {
+        "found": 144,
+        "recall": 0.0355,
+        "precision": 0.0118,
+        "false_boxes": 12027
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 436,
+          "share_flagged": 0.9646,
+          "false_boxes_per_frame": 4.923
+        },
+        "conf0.45": {
+          "frames_flagged": 436,
+          "share_flagged": 0.9646,
+          "false_boxes_per_frame": 4.923
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 428,
+          "share_flagged": 0.9469,
+          "false_boxes_per_frame": 4.507
+        },
+        "conf0.45": {
+          "frames_flagged": 428,
+          "share_flagged": 0.9469,
+          "false_boxes_per_frame": 4.507
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.0056,
+      "stepAP50_full": 0.0008,
+      "AP50_no_phone": 0.0041,
+      "AP50_no_phone_ign0005": 0.0042,
+      "conf0.25": {
+        "found": 144,
+        "recall": 0.0355,
+        "precision": 0.0117,
+        "false_boxes": 12166
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 436,
+          "share_flagged": 0.9646,
+          "false_boxes_per_frame": 5.084
+        },
+        "conf0.45": {
+          "frames_flagged": 430,
+          "share_flagged": 0.9513,
+          "false_boxes_per_frame": 4.489
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 428,
+          "share_flagged": 0.9469,
+          "false_boxes_per_frame": 4.666
+        },
+        "conf0.45": {
+          "frames_flagged": 420,
+          "share_flagged": 0.9292,
+          "false_boxes_per_frame": 4.086
+        }
+      }
+    }
+  }
+}

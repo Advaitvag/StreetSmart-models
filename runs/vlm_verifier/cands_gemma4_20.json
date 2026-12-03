@@ -1,0 +1,282 @@
+[
+  {
+    "kind": "tp",
+    "source": "RDD",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007634.jpg",
+    "box": [
+      0.49101564288139343,
+      0.2750000059604645,
+      0.639453113079071,
+      0.3785156309604645
+    ],
+    "conf": 0.8154296875,
+    "area": 0.015365597500931472,
+    "id": 52
+  },
+  {
+    "kind": "tp",
+    "source": "CuratedRGB",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_36_jpg.rf.f9a7eb4ed3e443f5a88a45c3b6c5e8ab.jpg",
+    "box": [
+      0.88671875,
+      0.66015625,
+      1.0,
+      0.996874988079071
+    ],
+    "conf": 0.5185546875,
+    "area": 0.03814391954801977,
+    "id": 53
+  },
+  {
+    "kind": "tp",
+    "source": "HRP4K",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20251.jpg",
+    "box": [
+      0.694531261920929,
+      0.6621527671813965,
+      0.735546886920929,
+      0.6833333373069763
+    ],
+    "conf": 0.4775390625,
+    "area": 0.0008687343215569854,
+    "id": 54
+  },
+  {
+    "kind": "tp",
+    "source": "RDD",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007250.jpg",
+    "box": [
+      0.28632813692092896,
+      0.6695312857627869,
+      0.4144531488418579,
+      0.7621093988418579
+    ],
+    "conf": 0.70068359375,
+    "area": 0.011861571841873086,
+    "id": 55
+  },
+  {
+    "kind": "tp",
+    "source": "RDD",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002319.jpg",
+    "box": [
+      0.3179687559604645,
+      0.8796875476837158,
+      0.45585939288139343,
+      0.95703125
+    ],
+    "conf": 0.81982421875,
+    "area": 0.010664972374215154,
+    "id": 56
+  },
+  {
+    "kind": "tp",
+    "source": "PData",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_114841_color_png.rf.0a855d7c1c5e5d848108df9add099fa9.jpg",
+    "box": [
+      0.115234375,
+      0.10729166865348816,
+      0.776562511920929,
+      0.9354166984558105
+    ],
+    "conf": 0.8544921875,
+    "area": 0.5476623830967586,
+    "id": 57
+  },
+  {
+    "kind": "tp",
+    "source": "RDD",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002393.jpg",
+    "box": [
+      0.36328125,
+      0.82421875,
+      0.4253906309604645,
+      0.8578125238418579
+    ],
+    "conf": 0.6416015625,
+    "area": 0.0020864884974436393,
+    "id": 58
+  },
+  {
+    "kind": "tp",
+    "source": "RDD",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_010766.jpg",
+    "box": [
+      0.8296875357627869,
+      0.753125011920929,
+      0.928906261920929,
+      0.8062500357627869
+    ],
+    "conf": 0.5546875,
+    "area": 0.00527099719271007,
+    "id": 59
+  },
+  {
+    "kind": "tp",
+    "source": "PData",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_111554_color_png.rf.9d6109e1701f6ba9ff2b1af49bcf2005.jpg",
+    "box": [
+      0.31171876192092896,
+      0.13645833730697632,
+      0.7710937857627869,
+      0.8036458492279053
+    ],
+    "conf": 0.82666015625,
+    "area": 0.3064892791956666,
+    "id": 60
+  },
+  {
+    "kind": "tp",
+    "source": "dataset-generic",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-544_jpg.rf.1696075b72562916060477389b97635d.jpg",
+    "box": [
+      0.23554687201976776,
+      0.5979166626930237,
+      0.8843749761581421,
+      0.846875011920929
+    ],
+    "conf": 0.7724609375,
+    "area": 0.1615311737389611,
+    "id": 61
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0034205_neg.jpg",
+    "box": [
+      0.5328125357627869,
+      0.5541666746139526,
+      0.587109386920929,
+      0.5661458373069763
+    ],
+    "conf": 0.2744140625,
+    "area": 0.0006504308137422754,
+    "id": 80
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036014_neg.jpg",
+    "box": [
+      0.19140625,
+      0.5354167222976685,
+      0.24257813394069672,
+      0.5546875
+    ],
+    "conf": 0.64599609375,
+    "area": 0.0009861220000306758,
+    "id": 81
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+    "box": [
+      0.9632812738418579,
+      0.565625011920929,
+      0.999218761920929,
+      0.5843750238418579
+    ],
+    "conf": 0.39697265625,
+    "area": 0.0006738283298908243,
+    "id": 82
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036030_neg.jpg",
+    "box": [
+      0.903124988079071,
+      0.5447916984558105,
+      0.948437511920929,
+      0.5583333373069763
+    ],
+    "conf": 0.4140625,
+    "area": 0.0006136058333012784,
+    "id": 85
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0365583_neg.jpg",
+    "box": [
+      0.5152344107627869,
+      0.5609375238418579,
+      0.553515613079071,
+      0.5765625238418579
+    ],
+    "conf": 0.68701171875,
+    "area": 0.0005981437861919403,
+    "id": 87
+  },
+  {
+    "kind": "neg_fp",
+    "source": "Stellenbosch empty",
+    "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0485754_neg.jpg",
+    "box": [
+      0.4273437559604645,
+      0.5682291984558105,
+      0.48320314288139343,
+      0.5895833373069763
+    ],
+    "conf": 0.6826171875,
+    "area": 0.0011928291044505102,
+    "id": 89
+  },
+  {
+    "kind": "neg_fp",
+    "source": "RDD empty",
+    "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_002060.jpg",
+    "box": [
+      0.6148437857627869,
+      0.7898437976837158,
+      0.702343761920929,
+      0.831250011920929
+    ],
+    "conf": 0.583984375,
+    "area": 0.003623042758555073,
+    "id": 92
+  },
+  {
+    "kind": "neg_fp",
+    "source": "RDD empty",
+    "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+    "box": [
+      0.251953125,
+      0.7585937976837158,
+      0.3931640684604645,
+      0.8093750476837158
+    ],
+    "conf": 0.57861328125,
+    "area": 0.007170868222601712,
+    "id": 93
+  },
+  {
+    "kind": "neg_fp",
+    "source": "RDD empty",
+    "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+    "box": [
+      0.259765625,
+      0.7644531726837158,
+      0.37968751788139343,
+      0.8070312738418579
+    ],
+    "conf": 0.4619140625,
+    "area": 0.005106046486179849,
+    "id": 94
+  },
+  {
+    "kind": "neg_fp",
+    "source": "RDD cracks",
+    "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_001666.jpg",
+    "box": [
+      0.0,
+      0.5757812857627869,
+      0.41718751192092896,
+      0.984375
+    ],
+    "conf": 0.59716796875,
+    "area": 0.170460195029154,
+    "id": 96
+  }
+]

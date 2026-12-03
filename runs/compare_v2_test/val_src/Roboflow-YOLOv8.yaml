@@ -1,0 +1,6 @@
+path: /home/ad/potholes/runs/compare_v2_test/val_src
+train: Roboflow-YOLOv8.txt
+val: Roboflow-YOLOv8.txt
+nc: 1
+names:
+  0: pothole

@@ -1,0 +1,464 @@
+{
+  "clean_v2": {
+    "baseline": {
+      "AP50_full": 0.3979,
+      "stepAP50_full": 0.3909,
+      "AP50_no_phone": 0.5199,
+      "AP50_no_phone_ign0005": 0.6134,
+      "conf0.25": {
+        "found": 1449,
+        "recall": 0.357,
+        "precision": 0.6161,
+        "false_boxes": 903
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 64,
+          "share_flagged": 0.1416,
+          "false_boxes_per_frame": 0.155
+        },
+        "conf0.45": {
+          "frames_flagged": 22,
+          "share_flagged": 0.0487,
+          "false_boxes_per_frame": 0.053
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 33,
+          "share_flagged": 0.073,
+          "false_boxes_per_frame": 0.077
+        },
+        "conf0.45": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.044
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.3674,
+      "stepAP50_full": 0.3588,
+      "AP50_no_phone": 0.4734,
+      "AP50_no_phone_ign0005": 0.5612,
+      "conf0.25": {
+        "found": 1317,
+        "recall": 0.3245,
+        "precision": 0.6189,
+        "false_boxes": 811
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 54,
+          "share_flagged": 0.1195,
+          "false_boxes_per_frame": 0.133
+        },
+        "conf0.45": {
+          "frames_flagged": 20,
+          "share_flagged": 0.0442,
+          "false_boxes_per_frame": 0.049
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 29,
+          "share_flagged": 0.0642,
+          "false_boxes_per_frame": 0.069
+        },
+        "conf0.45": {
+          "frames_flagged": 18,
+          "share_flagged": 0.0398,
+          "false_boxes_per_frame": 0.042
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.3868,
+      "stepAP50_full": 0.3788,
+      "AP50_no_phone": 0.5007,
+      "AP50_no_phone_ign0005": 0.5949,
+      "conf0.25": {
+        "found": 1394,
+        "recall": 0.3434,
+        "precision": 0.6179,
+        "false_boxes": 862
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 56,
+          "share_flagged": 0.1239,
+          "false_boxes_per_frame": 0.137
+        },
+        "conf0.45": {
+          "frames_flagged": 20,
+          "share_flagged": 0.0442,
+          "false_boxes_per_frame": 0.049
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 30,
+          "share_flagged": 0.0664,
+          "false_boxes_per_frame": 0.071
+        },
+        "conf0.45": {
+          "frames_flagged": 18,
+          "share_flagged": 0.0398,
+          "false_boxes_per_frame": 0.042
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.3918,
+      "stepAP50_full": 0.3843,
+      "AP50_no_phone": 0.5096,
+      "AP50_no_phone_ign0005": 0.6016,
+      "conf0.25": {
+        "found": 1386,
+        "recall": 0.3415,
+        "precision": 0.6249,
+        "false_boxes": 832
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 56,
+          "share_flagged": 0.1239,
+          "false_boxes_per_frame": 0.137
+        },
+        "conf0.45": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.046
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 30,
+          "share_flagged": 0.0664,
+          "false_boxes_per_frame": 0.071
+        },
+        "conf0.45": {
+          "frames_flagged": 17,
+          "share_flagged": 0.0376,
+          "false_boxes_per_frame": 0.04
+        }
+      }
+    }
+  },
+  "dfine_m_v5mc": {
+    "baseline": {
+      "AP50_full": 0.1261,
+      "stepAP50_full": 0.1255,
+      "AP50_no_phone": 0.1788,
+      "AP50_no_phone_ign0005": 0.2278,
+      "conf0.25": {
+        "found": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_boxes": 0
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.1288,
+      "stepAP50_full": 0.1279,
+      "AP50_no_phone": 0.1722,
+      "AP50_no_phone_ign0005": 0.208,
+      "conf0.25": {
+        "found": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_boxes": 0
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.1359,
+      "stepAP50_full": 0.1351,
+      "AP50_no_phone": 0.184,
+      "AP50_no_phone_ign0005": 0.2262,
+      "conf0.25": {
+        "found": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_boxes": 0
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.1426,
+      "stepAP50_full": 0.142,
+      "AP50_no_phone": 0.1885,
+      "AP50_no_phone_ign0005": 0.2301,
+      "conf0.25": {
+        "found": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "false_boxes": 0
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        },
+        "conf0.45": {
+          "frames_flagged": 0,
+          "share_flagged": 0.0,
+          "false_boxes_per_frame": 0.0
+        }
+      }
+    }
+  },
+  "yolo26m_v5mc": {
+    "baseline": {
+      "AP50_full": 0.3076,
+      "stepAP50_full": 0.2904,
+      "AP50_no_phone": 0.4765,
+      "AP50_no_phone_ign0005": 0.5635,
+      "conf0.25": {
+        "found": 1116,
+        "recall": 0.2749,
+        "precision": 0.6287,
+        "false_boxes": 659
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 22,
+          "share_flagged": 0.0487,
+          "false_boxes_per_frame": 0.069
+        },
+        "conf0.45": {
+          "frames_flagged": 12,
+          "share_flagged": 0.0265,
+          "false_boxes_per_frame": 0.031
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 8,
+          "share_flagged": 0.0177,
+          "false_boxes_per_frame": 0.022
+        },
+        "conf0.45": {
+          "frames_flagged": 4,
+          "share_flagged": 0.0088,
+          "false_boxes_per_frame": 0.011
+        }
+      }
+    },
+    "road_strict": {
+      "AP50_full": 0.2832,
+      "stepAP50_full": 0.2637,
+      "AP50_no_phone": 0.4328,
+      "AP50_no_phone_ign0005": 0.5152,
+      "conf0.25": {
+        "found": 999,
+        "recall": 0.2461,
+        "precision": 0.6315,
+        "false_boxes": 583
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.062
+        },
+        "conf0.45": {
+          "frames_flagged": 11,
+          "share_flagged": 0.0243,
+          "false_boxes_per_frame": 0.029
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 8,
+          "share_flagged": 0.0177,
+          "false_boxes_per_frame": 0.022
+        },
+        "conf0.45": {
+          "frames_flagged": 4,
+          "share_flagged": 0.0088,
+          "false_boxes_per_frame": 0.011
+        }
+      }
+    },
+    "road_dilated": {
+      "AP50_full": 0.2999,
+      "stepAP50_full": 0.2814,
+      "AP50_no_phone": 0.4618,
+      "AP50_no_phone_ign0005": 0.5501,
+      "conf0.25": {
+        "found": 1073,
+        "recall": 0.2644,
+        "precision": 0.6334,
+        "false_boxes": 621
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 20,
+          "share_flagged": 0.0442,
+          "false_boxes_per_frame": 0.064
+        },
+        "conf0.45": {
+          "frames_flagged": 11,
+          "share_flagged": 0.0243,
+          "false_boxes_per_frame": 0.029
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 8,
+          "share_flagged": 0.0177,
+          "false_boxes_per_frame": 0.022
+        },
+        "conf0.45": {
+          "frames_flagged": 4,
+          "share_flagged": 0.0088,
+          "false_boxes_per_frame": 0.011
+        }
+      }
+    },
+    "road_soft": {
+      "AP50_full": 0.3025,
+      "stepAP50_full": 0.2841,
+      "AP50_no_phone": 0.4671,
+      "AP50_no_phone_ign0005": 0.5519,
+      "conf0.25": {
+        "found": 1063,
+        "recall": 0.2619,
+        "precision": 0.6392,
+        "false_boxes": 600
+      },
+      "FA_except_Bharat_all": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 19,
+          "share_flagged": 0.042,
+          "false_boxes_per_frame": 0.062
+        },
+        "conf0.45": {
+          "frames_flagged": 11,
+          "share_flagged": 0.0243,
+          "false_boxes_per_frame": 0.029
+        }
+      },
+      "FA_except_Bharat_ign0005": {
+        "frames": 452,
+        "conf0.25": {
+          "frames_flagged": 8,
+          "share_flagged": 0.0177,
+          "false_boxes_per_frame": 0.022
+        },
+        "conf0.45": {
+          "frames_flagged": 4,
+          "share_flagged": 0.0088,
+          "false_boxes_per_frame": 0.011
+        }
+      }
+    }
+  }
+}

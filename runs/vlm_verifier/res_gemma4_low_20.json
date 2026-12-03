@@ -1,0 +1,640 @@
+{
+  "model": "google/gemma-4-e4b",
+  "summary": {
+    "overall": {
+      "tp": {
+        "total": 10,
+        "kept_as_pothole": 5,
+        "keep_rate": 0.5,
+        "reject_rate": 0.5,
+        "parse_errors": 4,
+        "labels": {
+          "pothole": 5,
+          "parse_error": 4,
+          "manhole": 1
+        }
+      },
+      "neg_fp": {
+        "total": 10,
+        "kept_as_pothole": 4,
+        "keep_rate": 0.4,
+        "reject_rate": 0.6,
+        "parse_errors": 4,
+        "labels": {
+          "parse_error": 4,
+          "pothole": 4,
+          "manhole": 2
+        }
+      }
+    },
+    "by_conf_cut": {
+      "0.15": {
+        "tp": {
+          "total": 10,
+          "kept": 5,
+          "rate": 0.5
+        },
+        "neg_fp": {
+          "total": 10,
+          "kept": 4,
+          "rate": 0.4
+        }
+      },
+      "0.25": {
+        "tp": {
+          "total": 10,
+          "kept": 5,
+          "rate": 0.5
+        },
+        "neg_fp": {
+          "total": 10,
+          "kept": 4,
+          "rate": 0.4
+        }
+      },
+      "0.45": {
+        "tp": {
+          "total": 10,
+          "kept": 5,
+          "rate": 0.5
+        },
+        "neg_fp": {
+          "total": 7,
+          "kept": 4,
+          "rate": 0.5714
+        }
+      }
+    },
+    "by_neg_source": {
+      "RDD cracks": {
+        "total": 1,
+        "kept": 1,
+        "keep_rate": 1.0
+      },
+      "RDD empty": {
+        "total": 3,
+        "kept": 3,
+        "keep_rate": 1.0
+      },
+      "Stellenbosch empty": {
+        "total": 6,
+        "kept": 0,
+        "keep_rate": 0.0
+      }
+    },
+    "by_tp_source": {
+      "CuratedRGB": {
+        "total": 1,
+        "kept": 0,
+        "keep_rate": 0.0
+      },
+      "HRP4K": {
+        "total": 1,
+        "kept": 1,
+        "keep_rate": 1.0
+      },
+      "PData": {
+        "total": 2,
+        "kept": 1,
+        "keep_rate": 0.5
+      },
+      "RDD": {
+        "total": 5,
+        "kept": 3,
+        "keep_rate": 0.6
+      },
+      "dataset-generic": {
+        "total": 1,
+        "kept": 0,
+        "keep_rate": 0.0
+      }
+    },
+    "latency_s": {
+      "mean": 32.601,
+      "median": 33.312,
+      "p90": 37.509
+    }
+  },
+  "rows": [
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007634.jpg",
+      "box": [
+        0.49101564288139343,
+        0.2750000059604645,
+        0.639453113079071,
+        0.3785156309604645
+      ],
+      "conf": 0.8154296875,
+      "area": 0.015365597500931472,
+      "id": 52,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 39.326,
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 512,
+        "total_tokens": 973,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "CuratedRGB",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Pothole_36_jpg.rf.f9a7eb4ed3e443f5a88a45c3b6c5e8ab.jpg",
+      "box": [
+        0.88671875,
+        0.66015625,
+        1.0,
+        0.996874988079071
+      ],
+      "conf": 0.5185546875,
+      "area": 0.03814391954801977,
+      "id": 53,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 36.921,
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 512,
+        "total_tokens": 978,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "HRP4K",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20251.jpg",
+      "box": [
+        0.694531261920929,
+        0.6621527671813965,
+        0.735546886920929,
+        0.6833333373069763
+      ],
+      "conf": 0.4775390625,
+      "area": 0.0008687343215569854,
+      "id": 54,
+      "raw_reply": "```json\n{\"label\":\"pothole\",\"is_pothole\":true}\n```",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 28.489,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 394,
+        "total_tokens": 795,
+        "completion_tokens_details": {
+          "reasoning_tokens": 369
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_007250.jpg",
+      "box": [
+        0.28632813692092896,
+        0.6695312857627869,
+        0.4144531488418579,
+        0.7621093988418579
+      ],
+      "conf": 0.70068359375,
+      "area": 0.011861571841873086,
+      "id": 55,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 37.131,
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 512,
+        "total_tokens": 973,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002319.jpg",
+      "box": [
+        0.3179687559604645,
+        0.8796875476837158,
+        0.45585939288139343,
+        0.95703125
+      ],
+      "conf": 0.81982421875,
+      "area": 0.010664972374215154,
+      "id": 56,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 27.703,
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 379,
+        "total_tokens": 845,
+        "completion_tokens_details": {
+          "reasoning_tokens": 359
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_114841_color_png.rf.0a855d7c1c5e5d848108df9add099fa9.jpg",
+      "box": [
+        0.115234375,
+        0.10729166865348816,
+        0.776562511920929,
+        0.9354166984558105
+      ],
+      "conf": 0.8544921875,
+      "area": 0.5476623830967586,
+      "id": 57,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 37.492,
+      "usage": {
+        "prompt_tokens": 430,
+        "completion_tokens": 512,
+        "total_tokens": 942,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_002393.jpg",
+      "box": [
+        0.36328125,
+        0.82421875,
+        0.4253906309604645,
+        0.8578125238418579
+      ],
+      "conf": 0.6416015625,
+      "area": 0.0020864884974436393,
+      "id": 58,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 30.688,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 423,
+        "total_tokens": 892,
+        "completion_tokens_details": {
+          "reasoning_tokens": 403
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "RDD",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/Japan_010766.jpg",
+      "box": [
+        0.8296875357627869,
+        0.753125011920929,
+        0.928906261920929,
+        0.8062500357627869
+      ],
+      "conf": 0.5546875,
+      "area": 0.00527099719271007,
+      "id": 59,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 28.677,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 371,
+        "total_tokens": 840,
+        "completion_tokens_details": {
+          "reasoning_tokens": 351
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "PData",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/20250305_111554_color_png.rf.9d6109e1701f6ba9ff2b1af49bcf2005.jpg",
+      "box": [
+        0.31171876192092896,
+        0.13645833730697632,
+        0.7710937857627869,
+        0.8036458492279053
+      ],
+      "conf": 0.82666015625,
+      "area": 0.3064892791956666,
+      "id": 60,
+      "raw_reply": "```json\n{\n  \"label\": \"pothole\",\n  \"is_pothole\": true\n}\n```",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 35.937,
+      "usage": {
+        "prompt_tokens": 430,
+        "completion_tokens": 499,
+        "total_tokens": 929,
+        "completion_tokens_details": {
+          "reasoning_tokens": 466
+        }
+      }
+    },
+    {
+      "kind": "tp",
+      "source": "dataset-generic",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/img-544_jpg.rf.1696075b72562916060477389b97635d.jpg",
+      "box": [
+        0.23554687201976776,
+        0.5979166626930237,
+        0.8843749761581421,
+        0.846875011920929
+      ],
+      "conf": 0.7724609375,
+      "area": 0.1615311737389611,
+      "id": 61,
+      "raw_reply": "```json\n{\"label\":\"manhole\",\"is_pothole\":false}\n```",
+      "pred_label": "manhole",
+      "pred_is_pothole": false,
+      "latency_s": 27.218,
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 362,
+        "total_tokens": 742,
+        "completion_tokens_details": {
+          "reasoning_tokens": 338
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0034205_neg.jpg",
+      "box": [
+        0.5328125357627869,
+        0.5541666746139526,
+        0.587109386920929,
+        0.5661458373069763
+      ],
+      "conf": 0.2744140625,
+      "area": 0.0006504308137422754,
+      "id": 80,
+      "raw_reply": "```json\n{\n  \"label\": \"manhole\",\n  \"is_pothole\": false\n}\n```",
+      "pred_label": "manhole",
+      "pred_is_pothole": false,
+      "latency_s": 37.667,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 489,
+        "total_tokens": 916,
+        "completion_tokens_details": {
+          "reasoning_tokens": 457
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036014_neg.jpg",
+      "box": [
+        0.19140625,
+        0.5354167222976685,
+        0.24257813394069672,
+        0.5546875
+      ],
+      "conf": 0.64599609375,
+      "area": 0.0009861220000306758,
+      "id": 81,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 37.065,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 512,
+        "total_tokens": 939,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036025_neg.jpg",
+      "box": [
+        0.9632812738418579,
+        0.565625011920929,
+        0.999218761920929,
+        0.5843750238418579
+      ],
+      "conf": 0.39697265625,
+      "area": 0.0006738283298908243,
+      "id": 82,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 37.008,
+      "usage": {
+        "prompt_tokens": 431,
+        "completion_tokens": 512,
+        "total_tokens": 943,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0036030_neg.jpg",
+      "box": [
+        0.903124988079071,
+        0.5447916984558105,
+        0.948437511920929,
+        0.5583333373069763
+      ],
+      "conf": 0.4140625,
+      "area": 0.0006136058333012784,
+      "id": 85,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 36.607,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 512,
+        "total_tokens": 939,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0365583_neg.jpg",
+      "box": [
+        0.5152344107627869,
+        0.5609375238418579,
+        0.553515613079071,
+        0.5765625238418579
+      ],
+      "conf": 0.68701171875,
+      "area": 0.0005981437861919403,
+      "id": 87,
+      "raw_reply": "",
+      "pred_label": "parse_error",
+      "pred_is_pothole": null,
+      "latency_s": 36.596,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 512,
+        "total_tokens": 932,
+        "completion_tokens_details": {
+          "reasoning_tokens": 509
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "Stellenbosch empty",
+      "image": "/home/ad/potholes/datasets/clean_split_v3_1280/test/images/sa_complex_G0485754_neg.jpg",
+      "box": [
+        0.4273437559604645,
+        0.5682291984558105,
+        0.48320314288139343,
+        0.5895833373069763
+      ],
+      "conf": 0.6826171875,
+      "area": 0.0011928291044505102,
+      "id": 89,
+      "raw_reply": "```json\n{\"label\":\"manhole\",\"is_pothole\":false}\n```",
+      "pred_label": "manhole",
+      "pred_is_pothole": false,
+      "latency_s": 28.219,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 394,
+        "total_tokens": 821,
+        "completion_tokens_details": {
+          "reasoning_tokens": 370
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_002060.jpg",
+      "box": [
+        0.6148437857627869,
+        0.7898437976837158,
+        0.702343761920929,
+        0.831250011920929
+      ],
+      "conf": 0.583984375,
+      "area": 0.003623042758555073,
+      "id": 92,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 28.865,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 390,
+        "total_tokens": 859,
+        "completion_tokens_details": {
+          "reasoning_tokens": 370
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+      "box": [
+        0.251953125,
+        0.7585937976837158,
+        0.3931640684604645,
+        0.8093750476837158
+      ],
+      "conf": 0.57861328125,
+      "area": 0.007170868222601712,
+      "id": 93,
+      "raw_reply": "```json\n{\"label\":\"pothole\",\"is_pothole\":true}\n```",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 25.519,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 330,
+        "total_tokens": 799,
+        "completion_tokens_details": {
+          "reasoning_tokens": 305
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD empty",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_Czech_003081.jpg",
+      "box": [
+        0.259765625,
+        0.7644531726837158,
+        0.37968751788139343,
+        0.8070312738418579
+      ],
+      "conf": 0.4619140625,
+      "area": 0.005106046486179849,
+      "id": 94,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 26.391,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 346,
+        "total_tokens": 815,
+        "completion_tokens_details": {
+          "reasoning_tokens": 326
+        }
+      }
+    },
+    {
+      "kind": "neg_fp",
+      "source": "RDD cracks",
+      "image": "/home/ad/potholes/datasets/negatives_v2_1280/test/images/neg_RDD_India_001666.jpg",
+      "box": [
+        0.0,
+        0.5757812857627869,
+        0.41718751192092896,
+        0.984375
+      ],
+      "conf": 0.59716796875,
+      "area": 0.170460195029154,
+      "id": 96,
+      "raw_reply": "{\"label\":\"pothole\",\"is_pothole\":true}",
+      "pred_label": "pothole",
+      "pred_is_pothole": true,
+      "latency_s": 28.494,
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 376,
+        "total_tokens": 846,
+        "completion_tokens_details": {
+          "reasoning_tokens": 356
+        }
+      }
+    }
+  ]
+}

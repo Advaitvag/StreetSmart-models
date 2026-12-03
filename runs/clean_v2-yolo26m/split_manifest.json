@@ -1,0 +1,90 @@
+{
+  "built": "2026-11-27T05:46:35.097222+00:00",
+  "pool": "datasets/combined_v2",
+  "seed": 0,
+  "val_frac": 0.1,
+  "test_frac": 0.1,
+  "near_dup_threshold_bits_of_256": 22,
+  "pool_images": 13911,
+  "exact_duplicates_removed": 85,
+  "groups": 3933,
+  "largest_groups": [
+    1220,
+    743,
+    590,
+    420,
+    336,
+    335,
+    275,
+    260,
+    259,
+    232
+  ],
+  "near_duplicate_pairs": 36737,
+  "cross_split_links": 0,
+  "cincinnati_matches": 0,
+  "totals": {
+    "train": 11001,
+    "val": 1437,
+    "test": 1388
+  },
+  "boxes": {
+    "train": 23687,
+    "test": 3810,
+    "val": 2990
+  },
+  "per_source": {
+    "BharatPotHole": {
+      "test": 412,
+      "train": 3239,
+      "val": 460
+    },
+    "CuratedRGB": {
+      "train": 262,
+      "test": 34,
+      "val": 32
+    },
+    "HRP4K": {
+      "train": 2155,
+      "val": 270,
+      "test": 272
+    },
+    "PData": {
+      "train": 795,
+      "test": 100,
+      "val": 101
+    },
+    "RDD": {
+      "train": 2886,
+      "test": 362,
+      "val": 362
+    },
+    "Roboflow-YOLOv8": {
+      "train": 239,
+      "test": 31,
+      "val": 30
+    },
+    "dataset-generic": {
+      "train": 1425,
+      "test": 177,
+      "val": 182
+    }
+  },
+  "label_fixes": {
+    "clipped": 117,
+    "polygon_to_box": 363,
+    "duplicate_dropped": 1,
+    "degenerate_dropped": 1
+  },
+  "test_unseen_by_night": 152,
+  "test_unseen_by_night_per_source": {
+    "RDD": 82,
+    "dataset-generic": 46,
+    "CuratedRGB": 6,
+    "Roboflow-YOLOv8": 1,
+    "HRP4K": 16,
+    "BharatPotHole": 1
+  },
+  "materialized_from": "datasets/clean_split_v2",
+  "max_side": 1280
+}

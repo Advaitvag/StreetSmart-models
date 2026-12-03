@@ -1,0 +1,6 @@
+path: /home/ad/potholes/runs/compare_v2_test/val_src
+train: HRP4K.txt
+val: HRP4K.txt
+nc: 1
+names:
+  0: pothole
