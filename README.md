@@ -403,7 +403,7 @@ The deck reports a best score of 0.81 mAP@0.5 (see [§4.4](#44-readiness-for-spr
 | --- | --- |
 | Advait Vagerwal | [Self-assessment essay](StreetSmart_docs/SeniorDesign/vagerwal_self_assessment.md) |
 | Raihan Rafeek | [Self-assessment essay](StreetSmart_docs/SeniorDesign/rafeek_self_assessment.md) |
-| Sahil Thakare | Not yet in the repository |
+| Sahil Thakare | [Self-assessment essay](StreetSmart_docs/SeniorDesign/thakare_self_assessment.md) |
 
 ---
 
@@ -413,7 +413,7 @@ The deck reports a best score of 0.81 mAP@0.5 (see [§4.4](#44-readiness-for-spr
 | --- | --- | --- |
 | Advait Vagerwal | Senior Computer Science student who leads model training and testing, the dataset pipeline, and the Design 1 hardware design for StreetSmart. | [Advait Vagerwal](vagerwal_professional_bio.md) |
 | Raihan Rafeek | Senior Computer Science student interested in software engineering, AI and machine learning, and systems design, with internships at Benchmark Gensuite, Exelixi AI, and Idaho National Laboratory. | [Raihan Rafeek](raihan_professional_bio.md) |
-| Sahil Thakare | | Not yet in the repository |
+| Sahil Thakare | Senior Computer Science student who owns the map dashboard, authentication, and GPS synchronization for StreetSmart, with internships at Flamel.ai and Bendix Commercial Vehicle Systems. | [Sahil Thakare](thakare_professional_bio.md) |
 
 ---
 
@@ -472,6 +472,6 @@ Commits on `main` up to `ab9a0a8` (Nov 28), excluding merges:
 | --- | --- | --- | --- | --- |
 | Advait Vagerwal | 35 | Sep 2 to Nov 28 | 4.5 h | [vagerwal_notebook.md](notebooks/vagerwal_notebook.md): 81 h, Weeks 1 to 14, reconstructed |
 | Raihan Rafeek | 29 | Sep 16 to Nov 25 | 4.5 h | [rafeek_notebook.md](notebooks/rafeek_notebook.md): 45 h, Weeks 1 to 14, reconstructed |
-| Sahil Thakare | 4 | Oct 30 to Nov 26 | 4.5 h | Not yet in the repository |
+| Sahil Thakare | 4 | Oct 30 to Nov 26 | 4.5 h | [thakare_notebook.md](notebooks/thakare_notebook.md): 40 h, Weeks 1 to 14, reconstructed |
 
 Timed sessions, all three members present: Nov 16 advisor meeting (0.5 h) and rehearsals on Nov 17 (1.25 h) and Nov 18 (1.25 h and 1.5 h). Monday meetings are not included because attendance and length were not recorded.
