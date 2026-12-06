@@ -20,6 +20,7 @@ afterward on ``val`` in ``scripts/eval_stage2_pipeline.py``.
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import json
 import math
@@ -204,26 +205,64 @@ class Stage2ProposalDataset(Dataset):
 
 
 class DualCropVerifier(nn.Module):
-    def __init__(self, backbone_name: str = "convnext_small.fb_in22k_ft_in1k", pretrained: bool = True):
+    def __init__(
+        self,
+        backbone_name: str = "convnext_small.fb_in22k_ft_in1k",
+        pretrained: bool = True,
+        pool_patches: bool = False,
+        head_dim: int = 256,
+        freeze_below: int = 0,
+    ):
         super().__init__()
         self.backbone = timm.create_model(backbone_name, pretrained=pretrained, num_classes=0)
+        self.pool_patches = pool_patches
+        self.freeze_below = freeze_below
         dim = self.backbone.num_features
+        stream_dim = dim * 2 if pool_patches else dim
         self.geom_net = nn.Sequential(
             nn.Linear(4, 32),
             nn.GELU(),
         )
         self.head = nn.Sequential(
-            nn.LayerNorm(dim * 2 + 32),
-            nn.Dropout(0.3),
-            nn.Linear(dim * 2 + 32, 256),
+            nn.LayerNorm(stream_dim * 2 + 32),
+            nn.Dropout(0.35 if pool_patches else 0.3),
+            nn.Linear(stream_dim * 2 + 32, head_dim),
             nn.GELU(),
-            nn.Dropout(0.2),
-            nn.Linear(256, 1),
+            nn.Dropout(0.25 if pool_patches else 0.2),
+            nn.Linear(head_dim, 1),
         )
 
+    def _encode_stream(self, x: torch.Tensor) -> torch.Tensor:
+        base = self.backbone.base_model.model if hasattr(self.backbone, "base_model") else self.backbone
+        if not self.pool_patches and self.freeze_below <= 0:
+            return self.backbone(x)
+
+        if self.freeze_below > 0 and hasattr(base, "blocks"):
+            with torch.no_grad():
+                x = base.patch_embed(x)
+                x, rot = base._pos_embed(x)
+                x = base.norm_pre(x)
+                for i in range(self.freeze_below):
+                    r = rot[i] if getattr(base, "rope_mixed", False) and rot is not None else rot
+                    x = base.blocks[i](x, rope=r)
+            x = x.detach()
+            for i in range(self.freeze_below, len(base.blocks)):
+                r = rot[i] if getattr(base, "rope_mixed", False) and rot is not None else rot
+                x = base.blocks[i](x, rope=r)
+            feats = base.norm(x)
+        else:
+            feats = base.forward_features(x)
+
+        if self.pool_patches:
+            n_pre = int(getattr(base, "num_prefix_tokens", 1))
+            cls_tok = feats[:, 0]
+            patch_mean = feats[:, n_pre:].mean(dim=1)
+            return torch.cat([cls_tok, patch_mean], dim=-1)
+        return base.forward_head(feats)
+
     def forward(self, zoom: torch.Tensor, wide: torch.Tensor, geom: torch.Tensor) -> torch.Tensor:
-        fz = self.backbone(zoom)
-        fw = self.backbone(wide)
+        fz = self._encode_stream(zoom)
+        fw = self._encode_stream(wide)
         fg = self.geom_net(geom)
         return self.head(torch.cat([fz, fw, fg], dim=-1)).squeeze(-1)
 
@@ -272,6 +311,21 @@ def evaluate_proposals(model: nn.Module, loader: DataLoader, device: torch.devic
     }
 
 
+def export_clean_state_dict(model: DualCropVerifier) -> dict[str, torch.Tensor]:
+    """Return a plain DualCropVerifier state_dict (merging LoRA deltas if present)."""
+    if not hasattr(model.backbone, "merge_and_unload"):
+        return {k: v.detach().cpu() for k, v in model.state_dict().items()}
+    merged_bb = copy.deepcopy(model.backbone).cpu().merge_and_unload()
+    out: dict[str, torch.Tensor] = {}
+    for k, v in merged_bb.state_dict().items():
+        out[f"backbone.{k}"] = v.detach().cpu()
+    for k, v in model.geom_net.state_dict().items():
+        out[f"geom_net.{k}"] = v.detach().cpu()
+    for k, v in model.head.state_dict().items():
+        out[f"head.{k}"] = v.detach().cpu()
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--proposals-dir", default="runs/stage1_proposals_stage1_recall_v3neg-yolo26m")
@@ -279,8 +333,15 @@ def main() -> int:
     ap.add_argument("--out", default="runs/stage2_convnext_s")
     ap.add_argument("--backbone", default="convnext_small.fb_in22k_ft_in1k")
     ap.add_argument("--crop-size", type=int, default=224)
+    ap.add_argument("--pool-patches", action="store_true", help="Concat CLS + mean(patch tokens) for ViT backbones")
+    ap.add_argument("--head-dim", type=int, default=256)
+    ap.add_argument("--freeze-below", type=int, default=0, help="Run blocks < N under no_grad to save VRAM/time")
+    ap.add_argument("--lora-rank", type=int, default=0, help="Apply PEFT LoRA to ViT blocks >= freeze-below")
+    ap.add_argument("--lora-alpha", type=int, default=32)
+    ap.add_argument("--lora-dropout", type=float, default=0.05)
     ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--grad-accum", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--backbone-lr-mult", type=float, default=0.3)
@@ -288,6 +349,7 @@ def main() -> int:
     ap.add_argument("--pos-weight", type=float, default=1.2)
     ap.add_argument("--max-mc-neg", type=int, default=8000)
     ap.add_argument("--draw-zoom-box", action="store_true")
+    ap.add_argument("--eval-mid-epoch", action="store_true", help="Also run val at 50%% of each epoch")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
@@ -317,7 +379,51 @@ def main() -> int:
     val_loader = DataLoader(val_ds, batch_size=args.batch * 2, shuffle=False, num_workers=args.workers, pin_memory=True)
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = DualCropVerifier(args.backbone, pretrained=True).to(dev)
+    model = DualCropVerifier(
+        args.backbone,
+        pretrained=True,
+        pool_patches=args.pool_patches,
+        head_dim=args.head_dim,
+        freeze_below=args.freeze_below,
+    )
+    if args.lora_rank > 0:
+        from peft import LoraConfig, get_peft_model
+
+        n_blocks = len(model.backbone.blocks)
+        targets = [
+            f"blocks.{i}.{suf}"
+            for i in range(args.freeze_below, n_blocks)
+            for suf in ("attn.qkv", "attn.proj", "mlp.fc1", "mlp.fc2")
+        ]
+        lora_cfg = LoraConfig(
+            r=args.lora_rank,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=args.lora_dropout,
+            target_modules=targets,
+            bias="none",
+        )
+        model.backbone = get_peft_model(model.backbone, lora_cfg)
+        base = model.backbone.base_model.model
+        for p in base.norm.parameters():
+            p.requires_grad = True
+    elif args.freeze_below > 0 and hasattr(model.backbone, "blocks"):
+        for p in model.backbone.parameters():
+            p.requires_grad = False
+        for i in range(args.freeze_below, len(model.backbone.blocks)):
+            for p in model.backbone.blocks[i].parameters():
+                p.requires_grad = True
+        for p in model.backbone.norm.parameters():
+            p.requires_grad = True
+
+    model = model.to(dev)
+    bb_trainable = sum(p.numel() for n, p in model.named_parameters() if n.startswith("backbone.") and p.requires_grad)
+    head_trainable = sum(p.numel() for n, p in model.named_parameters() if not n.startswith("backbone.") and p.requires_grad)
+    total_params = sum(p.numel() for p in model.parameters())
+    print(
+        f"Model {args.backbone}: total={total_params:,} trainable_bb={bb_trainable:,} "
+        f"trainable_head={head_trainable:,} (pool_patches={args.pool_patches}, freeze_below={args.freeze_below}, lora_r={args.lora_rank})",
+        flush=True,
+    )
 
     bb_params = [p for n, p in model.named_parameters() if n.startswith("backbone.") and p.requires_grad]
     head_params = [p for n, p in model.named_parameters() if not n.startswith("backbone.") and p.requires_grad]
@@ -328,8 +434,10 @@ def main() -> int:
         ],
         weight_decay=args.weight_decay,
     )
-    total_steps = max(1, len(train_loader) * args.epochs)
-    warmup = max(1, len(train_loader) // 2)
+    accum = max(1, args.grad_accum)
+    steps_per_ep = max(1, len(train_loader) // accum)
+    total_steps = max(1, steps_per_ep * args.epochs)
+    warmup = max(1, steps_per_ep // 2)
 
     def lr_fn(step: int) -> float:
         if step < warmup:
@@ -345,10 +453,45 @@ def main() -> int:
     csv_path.write_text("epoch,train_loss,val_auroc,val_ap,tp_keep_05,neg_rej_05,tp_keep_03,neg_rej_03,elapsed_s\n")
 
     best_score = -1.0
+
+    def run_val_and_save(tag_ep: float, avg_loss: float, dt: float) -> None:
+        nonlocal best_score
+        val_m = evaluate_proposals(model, val_loader, dev)
+        score = 0.5 * val_m["auroc"] + 0.5 * val_m["ap"]
+        print(
+            f"[ep {tag_ep:.2f}/{args.epochs}] loss={avg_loss:.4f} AUROC={val_m['auroc']:.4f} AP={val_m['ap']:.4f} "
+            f"TP@0.5={val_m['tp_keep_05']:.3f} negRej@0.5={val_m['neg_rej_05']:.3f} "
+            f"TP@0.3={val_m['tp_keep_03']:.3f} negRej@0.3={val_m['neg_rej_03']:.3f} ({dt:.1f}s)",
+            flush=True,
+        )
+        with open(csv_path, "a") as f:
+            f.write(
+                f"{tag_ep:.2f},{avg_loss:.5f},{val_m['auroc']},{val_m['ap']},"
+                f"{val_m['tp_keep_05']},{val_m['neg_rej_05']},{val_m['tp_keep_03']},{val_m['neg_rej_03']},{dt:.1f}\n"
+            )
+        ckpt = {
+            "epoch": tag_ep,
+            "backbone": args.backbone,
+            "crop_size": args.crop_size,
+            "draw_zoom_box": args.draw_zoom_box,
+            "pool_patches": args.pool_patches,
+            "head_dim": args.head_dim,
+            "model": export_clean_state_dict(model),
+            "val": val_m,
+        }
+        torch.save(ckpt, out / "weights" / "last.pt")
+        if score > best_score:
+            best_score = score
+            torch.save(ckpt, out / "weights" / "best.pt")
+            print(f"  -> saved best.pt (score={best_score:.4f})", flush=True)
+        model.train()
+
+    mid_step = len(train_loader) // 2
     for epoch in range(1, args.epochs + 1):
         t0 = time.time()
         model.train()
         loss_sum, steps = 0.0, 0
+        optimizer.zero_grad(set_to_none=True)
         for step, (zoom, wide, geom, y) in enumerate(train_loader, 1):
             zoom = zoom.to(dev, non_blocking=True)
             wide = wide.to(dev, non_blocking=True)
@@ -357,49 +500,25 @@ def main() -> int:
             # Light label smoothing (0.02)
             y_smooth = y * 0.96 + 0.02
 
-            optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 logits = model(zoom, wide, geom)
                 loss = criterion(logits, y_smooth)
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 2.0)
-            optimizer.step()
-            scheduler.step()
+            (loss / accum).backward()
+
+            if step % accum == 0 or step == len(train_loader):
+                nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                optimizer.step()
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
 
             loss_sum += float(loss.item())
             steps += 1
             if step % 200 == 0 or step == len(train_loader):
                 print(f"  ep {epoch}/{args.epochs} step {step}/{len(train_loader)} loss={loss_sum/steps:.4f}", flush=True)
+            if args.eval_mid_epoch and step == mid_step:
+                run_val_and_save(epoch - 0.5, loss_sum / max(1, steps), time.time() - t0)
 
-        val_m = evaluate_proposals(model, val_loader, dev)
-        dt = time.time() - t0
-        avg_loss = loss_sum / max(1, steps)
-        # Select on balanced AUROC + AP on val proposals
-        score = 0.5 * val_m["auroc"] + 0.5 * val_m["ap"]
-        print(
-            f"[ep {epoch}/{args.epochs}] loss={avg_loss:.4f} AUROC={val_m['auroc']:.4f} AP={val_m['ap']:.4f} "
-            f"TP@0.5={val_m['tp_keep_05']:.3f} negRej@0.5={val_m['neg_rej_05']:.3f} "
-            f"TP@0.3={val_m['tp_keep_03']:.3f} negRej@0.3={val_m['neg_rej_03']:.3f} ({dt:.1f}s)",
-            flush=True,
-        )
-        with open(csv_path, "a") as f:
-            f.write(
-                f"{epoch},{avg_loss:.5f},{val_m['auroc']},{val_m['ap']},"
-                f"{val_m['tp_keep_05']},{val_m['neg_rej_05']},{val_m['tp_keep_03']},{val_m['neg_rej_03']},{dt:.1f}\n"
-            )
-        ckpt = {
-            "epoch": epoch,
-            "backbone": args.backbone,
-            "crop_size": args.crop_size,
-            "draw_zoom_box": args.draw_zoom_box,
-            "model": model.state_dict(),
-            "val": val_m,
-        }
-        torch.save(ckpt, out / "weights" / "last.pt")
-        if score > best_score:
-            best_score = score
-            torch.save(ckpt, out / "weights" / "best.pt")
-            print(f"  -> saved best.pt (score={best_score:.4f})", flush=True)
+        run_val_and_save(float(epoch), loss_sum / max(1, steps), time.time() - t0)
 
     (out / ".done").write_text("ok\n")
     print(f"Done. Best score={best_score:.4f} -> {out}")

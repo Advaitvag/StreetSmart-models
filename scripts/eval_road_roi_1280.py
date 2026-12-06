@@ -195,6 +195,7 @@ def predict_road_roi_band(
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", required=True)
+    ap.add_argument("--preds-name", default=None, help="Optional cache name for Stage-1 preds_<preds-name>_<split>.json")
     ap.add_argument("--weights", required=True)
     ap.add_argument("--mode", choices=("full_1280", "road_roi_tiles", "road_roi_band"), required=True)
     ap.add_argument("--split-eval", choices=("val", "test", "both"), default="both")
@@ -232,7 +233,8 @@ def main() -> int:
         else:
             pos_all, src_map, gts, neg = load_test_sets(v3, nd, neg_list)
         paths = sorted({Path(p) for p in pos_all + list(neg)})
-        cache = out_dir / f"preds_{args.name}_{sp}.json"
+        preds_key = args.preds_name or args.name
+        cache = out_dir / f"preds_{preds_key}_{sp}.json"
         if cache.exists():
             preds = json.loads(cache.read_text())["preds"]
             print(f"[cache hit] {cache}")

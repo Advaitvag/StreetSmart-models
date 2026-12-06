@@ -1,0 +1,769 @@
+{
+  "stage1_preds": "runs/eval_false_alarms/preds_clean_v2.json",
+  "stage2_ckpt": "runs/stage2_dinov3_l_v2/weights/best.pt",
+  "min_s1_conf": 0.01,
+  "selected_alpha": 0.65,
+  "val_ap50_by_alpha": {
+    "0": 0.2796,
+    "0.2": 0.4692,
+    "0.35": 0.4797,
+    "0.5": 0.4825,
+    "0.65": 0.483
+  },
+  "val": {
+    "all_sizes": {
+      "stage1_only": {
+        "images": 1279,
+        "potholes": 2475,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.4761,
+        "thresholds": {
+          "0.05": {
+            "found": 1412,
+            "recall": 0.5705,
+            "precision": 0.3334,
+            "F2": 0.4995,
+            "pos_false_boxes": 2823,
+            "neg_flagged_share": 0.4098,
+            "neg_boxes_per_frame": 0.863
+          },
+          "0.1": {
+            "found": 1299,
+            "recall": 0.5248,
+            "precision": 0.4358,
+            "F2": 0.5042,
+            "pos_false_boxes": 1682,
+            "neg_flagged_share": 0.306,
+            "neg_boxes_per_frame": 0.454
+          },
+          "0.15": {
+            "found": 1209,
+            "recall": 0.4885,
+            "precision": 0.4949,
+            "F2": 0.4898,
+            "pos_false_boxes": 1234,
+            "neg_flagged_share": 0.2022,
+            "neg_boxes_per_frame": 0.257
+          },
+          "0.25": {
+            "found": 1088,
+            "recall": 0.4396,
+            "precision": 0.5942,
+            "F2": 0.4637,
+            "pos_false_boxes": 743,
+            "neg_flagged_share": 0.1366,
+            "neg_boxes_per_frame": 0.169
+          },
+          "0.35": {
+            "found": 970,
+            "recall": 0.3919,
+            "precision": 0.6817,
+            "F2": 0.4283,
+            "pos_false_boxes": 453,
+            "neg_flagged_share": 0.1038,
+            "neg_boxes_per_frame": 0.115
+          },
+          "0.45": {
+            "found": 863,
+            "recall": 0.3487,
+            "precision": 0.7465,
+            "F2": 0.3903,
+            "pos_false_boxes": 293,
+            "neg_flagged_share": 0.0546,
+            "neg_boxes_per_frame": 0.066
+          }
+        }
+      },
+      "stage2_pure": {
+        "images": 1279,
+        "potholes": 2475,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.2796,
+        "thresholds": {
+          "0.05": {
+            "found": 1633,
+            "recall": 0.6598,
+            "precision": 0.1737,
+            "F2": 0.423,
+            "pos_false_boxes": 7769,
+            "neg_flagged_share": 0.5355,
+            "neg_boxes_per_frame": 1.852
+          },
+          "0.1": {
+            "found": 1616,
+            "recall": 0.6529,
+            "precision": 0.1814,
+            "F2": 0.4296,
+            "pos_false_boxes": 7291,
+            "neg_flagged_share": 0.4044,
+            "neg_boxes_per_frame": 1.005
+          },
+          "0.15": {
+            "found": 1605,
+            "recall": 0.6485,
+            "precision": 0.188,
+            "F2": 0.4353,
+            "pos_false_boxes": 6932,
+            "neg_flagged_share": 0.2623,
+            "neg_boxes_per_frame": 0.699
+          },
+          "0.25": {
+            "found": 1580,
+            "recall": 0.6384,
+            "precision": 0.1984,
+            "F2": 0.4423,
+            "pos_false_boxes": 6383,
+            "neg_flagged_share": 0.1858,
+            "neg_boxes_per_frame": 0.415
+          },
+          "0.35": {
+            "found": 1555,
+            "recall": 0.6283,
+            "precision": 0.2083,
+            "F2": 0.4477,
+            "pos_false_boxes": 5911,
+            "neg_flagged_share": 0.1366,
+            "neg_boxes_per_frame": 0.317
+          },
+          "0.45": {
+            "found": 1526,
+            "recall": 0.6166,
+            "precision": 0.2204,
+            "F2": 0.4535,
+            "pos_false_boxes": 5399,
+            "neg_flagged_share": 0.1093,
+            "neg_boxes_per_frame": 0.23
+          }
+        }
+      },
+      "stage2_fused": {
+        "images": 1279,
+        "potholes": 2475,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.483,
+        "thresholds": {
+          "0.05": {
+            "found": 1609,
+            "recall": 0.6501,
+            "precision": 0.2041,
+            "F2": 0.4524,
+            "pos_false_boxes": 6273,
+            "neg_flagged_share": 0.4481,
+            "neg_boxes_per_frame": 1.066
+          },
+          "0.1": {
+            "found": 1455,
+            "recall": 0.5879,
+            "precision": 0.3082,
+            "F2": 0.4976,
+            "pos_false_boxes": 3266,
+            "neg_flagged_share": 0.2568,
+            "neg_boxes_per_frame": 0.415
+          },
+          "0.15": {
+            "found": 1364,
+            "recall": 0.5511,
+            "precision": 0.3912,
+            "F2": 0.5094,
+            "pos_false_boxes": 2123,
+            "neg_flagged_share": 0.1749,
+            "neg_boxes_per_frame": 0.23
+          },
+          "0.25": {
+            "found": 1213,
+            "recall": 0.4901,
+            "precision": 0.5065,
+            "F2": 0.4933,
+            "pos_false_boxes": 1182,
+            "neg_flagged_share": 0.0874,
+            "neg_boxes_per_frame": 0.093
+          },
+          "0.35": {
+            "found": 1102,
+            "recall": 0.4453,
+            "precision": 0.6002,
+            "F2": 0.4695,
+            "pos_false_boxes": 734,
+            "neg_flagged_share": 0.0546,
+            "neg_boxes_per_frame": 0.055
+          },
+          "0.45": {
+            "found": 978,
+            "recall": 0.3952,
+            "precision": 0.683,
+            "F2": 0.4315,
+            "pos_false_boxes": 454,
+            "neg_flagged_share": 0.0273,
+            "neg_boxes_per_frame": 0.027
+          }
+        }
+      }
+    },
+    "ignore_below_0.0005": {
+      "stage1_only": {
+        "images": 1279,
+        "potholes": 1890,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.5315,
+        "thresholds": {
+          "0.05": {
+            "found": 1182,
+            "recall": 0.6254,
+            "precision": 0.3505,
+            "F2": 0.5406,
+            "pos_false_boxes": 2190,
+            "neg_flagged_share": 0.3333,
+            "neg_boxes_per_frame": 0.639
+          },
+          "0.1": {
+            "found": 1112,
+            "recall": 0.5884,
+            "precision": 0.4455,
+            "F2": 0.5529,
+            "pos_false_boxes": 1384,
+            "neg_flagged_share": 0.2404,
+            "neg_boxes_per_frame": 0.361
+          },
+          "0.15": {
+            "found": 1055,
+            "recall": 0.5582,
+            "precision": 0.4983,
+            "F2": 0.5451,
+            "pos_false_boxes": 1062,
+            "neg_flagged_share": 0.1639,
+            "neg_boxes_per_frame": 0.213
+          },
+          "0.25": {
+            "found": 980,
+            "recall": 0.5185,
+            "precision": 0.5875,
+            "F2": 0.531,
+            "pos_false_boxes": 688,
+            "neg_flagged_share": 0.1148,
+            "neg_boxes_per_frame": 0.142
+          },
+          "0.35": {
+            "found": 889,
+            "recall": 0.4704,
+            "precision": 0.6745,
+            "F2": 0.5007,
+            "pos_false_boxes": 429,
+            "neg_flagged_share": 0.0984,
+            "neg_boxes_per_frame": 0.109
+          },
+          "0.45": {
+            "found": 799,
+            "recall": 0.4228,
+            "precision": 0.7337,
+            "F2": 0.4619,
+            "pos_false_boxes": 290,
+            "neg_flagged_share": 0.0546,
+            "neg_boxes_per_frame": 0.066
+          }
+        }
+      },
+      "stage2_pure": {
+        "images": 1279,
+        "potholes": 1890,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.3215,
+        "thresholds": {
+          "0.05": {
+            "found": 1335,
+            "recall": 0.7063,
+            "precision": 0.1953,
+            "F2": 0.4636,
+            "pos_false_boxes": 5502,
+            "neg_flagged_share": 0.3934,
+            "neg_boxes_per_frame": 1.066
+          },
+          "0.1": {
+            "found": 1332,
+            "recall": 0.7048,
+            "precision": 0.2033,
+            "F2": 0.4719,
+            "pos_false_boxes": 5220,
+            "neg_flagged_share": 0.2623,
+            "neg_boxes_per_frame": 0.699
+          },
+          "0.15": {
+            "found": 1329,
+            "recall": 0.7032,
+            "precision": 0.2102,
+            "F2": 0.4786,
+            "pos_false_boxes": 4995,
+            "neg_flagged_share": 0.1967,
+            "neg_boxes_per_frame": 0.546
+          },
+          "0.25": {
+            "found": 1321,
+            "recall": 0.6989,
+            "precision": 0.222,
+            "F2": 0.4889,
+            "pos_false_boxes": 4630,
+            "neg_flagged_share": 0.153,
+            "neg_boxes_per_frame": 0.355
+          },
+          "0.35": {
+            "found": 1308,
+            "recall": 0.6921,
+            "precision": 0.2329,
+            "F2": 0.4964,
+            "pos_false_boxes": 4307,
+            "neg_flagged_share": 0.1148,
+            "neg_boxes_per_frame": 0.273
+          },
+          "0.45": {
+            "found": 1289,
+            "recall": 0.682,
+            "precision": 0.2481,
+            "F2": 0.5053,
+            "pos_false_boxes": 3907,
+            "neg_flagged_share": 0.0874,
+            "neg_boxes_per_frame": 0.197
+          }
+        }
+      },
+      "stage2_fused": {
+        "images": 1279,
+        "potholes": 1890,
+        "neg_frames_non_bharat": 183,
+        "AP50": 0.5396,
+        "thresholds": {
+          "0.05": {
+            "found": 1324,
+            "recall": 0.7005,
+            "precision": 0.2266,
+            "F2": 0.494,
+            "pos_false_boxes": 4518,
+            "neg_flagged_share": 0.3661,
+            "neg_boxes_per_frame": 0.776
+          },
+          "0.1": {
+            "found": 1219,
+            "recall": 0.645,
+            "precision": 0.3264,
+            "F2": 0.5396,
+            "pos_false_boxes": 2516,
+            "neg_flagged_share": 0.1913,
+            "neg_boxes_per_frame": 0.322
+          },
+          "0.15": {
+            "found": 1162,
+            "recall": 0.6148,
+            "precision": 0.4004,
+            "F2": 0.5553,
+            "pos_false_boxes": 1740,
+            "neg_flagged_share": 0.1421,
+            "neg_boxes_per_frame": 0.191
+          },
+          "0.25": {
+            "found": 1071,
+            "recall": 0.5667,
+            "precision": 0.51,
+            "F2": 0.5543,
+            "pos_false_boxes": 1029,
+            "neg_flagged_share": 0.071,
+            "neg_boxes_per_frame": 0.077
+          },
+          "0.35": {
+            "found": 990,
+            "recall": 0.5238,
+            "precision": 0.5932,
+            "F2": 0.5364,
+            "pos_false_boxes": 679,
+            "neg_flagged_share": 0.0437,
+            "neg_boxes_per_frame": 0.044
+          },
+          "0.45": {
+            "found": 895,
+            "recall": 0.4735,
+            "precision": 0.6745,
+            "F2": 0.5035,
+            "pos_false_boxes": 432,
+            "neg_flagged_share": 0.0273,
+            "neg_boxes_per_frame": 0.027
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "all_sizes": {
+      "stage1_only": {
+        "images": 1721,
+        "potholes": 4059,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.4164,
+        "thresholds": {
+          "0.05": {
+            "found": 1945,
+            "recall": 0.4792,
+            "precision": 0.3466,
+            "F2": 0.4451,
+            "pos_false_boxes": 3666,
+            "neg_flagged_share": 0.4049,
+            "neg_boxes_per_frame": 0.987
+          },
+          "0.1": {
+            "found": 1772,
+            "recall": 0.4366,
+            "precision": 0.453,
+            "F2": 0.4397,
+            "pos_false_boxes": 2140,
+            "neg_flagged_share": 0.2743,
+            "neg_boxes_per_frame": 0.469
+          },
+          "0.15": {
+            "found": 1641,
+            "recall": 0.4043,
+            "precision": 0.5203,
+            "F2": 0.4232,
+            "pos_false_boxes": 1513,
+            "neg_flagged_share": 0.2102,
+            "neg_boxes_per_frame": 0.296
+          },
+          "0.25": {
+            "found": 1449,
+            "recall": 0.357,
+            "precision": 0.6161,
+            "F2": 0.3898,
+            "pos_false_boxes": 903,
+            "neg_flagged_share": 0.1416,
+            "neg_boxes_per_frame": 0.155
+          },
+          "0.35": {
+            "found": 1265,
+            "recall": 0.3117,
+            "precision": 0.6913,
+            "F2": 0.3501,
+            "pos_false_boxes": 565,
+            "neg_flagged_share": 0.0774,
+            "neg_boxes_per_frame": 0.086
+          },
+          "0.45": {
+            "found": 1079,
+            "recall": 0.2658,
+            "precision": 0.7514,
+            "F2": 0.3053,
+            "pos_false_boxes": 357,
+            "neg_flagged_share": 0.0487,
+            "neg_boxes_per_frame": 0.053
+          }
+        }
+      },
+      "stage2_pure": {
+        "images": 1721,
+        "potholes": 4059,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.3033,
+        "thresholds": {
+          "0.05": {
+            "found": 2285,
+            "recall": 0.5629,
+            "precision": 0.1832,
+            "F2": 0.3979,
+            "pos_false_boxes": 10190,
+            "neg_flagged_share": 0.4292,
+            "neg_boxes_per_frame": 1.493
+          },
+          "0.1": {
+            "found": 2250,
+            "recall": 0.5543,
+            "precision": 0.2012,
+            "F2": 0.4103,
+            "pos_false_boxes": 8934,
+            "neg_flagged_share": 0.2588,
+            "neg_boxes_per_frame": 0.836
+          },
+          "0.15": {
+            "found": 2216,
+            "recall": 0.5459,
+            "precision": 0.216,
+            "F2": 0.4182,
+            "pos_false_boxes": 8044,
+            "neg_flagged_share": 0.1836,
+            "neg_boxes_per_frame": 0.582
+          },
+          "0.25": {
+            "found": 2144,
+            "recall": 0.5282,
+            "precision": 0.2432,
+            "F2": 0.4279,
+            "pos_false_boxes": 6671,
+            "neg_flagged_share": 0.1327,
+            "neg_boxes_per_frame": 0.35
+          },
+          "0.35": {
+            "found": 2048,
+            "recall": 0.5046,
+            "precision": 0.2667,
+            "F2": 0.4282,
+            "pos_false_boxes": 5632,
+            "neg_flagged_share": 0.1084,
+            "neg_boxes_per_frame": 0.252
+          },
+          "0.45": {
+            "found": 1916,
+            "recall": 0.472,
+            "precision": 0.2915,
+            "F2": 0.42,
+            "pos_false_boxes": 4658,
+            "neg_flagged_share": 0.0885,
+            "neg_boxes_per_frame": 0.201
+          }
+        }
+      },
+      "stage2_fused": {
+        "images": 1721,
+        "potholes": 4059,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.431,
+        "thresholds": {
+          "0.05": {
+            "found": 2197,
+            "recall": 0.5413,
+            "precision": 0.2369,
+            "F2": 0.4306,
+            "pos_false_boxes": 7076,
+            "neg_flagged_share": 0.3872,
+            "neg_boxes_per_frame": 1.009
+          },
+          "0.1": {
+            "found": 1978,
+            "recall": 0.4873,
+            "precision": 0.3575,
+            "F2": 0.4543,
+            "pos_false_boxes": 3555,
+            "neg_flagged_share": 0.2212,
+            "neg_boxes_per_frame": 0.358
+          },
+          "0.15": {
+            "found": 1824,
+            "recall": 0.4494,
+            "precision": 0.4436,
+            "F2": 0.4482,
+            "pos_false_boxes": 2288,
+            "neg_flagged_share": 0.1482,
+            "neg_boxes_per_frame": 0.219
+          },
+          "0.25": {
+            "found": 1598,
+            "recall": 0.3937,
+            "precision": 0.5705,
+            "F2": 0.4197,
+            "pos_false_boxes": 1203,
+            "neg_flagged_share": 0.0907,
+            "neg_boxes_per_frame": 0.1
+          },
+          "0.35": {
+            "found": 1412,
+            "recall": 0.3479,
+            "precision": 0.6528,
+            "F2": 0.3837,
+            "pos_false_boxes": 751,
+            "neg_flagged_share": 0.0354,
+            "neg_boxes_per_frame": 0.04
+          },
+          "0.45": {
+            "found": 1228,
+            "recall": 0.3025,
+            "precision": 0.7362,
+            "F2": 0.3429,
+            "pos_false_boxes": 440,
+            "neg_flagged_share": 0.0243,
+            "neg_boxes_per_frame": 0.029
+          }
+        }
+      }
+    },
+    "ignore_below_0.0005": {
+      "stage1_only": {
+        "images": 1721,
+        "potholes": 3313,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.4424,
+        "thresholds": {
+          "0.05": {
+            "found": 1620,
+            "recall": 0.489,
+            "precision": 0.3847,
+            "F2": 0.4638,
+            "pos_false_boxes": 2591,
+            "neg_flagged_share": 0.1947,
+            "neg_boxes_per_frame": 0.363
+          },
+          "0.1": {
+            "found": 1484,
+            "recall": 0.4479,
+            "precision": 0.4828,
+            "F2": 0.4545,
+            "pos_false_boxes": 1590,
+            "neg_flagged_share": 0.1416,
+            "neg_boxes_per_frame": 0.206
+          },
+          "0.15": {
+            "found": 1379,
+            "recall": 0.4162,
+            "precision": 0.5418,
+            "F2": 0.4365,
+            "pos_false_boxes": 1166,
+            "neg_flagged_share": 0.1084,
+            "neg_boxes_per_frame": 0.142
+          },
+          "0.25": {
+            "found": 1240,
+            "recall": 0.3743,
+            "precision": 0.6291,
+            "F2": 0.4073,
+            "pos_false_boxes": 731,
+            "neg_flagged_share": 0.073,
+            "neg_boxes_per_frame": 0.077
+          },
+          "0.35": {
+            "found": 1094,
+            "recall": 0.3302,
+            "precision": 0.6959,
+            "F2": 0.369,
+            "pos_false_boxes": 478,
+            "neg_flagged_share": 0.0531,
+            "neg_boxes_per_frame": 0.055
+          },
+          "0.45": {
+            "found": 949,
+            "recall": 0.2864,
+            "precision": 0.7538,
+            "F2": 0.327,
+            "pos_false_boxes": 310,
+            "neg_flagged_share": 0.042,
+            "neg_boxes_per_frame": 0.044
+          }
+        }
+      },
+      "stage2_pure": {
+        "images": 1721,
+        "potholes": 3313,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.3265,
+        "thresholds": {
+          "0.05": {
+            "found": 1887,
+            "recall": 0.5696,
+            "precision": 0.2066,
+            "F2": 0.4215,
+            "pos_false_boxes": 7247,
+            "neg_flagged_share": 0.1903,
+            "neg_boxes_per_frame": 0.619
+          },
+          "0.1": {
+            "found": 1874,
+            "recall": 0.5657,
+            "precision": 0.2182,
+            "F2": 0.429,
+            "pos_false_boxes": 6716,
+            "neg_flagged_share": 0.1372,
+            "neg_boxes_per_frame": 0.442
+          },
+          "0.15": {
+            "found": 1862,
+            "recall": 0.562,
+            "precision": 0.2298,
+            "F2": 0.4359,
+            "pos_false_boxes": 6242,
+            "neg_flagged_share": 0.1084,
+            "neg_boxes_per_frame": 0.347
+          },
+          "0.25": {
+            "found": 1824,
+            "recall": 0.5506,
+            "precision": 0.2559,
+            "F2": 0.4475,
+            "pos_false_boxes": 5304,
+            "neg_flagged_share": 0.0819,
+            "neg_boxes_per_frame": 0.228
+          },
+          "0.35": {
+            "found": 1761,
+            "recall": 0.5315,
+            "precision": 0.2797,
+            "F2": 0.4504,
+            "pos_false_boxes": 4536,
+            "neg_flagged_share": 0.0619,
+            "neg_boxes_per_frame": 0.162
+          },
+          "0.45": {
+            "found": 1669,
+            "recall": 0.5038,
+            "precision": 0.3054,
+            "F2": 0.4459,
+            "pos_false_boxes": 3796,
+            "neg_flagged_share": 0.0487,
+            "neg_boxes_per_frame": 0.124
+          }
+        }
+      },
+      "stage2_fused": {
+        "images": 1721,
+        "potholes": 3313,
+        "neg_frames_non_bharat": 452,
+        "AP50": 0.455,
+        "thresholds": {
+          "0.05": {
+            "found": 1826,
+            "recall": 0.5512,
+            "precision": 0.2588,
+            "F2": 0.4496,
+            "pos_false_boxes": 5231,
+            "neg_flagged_share": 0.1881,
+            "neg_boxes_per_frame": 0.451
+          },
+          "0.1": {
+            "found": 1654,
+            "recall": 0.4992,
+            "precision": 0.3768,
+            "F2": 0.4688,
+            "pos_false_boxes": 2736,
+            "neg_flagged_share": 0.1217,
+            "neg_boxes_per_frame": 0.195
+          },
+          "0.15": {
+            "found": 1537,
+            "recall": 0.4639,
+            "precision": 0.4581,
+            "F2": 0.4628,
+            "pos_false_boxes": 1818,
+            "neg_flagged_share": 0.0907,
+            "neg_boxes_per_frame": 0.137
+          },
+          "0.25": {
+            "found": 1364,
+            "recall": 0.4117,
+            "precision": 0.576,
+            "F2": 0.4366,
+            "pos_false_boxes": 1004,
+            "neg_flagged_share": 0.0642,
+            "neg_boxes_per_frame": 0.069
+          },
+          "0.35": {
+            "found": 1235,
+            "recall": 0.3728,
+            "precision": 0.6559,
+            "F2": 0.408,
+            "pos_false_boxes": 648,
+            "neg_flagged_share": 0.0265,
+            "neg_boxes_per_frame": 0.027
+          },
+          "0.45": {
+            "found": 1090,
+            "recall": 0.329,
+            "precision": 0.734,
+            "F2": 0.3698,
+            "pos_false_boxes": 395,
+            "neg_flagged_share": 0.0199,
+            "neg_boxes_per_frame": 0.02
+          }
+        }
+      }
+    }
+  }
+}

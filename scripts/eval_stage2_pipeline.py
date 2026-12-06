@@ -62,7 +62,12 @@ def score_predictions(
     """Return {img_path: [[x1, y1, x2, y2, s1_conf, s2_prob], ...]} for boxes >= min_s1_conf."""
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    model = DualCropVerifier(ckpt["backbone"], pretrained=False).to(dev).eval()
+    model = DualCropVerifier(
+        ckpt["backbone"],
+        pretrained=False,
+        pool_patches=bool(ckpt.get("pool_patches", False)),
+        head_dim=int(ckpt.get("head_dim", 256)),
+    ).to(dev).eval()
     model.load_state_dict(ckpt["model"])
     crop_size = int(ckpt.get("crop_size", 224))
     draw_zoom_box = bool(ckpt.get("draw_zoom_box", False))
