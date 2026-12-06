@@ -32,19 +32,25 @@ history). Re-running `python3 fp_labeler/build_manifest.py` reproduces both file
 
 ## Labels
 
-17 labels, grouped on screen by meaning. Shortcut keys follow the on-screen order:
+23 labels, grouped on screen by meaning. Shortcut keys follow the on-screen order:
 
-| Key | Label | Key | Label |
-|---|---|---|---|
-| `1` | Pothole | `0` | Shadow |
-| `2` | Degraded Road | `Q` | Sun Spot (bright sunlight patch inside shade, "reverse shadow") |
-| `3` | Crack | `W` | Wet Spot |
-| `4` | Repaired Crack (sealed / tar-filled) | `E` | Dirt |
-| `5` | Repair Patch | `R` | Trash |
-| `6` | Manhole Cover | `T` | Clean Road |
-| `7` | Drain | `Y` | Off-Road |
-| `8` | Road Marking | `I` | Other (type what it is) |
-| `9` | Raised Lane Marker | | |
+| Key | Label | Key | Label | Key | Label |
+|---|---|---|---|---|---|
+| `1` | Pothole | `0` | Speed Bump | `O` | Dirt |
+| `2` | Degraded Road | `Q` | Bridge Joint | `P` | Trash |
+| `3` | Crack | `W` | Road Partition (median / divider) | `A` | Clean Road |
+| `4` | Repaired Crack (sealed / tar-filled) | `E` | Shadow | `S` | Off-Road (anything not road: also snow, sky, trees, poles, streetlights, car hood/parts, windshield or hood reflections) |
+| `5` | Repair Patch | `R` | Sun Spot (bright sunlight patch inside shade, "reverse shadow") | `D` | Unclear |
+| `6` | Manhole Cover | `T` | Wet Spot | `F` | Other (type what it is) |
+| `7` | Drain | `Y` | Dry Patch (dry spot between wet areas) | | |
+| `8` | Road Marking | `I` | Tire Mark | | |
+| `9` | Raised Lane Marker | | | | |
+
+Speed Bump, Bridge Joint, Road Partition, Dry Patch, Tire Mark and Unclear were added on
+2026-12-06 from the "Other" texts in Advait's Level 1 labels; those labels were moved to the new
+ids, and snow, car parts, reflections, sky, tree branches, pole bases and streetlights to Off-Road.
+The keys after `9` changed at the same time. Backups and per-label logs: `backup/advait_before_*_2026-12-06.json`,
+`backup/relabel_*_2026-12-06.json`.
 
 Labels are defined in `build_manifest.py` (`LABELS`); each has a `key` field.
 
@@ -92,7 +98,7 @@ After running `git pull`, click **Sync from Disk** on the start screen to reload
 |---|---|
 | `↑` `↓` `←` `→` | Move between labels |
 | `Enter` / `Space` | Confirm highlighted label & advance |
-| `1`–`9`, `0`, `Q` `W` `E` `R` `T` `Y` `I` | Quick-pick label, in on-screen order (key shown on each button) |
+| `1`–`9`, `0`, `Q` `W` `E` `R` `T` `Y` `I` `O` `P` `A` `S` `D` `F` `G` `H` `J` `K` | Quick-pick label, in on-screen order (key shown on each button) |
 | `[` / `]` | Previous / Next image |
 | `U` | Jump to next unlabeled item |
 | `Backspace` / `Delete` | Clear the saved label (also the **Clear label** button) |

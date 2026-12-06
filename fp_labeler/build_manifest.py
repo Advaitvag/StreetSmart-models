@@ -57,9 +57,10 @@ LEVELS = [
     },
 ]
 
-# Display order is grouped by meaning (damage, road furniture, lighting, debris, not road).
-# "key" is the keyboard shortcut and follows the display order: 1-9, 0, then q w e r t y i
-# (u is taken by "next unlabeled"). Labels are stored by id.
+# Display order is grouped by meaning (damage, road features, lighting, surface stains and
+# debris, not road, unsure). "key" is the keyboard shortcut and follows the display order:
+# 1-9, 0, then q w e r t y i o p a s d f (u = next unlabeled, b = box, z = zoom).
+# Labels are stored by id, so changing a key or the order never changes saved labels.
 LABELS = [
     {"id": "pothole", "key": "1", "name": "Pothole", "hint": "Real missed pothole / deep road cavity", "color": "#ef4444"},
     {"id": "degraded_road", "key": "2", "name": "Degraded Road", "hint": "Worn, raveled or broken-up surface, no distinct hole", "color": "#b91c1c"},
@@ -70,14 +71,20 @@ LABELS = [
     {"id": "drain", "key": "7", "name": "Drain", "hint": "Storm drain, grate, or catch basin", "color": "#06b6d4"},
     {"id": "road_marking", "key": "8", "name": "Road Marking", "hint": "Painted lines, arrows, crosswalks, worn paint", "color": "#e5e7eb"},
     {"id": "raised_lane_marker", "key": "9", "name": "Raised Lane Marker", "hint": "Cat's eye reflector / botts' dots / stud", "color": "#ec4899"},
-    {"id": "shadow", "key": "0", "name": "Shadow", "hint": "Tree, pole, or vehicle shadow / dark glare", "color": "#64748b"},
-    {"id": "sun_spot", "key": "q", "name": "Sun Spot", "hint": "Bright patch of sunlight inside shade (light through leaves)", "color": "#fde047"},
-    {"id": "wet_spot", "key": "w", "name": "Wet Spot", "hint": "Damp patch, stain or puddle on intact road (no hole)", "color": "#0ea5e9"},
-    {"id": "dirt", "key": "e", "name": "Dirt", "hint": "Mud, sand, soil or gravel lying on the road", "color": "#92400e"},
-    {"id": "trash", "key": "r", "name": "Trash", "hint": "Litter, bags, debris or objects on the road", "color": "#84cc16"},
-    {"id": "clean_road", "key": "t", "name": "Clean Road", "hint": "Plain intact road surface, nothing notable", "color": "#22c55e"},
-    {"id": "off_road", "key": "y", "name": "Off-Road", "hint": "Not road surface: curb, sidewalk, grass, car hood, sky", "color": "#14b8a6"},
-    {"id": "other", "key": "i", "name": "Other", "hint": "Anything else — type what it is", "color": "#f59e0b", "requires_text": True},
+    {"id": "speed_bump", "key": "0", "name": "Speed Bump", "hint": "Raised hump or speed table across the road", "color": "#c084fc"},
+    {"id": "bridge_joint", "key": "q", "name": "Bridge Joint", "hint": "Expansion joint on a bridge, or the bridge structure", "color": "#6366f1"},
+    {"id": "road_partition", "key": "w", "name": "Road Partition", "hint": "Median, divider or barrier between lanes", "color": "#94a3b8"},
+    {"id": "shadow", "key": "e", "name": "Shadow", "hint": "Tree, pole, or vehicle shadow / dark glare", "color": "#64748b"},
+    {"id": "sun_spot", "key": "r", "name": "Sun Spot", "hint": "Bright patch of sunlight inside shade (light through leaves)", "color": "#fde047"},
+    {"id": "wet_spot", "key": "t", "name": "Wet Spot", "hint": "Damp patch, stain or puddle on intact road (no hole)", "color": "#0ea5e9"},
+    {"id": "dry_patch", "key": "y", "name": "Dry Patch", "hint": "Dry spot between wet areas", "color": "#fcd34d"},
+    {"id": "tire_mark", "key": "i", "name": "Tire Mark", "hint": "Tire tracks or skid marks on the road", "color": "#78716c"},
+    {"id": "dirt", "key": "o", "name": "Dirt", "hint": "Mud, sand, soil or gravel lying on the road", "color": "#92400e"},
+    {"id": "trash", "key": "p", "name": "Trash", "hint": "Litter, bags, debris or objects on the road", "color": "#84cc16"},
+    {"id": "clean_road", "key": "a", "name": "Clean Road", "hint": "Plain intact road surface, nothing notable", "color": "#22c55e"},
+    {"id": "off_road", "key": "s", "name": "Off-Road", "hint": "Not road: curb, sidewalk, grass, snow, sky, trees, poles, streetlights, car hood/parts, windshield or hood reflections", "color": "#14b8a6"},
+    {"id": "unclear", "key": "d", "name": "Unclear", "hint": "Can't tell what it is", "color": "#9ca3af"},
+    {"id": "other", "key": "f", "name": "Other", "hint": "Anything else — type what it is", "color": "#f59e0b", "requires_text": True},
 ]
 
 

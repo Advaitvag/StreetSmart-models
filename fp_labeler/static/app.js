@@ -48,6 +48,7 @@
   const savedStatus = document.getElementById("saved-status");
   const btnClearLabel = document.getElementById("btn-clear-label");
   const labelGrid = document.getElementById("label-grid");
+  const labelHelp = document.getElementById("label-help");
   const otherBox = document.getElementById("other-box");
   const otherInput = document.getElementById("other-input");
   const inlineFeedback = document.getElementById("inline-feedback");
@@ -292,8 +293,8 @@
           <span class="label-name">${escapeHtml(lbl.name)}</span>
           ${shortcut ? `<span class="label-key">${shortcut}</span>` : ""}
         </div>
-        <div class="label-hint">${escapeHtml(lbl.hint)}</div>
       `;
+      btn.title = lbl.hint;
 
       btn.addEventListener("click", () => {
         btn.blur();
@@ -309,7 +310,7 @@
     });
 
     updateSavedBanner();
-    syncOtherVisibility();
+    updateLabelCursorUI();
   }
 
   function updateLabelCursorUI() {
@@ -321,6 +322,8 @@
       const lbl = state.ws.labels[idx];
       btn.classList.toggle("chosen", Boolean(saved && saved.label === lbl.id));
     });
+    const cur = state.ws.labels[state.cursorLabelIdx];
+    labelHelp.innerHTML = cur ? `<strong>${escapeHtml(cur.name)}:</strong> ${escapeHtml(cur.hint)}` : "";
     syncOtherVisibility();
   }
 

@@ -576,7 +576,18 @@ h1 {
 .label-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
+}
+
+.label-help {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+  min-height: 2.7em;
+}
+
+.label-help strong {
+  color: var(--text);
 }
 
 .label-btn {
@@ -585,7 +596,7 @@ h1 {
   background: var(--surface-2);
   border: 2px solid var(--border);
   border-radius: 10px;
-  padding: 9px 10px 9px 13px;
+  padding: 7px 10px 7px 13px;
   color: var(--text);
   cursor: pointer;
   display: flex;

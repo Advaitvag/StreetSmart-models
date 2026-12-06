@@ -1,0 +1,27 @@
+{
+ "when": "2026-12-06T16:37:14+00:00",
+ "why": "User 2026-12-06: sky, tree_branch, pole_base and streetlight are Off-Road; those 4 labels were removed.",
+ "undo": "cp fp_labeler/backup/advait_before_offroad_merge_2026-12-06.json fp_labeler/annotations/advait.json (and restore the 4 labels in build_manifest.py, then rebuild)",
+ "changes": [
+  {
+   "id": "fp_139bdaa4f920",
+   "old_label": "pole_base",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_2d5f497c04e7",
+   "old_label": "sky",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_40f8e055976b",
+   "old_label": "tree_branch",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_f35314d1a905",
+   "old_label": "streetlight",
+   "new_label": "off_road"
+  }
+ ]
+}

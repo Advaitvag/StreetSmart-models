@@ -1,0 +1,193 @@
+{
+ "when": "2026-12-06T16:33:23+00:00",
+ "why": "User 2026-12-06: snow, car parts and reflections go in off_road; every other 'other' text became a new label.",
+ "undo": "cp fp_labeler/backup/advait_before_other_relabel_2026-12-06.json fp_labeler/annotations/advait.json",
+ "changes": [
+  {
+   "id": "fp_01f4a572e3d6",
+   "old_label": "other",
+   "old_text": "reflection on hood",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_139bdaa4f920",
+   "old_label": "other",
+   "old_text": "pole base",
+   "new_label": "pole_base"
+  },
+  {
+   "id": "fp_13c8df551883",
+   "old_label": "other",
+   "old_text": "road partition",
+   "new_label": "road_partition"
+  },
+  {
+   "id": "fp_1d39fc9333d2",
+   "old_label": "other",
+   "old_text": "unclear",
+   "new_label": "unclear"
+  },
+  {
+   "id": "fp_2170005cf705",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_2a568a9310c1",
+   "old_label": "other",
+   "old_text": "grill on car wiper",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_2d5f497c04e7",
+   "old_label": "other",
+   "old_text": "sky",
+   "new_label": "sky"
+  },
+  {
+   "id": "fp_2dca91cfc9b7",
+   "old_label": "other",
+   "old_text": "road partition",
+   "new_label": "road_partition"
+  },
+  {
+   "id": "fp_40f8e055976b",
+   "old_label": "other",
+   "old_text": "tree branch",
+   "new_label": "tree_branch"
+  },
+  {
+   "id": "fp_434512ac20df",
+   "old_label": "other",
+   "old_text": "snow",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_510ea3428886",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_5bd0a33b3a0a",
+   "old_label": "other",
+   "old_text": "tyre marks",
+   "new_label": "tire_mark"
+  },
+  {
+   "id": "fp_5dd31609f267",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_5df6b80933e9",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_703b739b8b86",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_7c2578deb2a4",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_7d1b0fd0a668",
+   "old_label": "other",
+   "old_text": "snow",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_88cf1c6f1c75",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_96489f3ef7ed",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_96add55366bf",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_9aed47aebbe8",
+   "old_label": "other",
+   "old_text": "tire mark",
+   "new_label": "tire_mark"
+  },
+  {
+   "id": "fp_9fbed9f8bc80",
+   "old_label": "other",
+   "old_text": "reflection on hood",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_a03bfaca5ad3",
+   "old_label": "other",
+   "old_text": "speed bump",
+   "new_label": "speed_bump"
+  },
+  {
+   "id": "fp_a86612add646",
+   "old_label": "other",
+   "old_text": "road partition",
+   "new_label": "road_partition"
+  },
+  {
+   "id": "fp_ab85d13ff030",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_be3d09dc8b85",
+   "old_label": "other",
+   "old_text": "bridge joint",
+   "new_label": "bridge_joint"
+  },
+  {
+   "id": "fp_c60147abf92b",
+   "old_label": "other",
+   "old_text": "reflection on windshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_d2b2f474a4e7",
+   "old_label": "other",
+   "old_text": "tire mark",
+   "new_label": "tire_mark"
+  },
+  {
+   "id": "fp_e03326dd3c24",
+   "old_label": "other",
+   "old_text": "dry between wet area",
+   "new_label": "dry_patch"
+  },
+  {
+   "id": "fp_f05bc56b4d69",
+   "old_label": "other",
+   "old_text": "reflection on winshield",
+   "new_label": "off_road"
+  },
+  {
+   "id": "fp_f35314d1a905",
+   "old_label": "other",
+   "old_text": "streetlight",
+   "new_label": "streetlight"
+  }
+ ]
+}

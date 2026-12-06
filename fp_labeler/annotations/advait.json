@@ -26,9 +26,9 @@
       "updated_at": "2026-12-06T04:32:43Z"
     },
     "fp_01f4a572e3d6": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on hood",
+      "other_text": "",
       "updated_at": "2026-12-06T04:59:40Z"
     },
     "fp_021f86d75fb8": {
@@ -338,15 +338,15 @@
       "updated_at": "2026-12-06T04:56:47Z"
     },
     "fp_139bdaa4f920": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "pole base",
+      "other_text": "",
       "updated_at": "2026-12-06T05:21:53Z"
     },
     "fp_13c8df551883": {
-      "label": "other",
+      "label": "road_partition",
       "level": 1,
-      "other_text": "road partition",
+      "other_text": "",
       "updated_at": "2026-12-06T05:16:25Z"
     },
     "fp_13df1632f398": {
@@ -464,9 +464,9 @@
       "updated_at": "2026-12-06T04:49:19Z"
     },
     "fp_1d39fc9333d2": {
-      "label": "other",
+      "label": "unclear",
       "level": 1,
-      "other_text": "unclear",
+      "other_text": "",
       "updated_at": "2026-12-06T04:37:06Z"
     },
     "fp_1d916b5c8d28": {
@@ -566,9 +566,9 @@
       "updated_at": "2026-12-06T05:12:13Z"
     },
     "fp_2170005cf705": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T04:44:11Z"
     },
     "fp_21c957b06042": {
@@ -722,9 +722,9 @@
       "updated_at": "2026-12-06T05:30:42Z"
     },
     "fp_2a568a9310c1": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "grill on car wiper",
+      "other_text": "",
       "updated_at": "2026-12-06T04:49:08Z"
     },
     "fp_2ab62fb44741": {
@@ -764,9 +764,9 @@
       "updated_at": "2026-12-06T05:23:16Z"
     },
     "fp_2d5f497c04e7": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "sky",
+      "other_text": "",
       "updated_at": "2026-12-06T05:17:59Z"
     },
     "fp_2d72f8a90161": {
@@ -788,9 +788,9 @@
       "updated_at": "2026-12-06T05:08:24Z"
     },
     "fp_2dca91cfc9b7": {
-      "label": "other",
+      "label": "road_partition",
       "level": 1,
-      "other_text": "road partition",
+      "other_text": "",
       "updated_at": "2026-12-06T05:16:16Z"
     },
     "fp_2dce7f68d5f3": {
@@ -1142,9 +1142,9 @@
       "updated_at": "2026-12-06T05:20:32Z"
     },
     "fp_40f8e055976b": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "tree branch",
+      "other_text": "",
       "updated_at": "2026-12-06T05:30:28Z"
     },
     "fp_411ed9fcd8cf": {
@@ -1184,9 +1184,9 @@
       "updated_at": "2026-12-06T05:31:39Z"
     },
     "fp_434512ac20df": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "snow",
+      "other_text": "",
       "updated_at": "2026-12-06T05:10:28Z"
     },
     "fp_436887129ea4": {
@@ -1418,9 +1418,9 @@
       "updated_at": "2026-12-06T05:12:40Z"
     },
     "fp_510ea3428886": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T04:49:34Z"
     },
     "fp_512dc2203d03": {
@@ -1574,9 +1574,9 @@
       "updated_at": "2026-12-06T04:56:59Z"
     },
     "fp_5bd0a33b3a0a": {
-      "label": "other",
+      "label": "tire_mark",
       "level": 1,
-      "other_text": "tyre marks",
+      "other_text": "",
       "updated_at": "2026-12-06T04:38:19Z"
     },
     "fp_5be098fddb60": {
@@ -1634,9 +1634,9 @@
       "updated_at": "2026-12-06T04:54:58Z"
     },
     "fp_5dd31609f267": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:31:50Z"
     },
     "fp_5df4ca8d19cf": {
@@ -1646,9 +1646,9 @@
       "updated_at": "2026-12-06T04:51:43Z"
     },
     "fp_5df6b80933e9": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:24:39Z"
     },
     "fp_5e299077bc76": {
@@ -1946,9 +1946,9 @@
       "updated_at": "2026-12-06T04:56:40Z"
     },
     "fp_703b739b8b86": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T04:36:32Z"
     },
     "fp_7085212a0cf8": {
@@ -2156,9 +2156,9 @@
       "updated_at": "2026-12-06T04:39:24Z"
     },
     "fp_7c2578deb2a4": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:01:39Z"
     },
     "fp_7c25d4ed1ec1": {
@@ -2180,9 +2180,9 @@
       "updated_at": "2026-12-06T04:50:43Z"
     },
     "fp_7d1b0fd0a668": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "snow",
+      "other_text": "",
       "updated_at": "2026-12-06T05:08:56Z"
     },
     "fp_7da384964bb1": {
@@ -2324,9 +2324,9 @@
       "updated_at": "2026-12-06T04:59:08Z"
     },
     "fp_88cf1c6f1c75": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:05:18Z"
     },
     "fp_88d1b91bbcc4": {
@@ -2564,9 +2564,9 @@
       "updated_at": "2026-12-06T05:23:38Z"
     },
     "fp_96489f3ef7ed": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T04:52:04Z"
     },
     "fp_967910b454f4": {
@@ -2582,9 +2582,9 @@
       "updated_at": "2026-12-06T05:30:14Z"
     },
     "fp_96add55366bf": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:11:45Z"
     },
     "fp_96d379c92915": {
@@ -2636,9 +2636,9 @@
       "updated_at": "2026-12-06T04:57:13Z"
     },
     "fp_9aed47aebbe8": {
-      "label": "other",
+      "label": "tire_mark",
       "level": 1,
-      "other_text": "tire mark",
+      "other_text": "",
       "updated_at": "2026-12-06T04:55:36Z"
     },
     "fp_9b4d2c1bbd2b": {
@@ -2708,9 +2708,9 @@
       "updated_at": "2026-12-06T04:59:20Z"
     },
     "fp_9fbed9f8bc80": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on hood",
+      "other_text": "",
       "updated_at": "2026-12-06T05:27:47Z"
     },
     "fp_a02d9d72fa86": {
@@ -2726,9 +2726,9 @@
       "updated_at": "2026-12-06T04:57:30Z"
     },
     "fp_a03bfaca5ad3": {
-      "label": "other",
+      "label": "speed_bump",
       "level": 1,
-      "other_text": "speed bump",
+      "other_text": "",
       "updated_at": "2026-12-06T04:51:55Z"
     },
     "fp_a04527b94c84": {
@@ -2930,9 +2930,9 @@
       "updated_at": "2026-12-06T05:06:20Z"
     },
     "fp_a86612add646": {
-      "label": "other",
+      "label": "road_partition",
       "level": 1,
-      "other_text": "road partition",
+      "other_text": "",
       "updated_at": "2026-12-06T05:16:08Z"
     },
     "fp_a871e83df902": {
@@ -3002,9 +3002,9 @@
       "updated_at": "2026-12-06T04:48:22Z"
     },
     "fp_ab85d13ff030": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:25:10Z"
     },
     "fp_acba35b11e71": {
@@ -3296,9 +3296,9 @@
       "updated_at": "2026-12-06T05:00:14Z"
     },
     "fp_be3d09dc8b85": {
-      "label": "other",
+      "label": "bridge_joint",
       "level": 1,
-      "other_text": "bridge joint",
+      "other_text": "",
       "updated_at": "2026-12-06T05:14:02Z"
     },
     "fp_be6a98d8c980": {
@@ -3434,9 +3434,9 @@
       "updated_at": "2026-12-06T05:08:02Z"
     },
     "fp_c60147abf92b": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on windshield",
+      "other_text": "",
       "updated_at": "2026-12-06T04:58:44Z"
     },
     "fp_c61209602aa6": {
@@ -3698,9 +3698,9 @@
       "updated_at": "2026-12-06T05:13:35Z"
     },
     "fp_d2b2f474a4e7": {
-      "label": "other",
+      "label": "tire_mark",
       "level": 1,
-      "other_text": "tire mark",
+      "other_text": "",
       "updated_at": "2026-12-06T04:38:09Z"
     },
     "fp_d3f9202a6e08": {
@@ -3974,9 +3974,9 @@
       "updated_at": "2026-12-06T04:34:01Z"
     },
     "fp_e03326dd3c24": {
-      "label": "other",
+      "label": "dry_patch",
       "level": 1,
-      "other_text": "dry between wet area",
+      "other_text": "",
       "updated_at": "2026-12-06T04:43:05Z"
     },
     "fp_e04d44a347eb": {
@@ -4262,9 +4262,9 @@
       "updated_at": "2026-12-06T04:35:44Z"
     },
     "fp_f05bc56b4d69": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "reflection on winshield",
+      "other_text": "",
       "updated_at": "2026-12-06T05:09:23Z"
     },
     "fp_f072dfda76d2": {
@@ -4346,9 +4346,9 @@
       "updated_at": "2026-12-06T04:43:35Z"
     },
     "fp_f35314d1a905": {
-      "label": "other",
+      "label": "off_road",
       "level": 1,
-      "other_text": "streetlight",
+      "other_text": "",
       "updated_at": "2026-12-06T04:58:11Z"
     },
     "fp_f36f8cd6db60": {
