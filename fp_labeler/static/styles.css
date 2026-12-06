@@ -760,3 +760,12 @@ kbd {
   gap: 8px;
   margin-top: 6px;
 }
+
+.clear-label-btn {
+  margin-top: 6px;
+}
+
+.clear-label-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

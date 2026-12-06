@@ -9,6 +9,12 @@ Advait, Raihan, or Sahil so that:
   2. Every annotator gets an exact equal share in Level 1 (>= 0.10),
      Level 2 (0.05 - 0.10), and Level 3 (0.02 - 0.05).
 
+Before the split, duplicate proposals (the same object boxed twice in one image,
+or at the same place in a near-identical frame) are removed with
+``dedupe.find_duplicates``; only the highest-confidence box of each object is
+shown. ``duplicates.json`` maps every removed proposal to the kept one, so its
+label can be copied over when the labels are used.
+
 Also initializes separate per-person JSON files in ``fp_labeler/annotations/``
 if they do not already exist.
 """
@@ -19,6 +25,8 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+
+from dedupe import find_duplicates
 
 ANNOTATORS = ["Advait", "Raihan", "Sahil"]
 
@@ -49,68 +57,27 @@ LEVELS = [
     },
 ]
 
+# Display order is grouped by meaning (damage, road furniture, lighting, debris, not road).
+# "key" is the keyboard shortcut and follows the display order: 1-9, 0, then q w e r t y i
+# (u is taken by "next unlabeled"). Labels are stored by id.
 LABELS = [
-    {
-        "id": "pothole",
-        "name": "Pothole",
-        "hint": "Real missed pothole / deep road cavity",
-        "color": "#ef4444",
-    },
-    {
-        "id": "crack",
-        "name": "Crack",
-        "hint": "Unsealed road crack or alligator cracking",
-        "color": "#f97316",
-    },
-    {
-        "id": "crack_seam",
-        "name": "Crack Seam",
-        "hint": "Tar / black sealed crack seam",
-        "color": "#eab308",
-    },
-    {
-        "id": "repair_patch",
-        "name": "Repair Patch",
-        "hint": "Asphalt patch / utility trench repair",
-        "color": "#a855f7",
-    },
-    {
-        "id": "manhole_cover",
-        "name": "Manhole Cover",
-        "hint": "Circular or square utility cover",
-        "color": "#3b82f6",
-    },
-    {
-        "id": "drain",
-        "name": "Drain",
-        "hint": "Storm drain, grate, or catch basin",
-        "color": "#06b6d4",
-    },
-    {
-        "id": "raised_lane_marker",
-        "name": "Raised Lane Marker",
-        "hint": "Cat's eye reflector / botts' dots / stud",
-        "color": "#ec4899",
-    },
-    {
-        "id": "shadow",
-        "name": "Shadow",
-        "hint": "Tree, pole, or vehicle shadow / dark glare",
-        "color": "#64748b",
-    },
-    {
-        "id": "clean_road",
-        "name": "Clean Road",
-        "hint": "Plain asphalt, gravel, or paint marking",
-        "color": "#22c55e",
-    },
-    {
-        "id": "other",
-        "name": "Other",
-        "hint": "Anything else — type what it is",
-        "color": "#f59e0b",
-        "requires_text": True,
-    },
+    {"id": "pothole", "key": "1", "name": "Pothole", "hint": "Real missed pothole / deep road cavity", "color": "#ef4444"},
+    {"id": "degraded_road", "key": "2", "name": "Degraded Road", "hint": "Worn, raveled or broken-up surface, no distinct hole", "color": "#b91c1c"},
+    {"id": "crack", "key": "3", "name": "Crack", "hint": "Unsealed road crack or alligator cracking", "color": "#f97316"},
+    {"id": "repaired_crack", "key": "4", "name": "Repaired Crack", "hint": "Sealed / tar-filled crack (black seam)", "color": "#eab308"},
+    {"id": "repair_patch", "key": "5", "name": "Repair Patch", "hint": "Asphalt patch / utility trench repair", "color": "#a855f7"},
+    {"id": "manhole_cover", "key": "6", "name": "Manhole Cover", "hint": "Circular or square utility cover", "color": "#3b82f6"},
+    {"id": "drain", "key": "7", "name": "Drain", "hint": "Storm drain, grate, or catch basin", "color": "#06b6d4"},
+    {"id": "road_marking", "key": "8", "name": "Road Marking", "hint": "Painted lines, arrows, crosswalks, worn paint", "color": "#e5e7eb"},
+    {"id": "raised_lane_marker", "key": "9", "name": "Raised Lane Marker", "hint": "Cat's eye reflector / botts' dots / stud", "color": "#ec4899"},
+    {"id": "shadow", "key": "0", "name": "Shadow", "hint": "Tree, pole, or vehicle shadow / dark glare", "color": "#64748b"},
+    {"id": "sun_spot", "key": "q", "name": "Sun Spot", "hint": "Bright patch of sunlight inside shade (light through leaves)", "color": "#fde047"},
+    {"id": "wet_spot", "key": "w", "name": "Wet Spot", "hint": "Damp patch, stain or puddle on intact road (no hole)", "color": "#0ea5e9"},
+    {"id": "dirt", "key": "e", "name": "Dirt", "hint": "Mud, sand, soil or gravel lying on the road", "color": "#92400e"},
+    {"id": "trash", "key": "r", "name": "Trash", "hint": "Litter, bags, debris or objects on the road", "color": "#84cc16"},
+    {"id": "clean_road", "key": "t", "name": "Clean Road", "hint": "Plain intact road surface, nothing notable", "color": "#22c55e"},
+    {"id": "off_road", "key": "y", "name": "Off-Road", "hint": "Not road surface: curb, sidewalk, grass, car hood, sky", "color": "#14b8a6"},
+    {"id": "other", "key": "i", "name": "Other", "hint": "Anything else — type what it is", "color": "#f59e0b", "requires_text": True},
 ]
 
 
@@ -159,6 +126,11 @@ def main() -> int:
 
     if missing_images:
         print(f"Warning: skipped {missing_images} rows with missing images on disk.")
+
+    raw_rows, dup_of, dedupe_stats = find_duplicates(raw_rows, repo_root)
+    print(f"Duplicates removed: {dedupe_stats}")
+    (labeler_dir / "duplicates.json").write_text(json.dumps(
+        {"stats": dedupe_stats, "dup_of": dict(sorted(dup_of.items()))}, indent=1) + "\n")
 
     # Group by unique image so no image is ever shared between annotators.
     by_img: dict[str, list[dict]] = defaultdict(list)
@@ -232,12 +204,13 @@ def main() -> int:
             r["img_box_total"] = n
 
     manifest = {
-        "version": 1,
+        "version": 2,
         "source_proposals": "runs/stage1_proposals_clean_v2_p02/proposals_train.jsonl",
         "annotators": ANNOTATORS,
         "levels": LEVELS,
         "labels": LABELS,
         "summary": {
+            "dedupe": dedupe_stats,
             "total_items": len(raw_rows),
             "unique_images": len(by_img),
             "per_annotator": {

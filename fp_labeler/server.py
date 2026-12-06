@@ -444,6 +444,29 @@ def make_handler(app: AppState):
                 )
                 return
 
+            if path == "/api/clear":
+                # Remove the saved label of one item (it counts as unlabeled again).
+                person = app.normalize_person(body.get("person"))
+                item_id = str(body.get("item_id", ""))
+                if not person:
+                    self._send_json({"error": "unknown person"}, 400)
+                    return
+                item = app.items_by_id.get(item_id)
+                if not item or item["annotator"] != person:
+                    self._send_json({"error": "item not assigned to person"}, 403)
+                    return
+                lv_map = app.items_by_person_level[person]
+                with person_lock(person):
+                    doc = read_person_doc(person)
+                    removed = doc["labels"].pop(item_id, None)
+                    if removed is not None:
+                        doc["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        write_person_doc(person, doc)
+                    status = compute_level_status(lv_map, doc["labels"])
+                self._send_json({"ok": True, "cleared": removed is not None,
+                                 "level_status": {str(k): v for k, v in status.items()}})
+                return
+
             if path == "/api/cursor":
                 person = app.normalize_person(body.get("person"))
                 if not person:

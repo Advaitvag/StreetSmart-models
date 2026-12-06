@@ -4,11 +4,49 @@ Self-contained web tool for classifying Stage-1 false positives cleanly across *
 
 ## Split & Levels
 
-- **9,423 non-duplicate false-positive proposals** across **3,794 disjoint source images** (zero overlap across people).
-- Each person owns an exact equal share (**3,141 boxes each**):
-  - **Level 1 (`conf >= 0.10`)**: `890` boxes each *(unlocked immediately)*
-  - **Level 2 (`0.05 – 0.10`)**: `653` boxes each *(unlocks when your Level 1 reaches 100%)*
-  - **Level 3 (`0.02 – 0.05`)**: `1,598` boxes each *(unlocks when your Level 2 reaches 100%)*
+- **5,855 false-positive proposals** across **3,694 disjoint source images** (zero overlap across people).
+- Each person owns an equal share (**1,951–1,952 boxes each**):
+  - **Level 1 (`conf >= 0.10`)**: `753` boxes each *(unlocked immediately)*
+  - **Level 2 (`0.05 – 0.10`)**: `402` boxes each *(unlocks when your Level 1 reaches 100%)*
+  - **Level 3 (`0.02 – 0.05`)**: `796–797` boxes each *(unlocks when your Level 2 reaches 100%)*
+
+## Duplicates removed (2026-12-05)
+
+The first version (9,423 boxes) showed many objects more than once. `build_manifest.py` now
+removes duplicates with `dedupe.py` before splitting, keeping only the highest-confidence box
+of each object:
+
+- **Same image:** a box is a duplicate if it overlaps a kept box with IoU ≥ 0.1, or if at least
+  half of the smaller box lies inside the other (3,354 removed).
+- **Near-identical frames** (image fingerprint within 22 of 256 bits, mirrored copies included,
+  e.g. a dashcam stopped at a light, or a re-posted photo): a box is a duplicate if it sits at
+  the same place (IoU ≥ 0.5) as a kept box (214 removed).
+
+The thresholds were chosen by looking at sample pairs in each overlap band. Boxes that only
+touch (IoU < 0.1 and less than half inside) are treated as different objects; 117 such pairs remain.
+
+`duplicates.json` maps every removed proposal id to the kept id it duplicates, so a label can
+be copied to its duplicates when the labels are used for training. Kept proposals have the same
+ids as before. The previous manifest is at `backup/manifest_v1_with_duplicates.json` (also in git
+history). Re-running `python3 fp_labeler/build_manifest.py` reproduces both files.
+
+## Labels
+
+17 labels, grouped on screen by meaning. Shortcut keys follow the on-screen order:
+
+| Key | Label | Key | Label |
+|---|---|---|---|
+| `1` | Pothole | `0` | Shadow |
+| `2` | Degraded Road | `Q` | Sun Spot (bright sunlight patch inside shade, "reverse shadow") |
+| `3` | Crack | `W` | Wet Spot |
+| `4` | Repaired Crack (sealed / tar-filled) | `E` | Dirt |
+| `5` | Repair Patch | `R` | Trash |
+| `6` | Manhole Cover | `T` | Clean Road |
+| `7` | Drain | `Y` | Off-Road |
+| `8` | Road Marking | `I` | Other (type what it is) |
+| `9` | Raised Lane Marker | | |
+
+Labels are defined in `build_manifest.py` (`LABELS`); each has a `key` field.
 
 ## Running the Website
 
@@ -54,9 +92,10 @@ After running `git pull`, click **Sync from Disk** on the start screen to reload
 |---|---|
 | `↑` `↓` `←` `→` | Move between labels |
 | `Enter` / `Space` | Confirm highlighted label & advance |
-| `1`–`9`, `0` | Quick-pick label |
+| `1`–`9`, `0`, `Q` `W` `E` `R` `T` `Y` `I` | Quick-pick label, in on-screen order (key shown on each button) |
 | `[` / `]` | Previous / Next image |
 | `U` | Jump to next unlabeled item |
+| `Backspace` / `Delete` | Clear the saved label (also the **Clear label** button) |
 | `B` | Toggle bounding box overlay |
 | `Z` | Cycle closeup zoom (`2.2×` / `3.2×` / `1.5×`) |
 | `Esc` | Exit `"Other"` text box / Return to start screen |

@@ -46,6 +46,7 @@
   const canvasFull = document.getElementById("canvas-full");
 
   const savedStatus = document.getElementById("saved-status");
+  const btnClearLabel = document.getElementById("btn-clear-label");
   const labelGrid = document.getElementById("label-grid");
   const otherBox = document.getElementById("other-box");
   const otherInput = document.getElementById("other-input");
@@ -284,7 +285,7 @@
       if (idx === state.cursorLabelIdx) btn.classList.add("cursor");
       if (saved && saved.label === lbl.id) btn.classList.add("chosen");
 
-      const shortcut = idx < 9 ? String(idx + 1) : idx === 9 ? "0" : "";
+      const shortcut = lbl.key ? String(lbl.key).toUpperCase() : idx < 9 ? String(idx + 1) : idx === 9 ? "0" : "";
       btn.innerHTML = `
         <span class="label-accent" style="background:${lbl.color}"></span>
         <div class="label-top">
@@ -345,11 +346,13 @@
   function updateSavedBanner() {
     const item = currentItem();
     if (!item || !state.ws) {
+      btnClearLabel.disabled = true;
       savedStatus.className = "saved-status unlabeled";
       savedStatus.textContent = "No items";
       return;
     }
     const saved = state.ws.annotations[item.id];
+    btnClearLabel.disabled = !saved;
     if (!saved) {
       savedStatus.className = "saved-status unlabeled";
       savedStatus.textContent = "Unlabeled";
@@ -757,6 +760,27 @@
     }
   }
 
+  async function clearLabel() {
+    const item = currentItem();
+    if (!item || !state.ws || state.saving || !state.ws.annotations[item.id]) return;
+    state.saving = true;
+    inlineFeedback.textContent = "";
+    try {
+      const resp = await apiPost("/api/clear", { person: state.ws.person, item_id: item.id });
+      delete state.ws.annotations[item.id];
+      state.ws.level_status = resp.level_status;
+      renderLevelTabs();
+      renderStatsHeader();
+      renderLabelGrid();
+      updateLabelCursorUI();
+      inlineFeedback.textContent = "Label cleared.";
+    } catch (err) {
+      inlineFeedback.textContent = `Clear failed: ${err.message}`;
+    } finally {
+      state.saving = false;
+    }
+  }
+
   function confirmHighlightedLabel() {
     if (!state.ws) return;
     const lbl = state.ws.labels[state.cursorLabelIdx];
@@ -853,6 +877,11 @@
         e.preventDefault();
         goRelative(1);
         break;
+      case "Backspace":
+      case "Delete":
+        e.preventDefault();
+        clearLabel();
+        break;
       case "u":
       case "U":
         e.preventDefault();
@@ -877,9 +906,12 @@
         loadStartScreen();
         break;
       default: {
-        // Number keys 1..9 and 0 -> label indices 0..9
+        // Each label's own "key" (manifest); older manifests: 1..9 and 0 -> label indices 0..9
         let pickIdx = -1;
-        if (e.key >= "1" && e.key <= "9") pickIdx = Number(e.key) - 1;
+        if (e.ctrlKey || e.metaKey || e.altKey) break;
+        if (state.ws.labels.some((l) => l.key)) {
+          pickIdx = state.ws.labels.findIndex((l) => l.key && String(l.key).toLowerCase() === e.key.toLowerCase());
+        } else if (e.key >= "1" && e.key <= "9") pickIdx = Number(e.key) - 1;
         else if (e.key === "0") pickIdx = 9;
         if (pickIdx >= 0 && pickIdx < n) {
           e.preventDefault();
@@ -904,6 +936,10 @@
   document.getElementById("btn-next-unlabeled").addEventListener("click", () => jumpNextUnlabeled());
   document.getElementById("btn-confirm-highlighted").addEventListener("click", confirmHighlightedLabel);
   document.getElementById("btn-save-other").addEventListener("click", () => submitLabel("other", otherInput.value));
+  btnClearLabel.addEventListener("click", () => {
+    btnClearLabel.blur();
+    clearLabel();
+  });
   btnToggleBox.addEventListener("click", () => {
     state.showBox = !state.showBox;
     btnToggleBox.textContent = `Box: ${state.showBox ? "ON" : "OFF"} (B)`;
