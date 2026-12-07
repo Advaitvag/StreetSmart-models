@@ -4,8 +4,12 @@
 Changes from ``train_stage2_verifier.py`` (same model/crops; it is imported):
 
 * **Training data**: out-of-fold proposals (``harvest_oof_proposals.py``)
-  instead of clean_v2's proposals on its own training images, plus the same
-  v5_mc hard negatives (cracks, markings, manholes).
+  instead of clean_v2's proposals on its own training images, plus boxes from
+  the multi-class split v5_mc. Since 2026-12-06 (user decision: pothole, crack
+  and road degradation are one class) its crack and erosion boxes
+  (``--mc-positive-classes``, default 1,2,3,5,6) are positives and only road
+  markings/manholes (4) stay negatives; earlier runs used all of them as
+  negatives (``--mc-positive-classes ''``).
 * **Selection**: the old crop val set held only true potholes and boxes on
   pothole-free frames (no false boxes on pothole images, the most common kind
   at test time), and its AUROC 0.98 did not predict the end-to-end gain. Here,
@@ -95,7 +99,9 @@ def main() -> int:
     ap.add_argument("--backbone-lr-mult", type=float, default=0.3)
     ap.add_argument("--weight-decay", type=float, default=1e-2)
     ap.add_argument("--pos-weight", type=float, default=1.2)
-    ap.add_argument("--max-mc-neg", type=int, default=8000)
+    ap.add_argument("--max-mc-neg", type=int, default=8000, help="boxes taken from v5_mc (positive and negative)")
+    ap.add_argument("--mc-positive-classes", default="1,2,3,5,6",
+                    help="v5_mc classes used as positives (cracks, erosion); the others stay negatives")
     ap.add_argument("--max-s1-neg", type=int, default=40000)
     ap.add_argument("--min-s1-conf", type=float, default=0.005)
     ap.add_argument("--alphas", default="0.35,0.5,0.65,0.8")
@@ -117,6 +123,10 @@ def main() -> int:
         random.Random(args.seed).shuffle(neg)
         neg = neg[:args.max_s1_neg]
     mc = load_mc_hard_negatives(Path(args.v5_split).resolve(), max_items=args.max_mc_neg) if args.max_mc_neg else []
+    mc_pos = {int(c) for c in args.mc_positive_classes.split(",") if c.strip()}
+    for it in mc:
+        if int(it["kind"][len("v5mc_cls"):]) in mc_pos:
+            it["label"], it["kind"] = 1, it["kind"] + "_damage"
     train_items = pos + neg + mc
     kinds: dict[str, int] = {}
     for r in train_items:

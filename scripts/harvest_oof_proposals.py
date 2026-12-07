@@ -11,8 +11,16 @@ trained on, like at deployment. Labels follow ``harvest_stage1_proposals.py``:
   ``negatives_v2_1280`` train and the unused Stellenbosch negatives
   (BharatPotHole empties are excluded: they hide unlabelled potholes);
 * ``low_iou_dup`` (0): 0.08 <= max IoU < 0.30 with a GT (shifted/duplicate box);
-* ``clean_pos_fp`` (0): max IoU < 0.05 on thoroughly labelled sources;
-* other unmatched boxes on pothole images are skipped (may be unlabelled potholes).
+* ``pos_unmatched`` (-1): max IoU < 0.05 on a pothole image. These used to be
+  ``clean_pos_fp`` (0) on "thoroughly labelled" sources, but the team's
+  fp_labeler labels (2026-12-06) found 68% of them are real potholes, so no
+  source is assumed fully labelled any more. Trainers skip label -1;
+* other unmatched boxes on pothole images are skipped.
+
+Then the team's fp_labeler labels are applied (``fp_labels.relabel_proposals``):
+boxes the team labelled become 1 (pothole), 0 (other labels, degraded road
+included) or -1 (unclear / other), ``neg_fp`` on frames with a team pothole become -1, and
+labelled boxes no proposal matches are added. ``--no-team-labels`` skips this.
 
 Frames outside the folds are split between the K models by a hash of the name.
 """
@@ -31,6 +39,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_false_alarms import iou, match, read_boxes  # noqa: E402
+from fp_labels import relabel_file  # noqa: E402
 
 
 def main() -> int:
@@ -45,9 +54,9 @@ def main() -> int:
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default="0")
     ap.add_argument("--limit", type=int, default=0, help="images per model (smoke tests only)")
-    ap.add_argument("--clean-posfp-sources", default="PData,CuratedRGB,dataset-generic,Roboflow-YOLOv8")
+    ap.add_argument("--labeler-dir", default="fp_labeler", help="team labels applied after harvesting")
+    ap.add_argument("--no-team-labels", action="store_true")
     args = ap.parse_args()
-    clean = {s for s in args.clean_posfp_sources.split(",") if s}
     k = len(args.weights)
 
     v3 = Path(args.v3_split).resolve()
@@ -118,8 +127,8 @@ def main() -> int:
                             mx = float(im[j].max()) if im.shape[1] else 0.0
                             if 0.08 <= mx < 0.30:
                                 lbl, kind = 0, "low_iou_dup"
-                            elif mx < 0.05 and src in clean:
-                                lbl, kind = 0, "clean_pos_fp"
+                            elif mx < 0.05:
+                                lbl, kind = -1, "pos_unmatched"
                             else:
                                 counts["skipped_unmatched"] += 1
                                 continue
@@ -132,6 +141,9 @@ def main() -> int:
                     print(f"  model {f}: {min(i + 32, len(its))}/{len(its)} -> {dict(counts)}", flush=True)
             del model
     print(f"-> {out}: {dict(counts)}")
+    if not args.no_team_labels:
+        st = relabel_file(out, out, args.labeler_dir, ".")
+        print(f"team labels applied: {json.dumps(st['rules'])}")
     return 0
 
 

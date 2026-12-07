@@ -1,0 +1,86 @@
+{
+ "ft_fp": {
+  "epoch": 1,
+  "weights": "runs/stage1_ft_fp-yolo26m/weights/selected.pt",
+  "val_score": 0.259551392654671,
+  "table": [
+   {
+    "epoch": 0,
+    "board+ver": 0.24821296524525513,
+    "board+ver key": "ft_fp ep0 + fp_s0, a=0.2, no extra merge",
+    "board": 0.13002218387971406,
+    "board key": "ft_fp ep0, no extra merge"
+   },
+   {
+    "epoch": 1,
+    "board+ver": 0.259551392654671,
+    "board+ver key": "ft_fp ep1 + fp_s0, a=0.2, no extra merge",
+    "board": 0.16268178456987922,
+    "board key": "ft_fp ep1, no extra merge"
+   },
+   {
+    "epoch": 2,
+    "board+ver": 0.25117081587379836,
+    "board+ver key": "ft_fp ep2 + fp_s0, a=0.2, no extra merge",
+    "board": 0.16526990386985457,
+    "board key": "ft_fp ep2, no extra merge"
+   },
+   {
+    "epoch": 3,
+    "board+ver": 0.23440966231205324,
+    "board+ver key": "ft_fp ep3 + fp_s0, a=0.2, no extra merge",
+    "board": 0.11979295045600197,
+    "board key": "ft_fp ep3, no extra merge"
+   },
+   {
+    "epoch": 4,
+    "board+ver": 0.21567660833127927,
+    "board+ver key": "ft_fp ep4 + fp_s0, a=0.2, no extra merge",
+    "board": 0.11572590584175499,
+    "board key": "ft_fp ep4, no extra merge"
+   }
+  ]
+ },
+ "ft_ctrl": {
+  "epoch": 4,
+  "weights": "runs/stage1_ft_ctrl-yolo26m/weights/selected.pt",
+  "val_score": 0.2411880700024649,
+  "table": [
+   {
+    "epoch": 0,
+    "board+ver": 0.23021937392161695,
+    "board+ver key": "ft_ctrl ep0 + fp_s0, a=0.2, merge nms 0.5",
+    "board": 0.09921123983238847,
+    "board key": "ft_ctrl ep0, no extra merge"
+   },
+   {
+    "epoch": 1,
+    "board+ver": 0.23453290608824254,
+    "board+ver key": "ft_ctrl ep1 + fp_s0, a=0.2, no extra merge",
+    "board": 0.12312053241311313,
+    "board key": "ft_ctrl ep1, no extra merge"
+   },
+   {
+    "epoch": 2,
+    "board+ver": 0.22627557308355928,
+    "board+ver key": "ft_ctrl ep2 + fp_s0, a=0.2, no extra merge",
+    "board": 0.11165886122750801,
+    "board key": "ft_ctrl ep2, merge nms 1 + contain 0.8"
+   },
+   {
+    "epoch": 3,
+    "board+ver": 0.23379344343110672,
+    "board+ver key": "ft_ctrl ep3 + fp_s0, a=0.2, no extra merge",
+    "board": 0.09859502095144196,
+    "board key": "ft_ctrl ep3, no extra merge"
+   },
+   {
+    "epoch": 4,
+    "board+ver": 0.2411880700024649,
+    "board+ver key": "ft_ctrl ep4 + fp_s0, a=0.2, merge nms 0.5",
+    "board": 0.10340152822282475,
+    "board key": "ft_ctrl ep4, no extra merge"
+   }
+  ]
+ }
+}

@@ -1,7 +1,8 @@
 """Build StreetSmart_docs/Design_1_Prototype_BOM.pdf in the style of Design_1_BOM.pdf.
 
 Data comes from StreetSmart_docs/Design_1_Hardware_BOM.md (§2.1 and the shopping
-lists), prices checked on Amazon 2026-12-05 (items 1, 9 and 16 on 2026-12-06).
+lists), prices checked on Amazon 2026-12-05 (items 1, 9 and 16b on 2026-12-06; items 6 and
+16a on 2026-12-07).
 
 Usage: python3 make_proto_bom.py <output.pdf>   (or ./build.sh, which writes the real file)
 The rows are typed in by hand below; the assert on the total stops the build if they
@@ -63,10 +64,10 @@ ROWS = [
      "Road video, 1080p at 30 fps", 59.99, "B0C1G73QZD"),
     ("backup", "", "Backup camera: Arducam 1080p USB, Sony IMX291, 100° lens",
      "Only if item 5 sells out", 66.99, "B07ZRJDTBQ"),
-    ("main", "6", "Beitian BE-280 GPS (u-blox M10), PPS output, built-in antenna",
-     "Position, speed, heading and UTC time at 10 Hz", 21.98, "B0BV6295F9"),
-    ("backup", "", "Backup GPS: ATGM336H modules (3-pack)",
-     "Only if item 6 sells out", 24.99, "B0HFBWGVX4"),
+    ("main", "6", "ATGM336H GPS + BeiDou modules, PPS output, antenna on a lead (3-pack)",
+     "Position, speed, heading and UTC time", 24.99, "B0HFBWGVX4"),
+    ("backup", "", "Backup GPS: GT-U7 modules (u-blox 7), PPS output, antenna on a lead (2-pack)",
+     "Only if item 6 sells out", 19.95, "B07P8YMVNT"),
     ("main", "7", "Tenmory dual-band Wi-Fi antennas, u.FL (pair)",
      "Depot Wi-Fi connection", 9.29, "B09RWML982"),
     ("group", "8", "Status LED and button", "Unit status and safe shutdown", None, None),
@@ -122,12 +123,14 @@ ROWS = [
      "Holds the LED circuit; GPS, fan and button wires solder to it", None, None),
     ("sub", "16a", "ELEGOO double-sided perfboard kit (32 boards)",
      "One 2 × 8 cm board, cut to the header's length", 9.99, "B072Z7Y19F"),
+    ("backup", "", "Backup: WWZMDiB perfboard kit (15 boards, five of them 2 × 8 cm)",
+     "Only if item 16a sells out", 9.99, "B0CMZL4T6J"),
     ("sub", "16b", "ZDE 2×20 female headers, short pins (6-pack)",
      "Plugs the strip onto the board's header", 6.99, "B0F7R4R72G"),
 ]
 
 total = round(sum(r[4] for r in ROWS if r[0] in ("main", "sub") and r[4]), 2)
-assert total == 552.28, total  # must match the BOM's Amazon order (subtotal less the housing)
+assert total == 555.29, total  # must match the BOM's Amazon order (subtotal less the housing)
 
 
 def link(asin):
@@ -172,6 +175,9 @@ notes = [
     "UGREEN fails the plug/unplug dropout test). They and the optional car charger are not in the total.",
     "Low on stock on 2026-12-05, so order these first: the GPS (2 left), resistor kit (1), "
     "USB-C cable (5), jumper wires (13) and transistors (18).",
+    "2026-12-07: the Beitian BE-280 GPS (B0BV6295F9, $21.98) now arrives December 24 to January 8, so "
+    "its backup, the ATGM336H 3-pack (in stock, Prime delivery December 9), became item 6 and the GT-U7 "
+    "2-pack became the backup. The ELEGOO perfboard kit (16a) is down to 5 left, so it got a backup.",
     "Buy the board from Orange Pi Official, the seller Orange Pi's website links to, not the same-price "
     "listing from the seller named \"Orange Pi\" (B0HL8738C1). Check the RAM with free -h when it arrives.",
     "The total is the Amazon order. The 3D-printed housing and tools (multimeter, USB-C power meter, "
@@ -193,6 +199,7 @@ doc = SimpleDocTemplate(OUT, pagesize=letter, leftMargin=36, rightMargin=36, top
                         author="StreetSmart Team")
 story = [Paragraph("StreetSmart: Design 1 Prototype Bill of Materials", TITLE), Spacer(1, 3),
          Paragraph("Windshield unit on a USB-C power bank, Wi-Fi only (first pilot). "
-                   "Amazon prices and stock checked 2026-12-05 (items 1, 9 and 16 on 2026-12-06).", SUB), Spacer(1, 8), t]
+                   "Amazon prices and stock checked 2026-12-05 (items 1, 9 and 16b on 2026-12-06; "
+                   "items 6 and 16a on 2026-12-07).", SUB), Spacer(1, 8), t]
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print("total", total)

@@ -12,6 +12,14 @@ ready for Stage-2 verifiers (ConvNeXt / I-JEPA / Visual Jev):
   * ``label = -1``: unmatched proposal on a pothole-positive frame (kept only
                     with ``--keep-unmatched``; omitted from clean binary SFT by
                     default because some are unlabelled potholes)
+
+With ``--include-low-iou-neg``, shifted boxes (0.08 <= IoU < 0.30 with a GT) are
+``low_iou_dup`` negatives. Unmatched boxes (IoU < 0.05) on pothole images are no
+longer negatives on any source (they were ``clean_pos_fp`` on "thoroughly
+labelled" sources until the team's fp_labeler labels, 2026-12-06, showed 68% of
+them are potholes): they become ``pos_unmatched`` (-1). Afterwards the team's
+labels are applied to the train file (``fp_labels.relabel_proposals``;
+``--no-team-labels`` skips this).
 """
 
 from __future__ import annotations
@@ -27,6 +35,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_false_alarms import iou, match, read_boxes  # noqa: E402
+from fp_labels import relabel_file  # noqa: E402
 
 
 def collect_split_images(
@@ -107,13 +116,9 @@ def main() -> int:
         help="In train split, label shifted/duplicate boxes (0.08 <= max_iou < 0.30) and "
              "unmatched boxes (max_iou < 0.05) on clean sources as label=0 hard negatives.",
     )
-    ap.add_argument(
-        "--clean-posfp-sources",
-        default="PData,CuratedRGB,dataset-generic,Roboflow-YOLOv8",
-        help="Comma-separated sources treated as thoroughly labelled for max_iou < 0.05 pos_fp negatives.",
-    )
+    ap.add_argument("--labeler-dir", default="fp_labeler", help="team labels applied to the train file")
+    ap.add_argument("--no-team-labels", action="store_true")
     args = ap.parse_args()
-    clean_sources = {s.strip() for s in args.clean_posfp_sources.split(",") if s.strip()}
 
     from ultralytics import YOLO
 
@@ -185,8 +190,8 @@ def main() -> int:
                                 max_iou = float(iou_mat[idx_b].max()) if iou_mat is not None else 0.0
                                 if 0.08 <= max_iou < 0.30:
                                     lbl, kind = 0, "low_iou_dup"
-                                elif max_iou < 0.05 and src in clean_sources:
-                                    lbl, kind = 0, "clean_pos_fp"
+                                elif max_iou < 0.05:
+                                    lbl, kind = -1, "pos_unmatched"
                                 elif args.keep_unmatched:
                                     lbl, kind = -1, "pos_fp"
                                 else:
@@ -211,6 +216,9 @@ def main() -> int:
                 if (i // 32) % 50 == 0 or i + 32 >= len(items):
                     print(f"  [{part}] {min(i + 32, len(items))}/{len(items)} images -> {dict(counts)}", flush=True)
         print(f"[{part}] {len(items)} images -> {dict(counts)} -> {out_path}")
+        if part == "train" and not args.no_team_labels:
+            st = relabel_file(out_path, out_path, args.labeler_dir, ".")
+            print(f"team labels applied: {json.dumps(st['rules'])}")
     return 0
 
 

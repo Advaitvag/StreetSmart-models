@@ -19,6 +19,10 @@ Counting rule (fixed before any result was read):
   Because this picks the threshold on the data it scores, it compares
   pipelines; the deployment number is recall and TP:FP on test **at the
   threshold chosen on val** (``at_threshold``).
+* With ``contain`` set (the merged road-damage target, 2026-12-06), a box also
+  hits a label when at least that share of the box lies inside it: crack
+  labels are long, thin boxes, and a box on part of a labelled crack has a low
+  IoU with it while still pointing at it.
 * With ``min_area`` > 0, labelled potholes smaller than that fraction of the
   image are "ignore" (COCO style, as ``eval_false_alarms.match``): a box that
   only hits ignore potholes, or an unmatched box smaller than min_area, is dropped.
@@ -72,7 +76,7 @@ def merge_boxes(boxes: np.ndarray, nms_iou: float, contain: float | None) -> np.
 
 # ---------------------------------------------------------------- labelling
 def report_labels(pred: np.ndarray, gt: np.ndarray, iou_thr: float = REPORT_IOU,
-                  min_area: float = 0.0) -> np.ndarray:
+                  min_area: float = 0.0, contain: float | None = None) -> np.ndarray:
     """Per box (pred sorted by score, high first): 1 TP, 0 FP, 2 duplicate, -1 dropped."""
     lab = np.zeros(len(pred), int)
     if not len(pred):
@@ -83,9 +87,15 @@ def report_labels(pred: np.ndarray, gt: np.ndarray, iou_thr: float = REPORT_IOU,
         return lab
     ign = area(gt) < min_area if min_area else np.zeros(len(gt), bool)
     m = iou(pred[:, :4], gt)
+    hits = m >= iou_thr
+    if contain is not None:
+        p = pred[:, :4]
+        ix = np.maximum(0, np.minimum(p[:, None, 2], gt[None, :, 2]) - np.maximum(p[:, None, 0], gt[None, :, 0]))
+        iy = np.maximum(0, np.minimum(p[:, None, 3], gt[None, :, 3]) - np.maximum(p[:, None, 1], gt[None, :, 1]))
+        hits |= (ix * iy) / np.maximum(area(p)[:, None], 1e-12) >= contain
     used = np.zeros(len(gt), bool)
     for i in range(len(pred)):
-        hit = m[i] >= iou_thr
+        hit = hits[i]
         free = np.where(hit & ~used & ~ign)[0]
         if len(free):
             used[free[np.argmax(m[i, free])]] = True
@@ -101,7 +111,7 @@ class Scored:
     """All boxes of one pipeline on one image set, labelled, globally sorted by score."""
 
     def __init__(self, preds: dict, pos: list[str], gts: dict, neg: list[str],
-                 iou_thr: float = REPORT_IOU, min_area: float = 0.0):
+                 iou_thr: float = REPORT_IOU, min_area: float = 0.0, contain: float | None = None):
         self.images = list(pos) + list(neg)
         self.npos_img = np.zeros(len(self.images))
         sc, lb, im = [], [], []
@@ -113,7 +123,7 @@ class Scored:
             g = gts.get(p, np.zeros((0, 4))) if k < len(pos) else np.zeros((0, 4))
             if len(g):
                 self.npos_img[k] = (area(g) >= min_area).sum() if min_area else len(g)
-            lab = report_labels(pr, g, iou_thr, min_area)
+            lab = report_labels(pr, g, iou_thr, min_area, contain)
             ok = lab >= 0
             sc.append(pr[ok, 4]), lb.append(lab[ok]), im.append(np.full(ok.sum(), k))
         s = np.concatenate(sc) if sc else np.zeros(0)

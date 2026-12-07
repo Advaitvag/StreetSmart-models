@@ -173,6 +173,7 @@ def main(a: argparse.Namespace) -> int:
             "multi_scale": 0.0,
             "plots": True,
             "val": not a.no_val,
+            "save_period": a.save_period,
         }
     val_sizes = tuple(int(s) for s in a.val_sizes.split(","))
     trainer = BudgetTrainer(overrides=overrides, ms_min=a.ms_min, val_sizes=val_sizes)
@@ -237,5 +238,7 @@ if __name__ == "__main__":
     p.add_argument("--mixup", type=float, default=0.1)
     p.add_argument("--scale", type=float, default=0.5)
     p.add_argument("--no-val", action="store_true", help="validate only after the last epoch (OOF fold models)")
+    p.add_argument("--save-period", type=int, default=-1,
+                   help="also keep weights/epoch<N>.pt every N epochs (N counts from 0), for selecting an epoch afterwards")
     p.add_argument("--resume", action="store_true")
     raise SystemExit(main(p.parse_args()))
