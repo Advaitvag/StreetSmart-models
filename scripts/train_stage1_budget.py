@@ -144,8 +144,9 @@ def main(a: argparse.Namespace) -> int:
             raise KeyboardInterrupt(f"stop requested (signal {stop_req[0]})")
 
     if a.resume and last_pt.exists():
-        overrides = {"model": str(last_pt), "resume": True}
-        print(f"Resuming from {last_pt}", flush=True)
+        # workers may change on resume (Ultralytics allows it): fewer loaders when memory is short
+        overrides = {"model": str(last_pt), "resume": True, "workers": a.workers}
+        print(f"Resuming from {last_pt} (workers {a.workers})", flush=True)
     else:
         model_arg = str((repo / a.model).resolve()) if (repo / a.model).exists() else a.model
         overrides = {

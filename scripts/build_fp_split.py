@@ -18,6 +18,10 @@ not only the team's. So this copies ``--base`` (clean_split_v3_1280, what
    inside a dataset crack box is kept: the report metric needs a box on the
    pothole itself (IoU >= 0.1), which a large crack box usually is not.
 
+Pothole-only variant (user, 2026-12-07): ``--positive pothole --no-dataset-cracks
+--out datasets/clean_split_v3fppot_1280`` adds only the team's pothole boxes
+(crack and degraded-road boxes stay background, as in ``--base``).
+
 Train-side frames that are not in ``--base`` train (pothole-free frames from
 ``negatives_v2_1280`` train and the unused Stellenbosch train negatives) are
 added when the team found a positive box in them; they also get their
@@ -89,6 +93,8 @@ def main() -> int:
     ap.add_argument("--selection-val", default="datasets/selection_val_v3")
     ap.add_argument("--labeler-dir", default="fp_labeler")
     ap.add_argument("--out", default="datasets/clean_split_v3fp_1280")
+    ap.add_argument("--positive", default="pothole,degraded_road,crack", help="team labels added as class 0")
+    ap.add_argument("--no-dataset-cracks", action="store_true", help="don't add the --mc crack/erosion boxes")
     ap.add_argument("--dup-iou", type=float, default=0.3)
     ap.add_argument("--dup-inside", type=float, default=0.5)
     a = ap.parse_args()
@@ -106,14 +112,14 @@ def main() -> int:
     mc_names = {r["image"] for r in csv.DictReader(open(mc / "sources.csv")) if r["split"] == "train"}
 
     def mc_boxes(name: str) -> list[tuple[str, list[float]]]:
-        if name not in mc_names:
+        if a.no_dataset_cracks or name not in mc_names:
             return []
         return [(MC_POSITIVE[int(c)], xywh_to_xyxy(b)) for c, *b in read_yolo(mc / "train" / "labels" / f"{Path(name).stem}.txt")
                 if int(c) in MC_POSITIVE]
 
     team = load_team_boxes(a.labeler_dir, ".")
     t_by_name: dict[str, list[dict]] = {}
-    for img, ts in stage1_boxes(team).items():
+    for img, ts in stage1_boxes(team, frozenset(x.strip() for x in a.positive.split(",") if x.strip())).items():
         t_by_name.setdefault(Path(img).name, []).extend(ts)
 
     # train-side frames outside base train that may be added
@@ -216,17 +222,22 @@ def main() -> int:
         w.writeheader()
         w.writerows(changes)
     sel = Path(a.selection_val).absolute()
-    head = "nc: 1\nnames:\n  0: road_damage  # pothole, crack or degraded road (one class, 2026-12-06)\n"
+    head = ("nc: 1\nnames:\n  0: pothole\n" if a.positive.strip() == "pothole" and a.no_dataset_cracks else
+            "nc: 1\nnames:\n  0: road_damage  # pothole, crack or degraded road (one class, 2026-12-06)\n")
     (out / "data.yaml").write_text(f"train: {out}/train/images\nval: {out}/val/images\ntest: {out}/test/images\n\n{head}")
     (out / "data_train.yaml").write_text(
         f"# train = this split; val = fixed selection set (pothole labels only) as stage1_ms_budget used\n"
         f"train: {out}/train/images\nval: {sel}/images\ntest: {out}/test/images\n\n{head}")
 
     n_train = sum(r["split"] == "train" for r in src_rows)
-    md = f"""# clean_split_v3fp_1280 ({datetime.now():%Y-%m-%d %H:%M})
+    mode = ("One class: pothole only; team crack/degraded-road boxes stay background (pothole-only run, user 2026-12-07)."
+            if a.positive.strip() == "pothole" and a.no_dataset_cracks else
+            f"One class: team labels {a.positive}" + ("" if a.no_dataset_cracks else " + dataset crack/erosion boxes")
+            + " (user decision 2026-12-06).")
+    md = f"""# {out.name} ({datetime.now():%Y-%m-%d %H:%M})
 
 Built by `scripts/build_fp_split.py` from `{a.base}` (val/test unchanged, links only).
-One class: pothole, crack and road degradation (user decision 2026-12-06).
+{mode}
 
 Train: {n_train} images ({len(by_split['train'])} base + {st['train_frames_added']} added frames),
 {st['train_images_changed']} base label files changed.

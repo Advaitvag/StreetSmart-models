@@ -15,6 +15,11 @@ Every other label (manhole, shadow, wet spot, off-road, ...) is negative;
 unclear and other are left out. (Earlier the same day the verifier was
 pothole-only; the team then chose to report degraded roads and cracks too.)
 
+2026-12-07 (user): a second, pothole-only run for comparison. Every function
+takes ``positive``: ``POTHOLE_ONLY`` makes pothole the only positive label in
+both stages (crack and degraded road -> 0 like every other label), without the
+dataset crack rule.
+
 Labels are copied to the boxes that ``fp_labeler/dedupe.py`` hid from the site
 (``fp_labeler/duplicates.json``): a same-image duplicate is another box on the
 same object; a cross-frame duplicate sits at the same place in a near-identical
@@ -35,11 +40,13 @@ import numpy as np
 STAGE1_POSITIVE = frozenset({"pothole", "degraded_road", "crack"})
 VERIFIER_POSITIVE = STAGE1_POSITIVE
 VERIFIER_IGNORE = frozenset({"unclear", "other"})
+POTHOLE_ONLY = frozenset({"pothole"})
 
 
-def verifier_target(label: str) -> int | None:
-    """1 = road damage (pothole/degraded/crack), 0 = not damage, None = leave out of verifier training."""
-    if label in VERIFIER_POSITIVE:
+def verifier_target(label: str, positive: frozenset = VERIFIER_POSITIVE) -> int | None:
+    """1 = a ``positive`` label (default pothole/degraded/crack), 0 = any other label,
+    None = leave out of verifier training."""
+    if label in positive:
         return 1
     if label in VERIFIER_IGNORE:
         return None
@@ -114,19 +121,20 @@ def load_team_boxes(labeler_dir: str | Path = "fp_labeler", repo: str | Path = "
     return out
 
 
-def stage1_boxes(team: list[dict]) -> dict[str, list[dict]]:
+def stage1_boxes(team: list[dict], positive: frozenset = STAGE1_POSITIVE) -> dict[str, list[dict]]:
     """Positive boxes for detector training, by image path: one per object
     (labelled boxes and cross-frame duplicates; same-image duplicates are the
     same object again)."""
     out: dict[str, list[dict]] = defaultdict(list)
     for t in team:
-        if t["label"] in STAGE1_POSITIVE and t["via"] != "same_image_dup":
+        if t["label"] in positive and t["via"] != "same_image_dup":
             out[t["image"]].append(t)
     return out
 
 
 def relabel_proposals(rows: list[dict], team: list[dict], match_iou: float = 0.5,
-                      add_unmatched: bool = True, damage=None) -> tuple[list[dict], dict]:
+                      add_unmatched: bool = True, damage=None,
+                      positive: frozenset = VERIFIER_POSITIVE) -> tuple[list[dict], dict]:
     """Apply team labels (and dataset crack labels) to verifier training proposals.
 
     Rules, in order, for every row that is not a ``tp`` (label 1) row:
@@ -155,7 +163,7 @@ def relabel_proposals(rows: list[dict], team: list[dict], match_iou: float = 0.5
     by_name: dict[str, list[dict]] = defaultdict(list)
     for t in team:
         by_name[t["name"]].append(t)
-    damage_frames = {t["name"] for t in team if verifier_target(t["label"]) == 1}
+    damage_frames = {t["name"] for t in team if verifier_target(t["label"], positive) == 1}
     st: Counter = Counter()
     matched_team: set[str] = set()
     out = []
@@ -179,7 +187,7 @@ def relabel_proposals(rows: list[dict], team: list[dict], match_iou: float = 0.5
         ci = float(box_iou([r["box"]], cracks).max()) if cracks else 0.0
         cf = float(inside_frac([r["box"]], cracks).max()) if cracks else 0.0
         if best is not None and bi >= match_iou:
-            tgt = verifier_target(best["label"])
+            tgt = verifier_target(best["label"], positive)
             r["team_label"], r["team_id"] = best["label"], best["id"]
             if tgt == 1:
                 r["label"], r["kind"] = 1, "team_damage"
@@ -210,7 +218,7 @@ def relabel_proposals(rows: list[dict], team: list[dict], match_iou: float = 0.5
         for t in team:
             if t["via"] == "same_image_dup" or t["id"] in matched_team:
                 continue
-            tgt = verifier_target(t["label"])
+            tgt = verifier_target(t["label"], positive)
             if tgt is None:
                 continue
             idx = rows_by_name.get(t["name"], [])
@@ -229,13 +237,13 @@ def relabel_proposals(rows: list[dict], team: list[dict], match_iou: float = 0.5
 
 def relabel_file(src: str | Path, dst: str | Path, labeler_dir: str | Path = "fp_labeler",
                  repo: str | Path = ".", match_iou: float = 0.5, add_unmatched: bool = True,
-                 dataset_cracks: bool = True) -> dict:
+                 dataset_cracks: bool = True, positive: frozenset = VERIFIER_POSITIVE) -> dict:
     rows = [json.loads(ln) for ln in open(src) if ln.strip()]
     damage = None
     if dataset_cracks:
         from damage_labels import DamageLabels
         damage = DamageLabels(repo)
-    out, st = relabel_proposals(rows, load_team_boxes(labeler_dir, repo), match_iou, add_unmatched, damage)
+    out, st = relabel_proposals(rows, load_team_boxes(labeler_dir, repo), match_iou, add_unmatched, damage, positive)
     tmp = Path(str(dst) + ".tmp")
     with open(tmp, "w") as fh:
         for r in out:

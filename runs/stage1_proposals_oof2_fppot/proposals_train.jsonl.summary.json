@@ -1,0 +1,34 @@
+{
+ "rules": {
+  "added from fp_labeler (team_damage)": 186,
+  "added from fp_labeler (team_negative)": 993,
+  "clean_pos_fp -> pos_unmatched (-1)": 3666,
+  "clean_pos_fp -> team damage (1)": 892,
+  "clean_pos_fp -> team ignore (-1)": 40,
+  "clean_pos_fp -> team negative (0)": 344,
+  "low_iou_dup -> team damage (1)": 8,
+  "low_iou_dup -> team negative (0)": 15,
+  "low_iou_dup unchanged (0)": 11381,
+  "neg_fp -> neg_fp_frame_has_damage (-1)": 276,
+  "neg_fp -> team damage (1)": 196,
+  "neg_fp -> team ignore (-1)": 82,
+  "neg_fp -> team negative (0)": 2132,
+  "neg_fp unchanged (0)": 9795,
+  "tp unchanged (1)": 11580
+ },
+ "labels_after": {
+  "-1": 4064,
+  "0": 24660,
+  "1": 12862
+ },
+ "team_boxes": 5051,
+ "team_labelled": 2661,
+ "src": "/home/ad/potholes/runs/stage1_proposals_oof2/proposals_train.jsonl",
+ "out": "/home/ad/potholes/runs/stage1_proposals_oof2_fppot/proposals_train.jsonl",
+ "match_iou": 0.5,
+ "positive": [
+  "pothole"
+ ],
+ "dataset_cracks": false,
+ "created": "2026-12-07T10:09:32.853055"
+}

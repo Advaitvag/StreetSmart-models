@@ -46,7 +46,18 @@ Paired grouped-bootstrap 95% CIs (2,000 resamples, val and test, 75% and 90%):
   C-D Stage-1 labels vs same extra training; D-B extra training alone;
   C-A new pipeline vs current; C1-B1 Stage-1 change with the seed-1 verifier;
   board ft_fp - board ft_ctrl.
-A change counts as established only if its val ``damage`` CI excludes 0 at both shares;
+Experiment ``pot`` (``--exp pot``, user 2026-12-07, fixed before any of its
+results): the same run, pothole only. Stage 1 ``stage1_ft_pot-yolo26m`` on
+``datasets/clean_split_v3fppot_1280`` (team pothole boxes added; cracks and
+degraded road stay background); verifier ``stage2_oof_fppot_convnext_s`` (seed 0,
+1) on ``runs/stage1_proposals_oof2_fppot`` (pothole 1; crack, degraded road and
+every other label 0; v5_mc boxes all negatives), used at best.pt like the
+original recipe. Control = the same ``ft_ctrl`` run (its epochs re-scored with
+the pot verifier). Primary target ``pothole`` (selection and decisions); results
+in ``runs/fppot_finetune``. Sahil's labels (in since 2026-12-06 22:45) are in
+``pot`` but not in ``fp``.
+
+A change counts as established only if its val primary-target CI excludes 0 at both shares;
 test is reported beside it. Seed noise is measured for the verifier only.
 """
 
@@ -69,7 +80,12 @@ from damage_labels import DamageLabels  # noqa: E402
 from report_metrics import REPORT_IOU, Scored, group_ids, paired_ci  # noqa: E402
 from sweep_thresholds import load_test_sets, load_val_sets  # noqa: E402
 
+EXPS = {  # name: results dir, new Stage-1 run, verifier prefix, selected-weights file, primary target
+    "fp": ("runs/fp_finetune", "ft_fp", "fp", "selected.pt", "damage"),
+    "pot": ("runs/fppot_finetune", "ft_pot", "pot", "selected_pot.pt", "pothole"),
+}
 FT = Path("runs/fp_finetune")
+NEW, VER, SEL, PRIMARY = "ft_fp", "fp", "selected.pt", "damage"
 MS = "runs/stage1_ms_budget-yolo26m"
 EXTRA = "runs/report_ratio/evalneg_preds"
 SHARES = V2.SHARES
@@ -154,17 +170,17 @@ def best_key(cfg: str, verified: bool) -> tuple[tuple, dict]:
 def cmd_select(a) -> int:
     setup(("val",), a.target)
     out: dict = json.loads((FT / "selected.json").read_text()) if (FT / "selected.json").exists() else {}
-    for run in a.runs.split(","):
+    for run in (a.runs or f"{NEW},ft_ctrl").split(","):
         ed = FT / "epochs" / run
         table = []
         for d in sorted(ed.glob("ep*"), key=lambda p: int(p.name[2:])):
-            f = {k: d / f"{k}.json" for k in ("ep_val", "ep_evalneg_val", "fp_s0_val", "fp_s0_evalneg_val")}
+            f = {k: d / f"{k}.json" for k in ("ep_val", "ep_evalneg_val", f"{VER}_s0_val", f"{VER}_s0_evalneg_val")}
             if not all(p.exists() for p in f.values()):
                 print(f"{d}: incomplete, skipped", flush=True)
                 continue
-            s1, ver = f"{run} {d.name}", f"{run} {d.name} + fp_s0"
+            s1, ver = f"{run} {d.name}", f"{run} {d.name} + {VER}_s0"
             register("s1", s1, "val", [str(f["ep_val"]), str(f["ep_evalneg_val"])])
-            register("ver", ver, "val", [str(f["fp_s0_val"]), str(f["fp_s0_evalneg_val"])])
+            register("ver", ver, "val", [str(f[f"{VER}_s0_val"]), str(f[f"{VER}_s0_evalneg_val"])])
             kv, rv = best_key(ver, True)
             kb, rb = best_key(s1, False)
             table.append({"epoch": int(d.name[2:]), "board+ver": rv["score"], "board+ver key": V1.name(kv),
@@ -175,15 +191,15 @@ def cmd_select(a) -> int:
             raise SystemExit(f"no complete epochs for {run}")
         best = max(table, key=lambda r: (r["board+ver"], -r["epoch"]))
         w = Path(f"runs/stage1_{run}-yolo26m/weights")
-        shutil.copyfile(w / f"epoch{best['epoch']}.pt", w / "selected.pt")
-        out[run] = {"epoch": best["epoch"], "weights": str(w / "selected.pt"), "val_score": best["board+ver"],
-                    "table": table}
+        shutil.copyfile(w / f"epoch{best['epoch']}.pt", w / SEL)
+        out[run] = {"epoch": best["epoch"], "weights": str(w / SEL), "val_score": best["board+ver"],
+                    "target": a.target, "table": table}
         ep = ed / f"ep{best['epoch']}"
         (FT / "preds").mkdir(parents=True, exist_ok=True)
         (FT / "scored").mkdir(parents=True, exist_ok=True)
         for src, dst in (("ep_val", f"preds/{run}_640_val.json"), ("ep_evalneg_val", f"preds/{run}_640_evalneg_val.json"),
-                         ("fp_s0_val", f"scored/{run}_640__fp_s0_val.json"),
-                         ("fp_s0_evalneg_val", f"scored/{run}_640__fp_s0_evalneg_val.json")):
+                         (f"{VER}_s0_val", f"scored/{run}_640__{VER}_s0_val.json"),
+                         (f"{VER}_s0_evalneg_val", f"scored/{run}_640__{VER}_s0_evalneg_val.json")):
             shutil.copyfile(ep / f"{src}.json", FT / dst)
         print(f"-> {run}: epoch {best['epoch']} (val score {best['board+ver']:.4f})", flush=True)
     (FT / "selected.json").write_text(json.dumps(out, indent=1) + "\n")
@@ -191,12 +207,34 @@ def cmd_select(a) -> int:
 
 
 # ------------------------------------------------------------------------------- report
-S1 = {
-    "ms_budget": {"val": [f"{MS}/preds_val_640.json", f"{EXTRA}/ms_budget_640_val.json"],
-                  "test": [f"{MS}/preds_test_640.json", f"{EXTRA}/ms_budget_640_test.json"]},
-    **{r: {sp: [f"{FT}/preds/{r}_640_{sp}.json", f"{FT}/preds/{r}_640_evalneg_{sp}.json"] for sp in ("val", "test")}
-       for r in ("ft_fp", "ft_ctrl")},
-}
+def configure(exp: str) -> None:
+    """Point the module at one experiment (EXPS): results dir, run names, systems."""
+    global FT, NEW, VER, SEL, PRIMARY, S1, SYSTEMS, PAIRS
+    ft, NEW, VER, SEL, PRIMARY = EXPS[exp]
+    FT = Path(ft)
+    S1 = {
+        "ms_budget": {"val": [f"{MS}/preds_val_640.json", f"{EXTRA}/ms_budget_640_val.json"],
+                      "test": [f"{MS}/preds_test_640.json", f"{EXTRA}/ms_budget_640_test.json"]},
+        **{r: {sp: [f"{FT}/preds/{r}_640_{sp}.json", f"{FT}/preds/{r}_640_evalneg_{sp}.json"] for sp in ("val", "test")}
+           for r in (NEW, "ft_ctrl")},
+    }
+    SYSTEMS = {  # label: (stage1, verifier or None)
+        "A current: ms_budget + old verifier": ("ms_budget", "old"),
+        f"B ms_budget + {VER} verifier": ("ms_budget", f"{VER}_s0"),
+        f"B1 ms_budget + {VER} verifier seed 1": ("ms_budget", f"{VER}_s1"),
+        f"C {NEW} + {VER} verifier (proposed)": (NEW, f"{VER}_s0"),
+        f"C1 {NEW} + {VER} verifier seed 1": (NEW, f"{VER}_s1"),
+        f"D ft_ctrl + {VER} verifier": ("ft_ctrl", f"{VER}_s0"),
+        f"E {NEW} + old verifier": (NEW, "old"),
+        "board ms_budget": ("ms_budget", None),
+        f"board {NEW}": (NEW, None),
+        "board ft_ctrl": ("ft_ctrl", None),
+    }
+    PAIRS = [("B", "A", "verifier labels"), ("B1", "B", "verifier seed noise"), ("C", "B", "new Stage 1 (adopt?)"),
+             ("C", "D", "Stage-1 labels vs same extra training"), ("D", "B", "extra training alone"),
+             ("C", "A", "new pipeline vs current"), ("C1", "B1", "new Stage 1 with seed-1 verifier"),
+             ("E", "A", "new Stage 1 with the old verifier"),
+             (f"board {NEW}", "board ft_ctrl", "board only: Stage-1 labels")]
 
 
 def ver_files(s1: str, ver: str) -> dict:
@@ -206,23 +244,6 @@ def ver_files(s1: str, ver: str) -> dict:
     p = "ms_budget_640" if s1 == "ms_budget" else f"{s1}_640"
     return {sp: [f"{FT}/scored/{p}__{ver}_{sp}.json", f"{FT}/scored/{p}__{ver}_evalneg_{sp}.json"] for sp in ("val", "test")}
 
-
-SYSTEMS = {  # label: (stage1, verifier or None)
-    "A current: ms_budget + old verifier": ("ms_budget", "old"),
-    "B ms_budget + fp verifier": ("ms_budget", "fp_s0"),
-    "B1 ms_budget + fp verifier seed 1": ("ms_budget", "fp_s1"),
-    "C ft_fp + fp verifier (proposed)": ("ft_fp", "fp_s0"),
-    "C1 ft_fp + fp verifier seed 1": ("ft_fp", "fp_s1"),
-    "D ft_ctrl + fp verifier": ("ft_ctrl", "fp_s0"),
-    "E ft_fp + old verifier": ("ft_fp", "old"),
-    "board ms_budget": ("ms_budget", None),
-    "board ft_fp": ("ft_fp", None),
-    "board ft_ctrl": ("ft_ctrl", None),
-}
-PAIRS = [("B", "A", "verifier labels"), ("B1", "B", "verifier seed noise"), ("C", "B", "new Stage 1 (adopt?)"),
-         ("C", "D", "Stage-1 labels vs same extra training"), ("D", "B", "extra training alone"),
-         ("C", "A", "new pipeline vs current"), ("C1", "B1", "new Stage 1 with seed-1 verifier"),
-         ("board ft_fp", "board ft_ctrl", "board only: Stage-1 labels")]
 
 
 def cmd_report(a) -> int:
@@ -292,15 +313,21 @@ def report_target(boot: int) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--exp", default="fp", choices=sorted(EXPS))
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")
-    s.add_argument("--runs", default="ft_fp,ft_ctrl")
-    s.add_argument("--target", default="damage", choices=TARGETS)
+    s.add_argument("--runs", default=None, help="default: the experiment's new run and ft_ctrl")
+    s.add_argument("--target", default=None, choices=TARGETS, help="default: the experiment's primary target")
     r = sub.add_parser("report")
     r.add_argument("--boot", type=int, default=2000)
-    r.add_argument("--targets", default=",".join(TARGETS))
+    r.add_argument("--targets", default=None, help="default: primary target first, then the others")
     a = ap.parse_args()
-    return cmd_select(a) if a.cmd == "select" else cmd_report(a)
+    configure(a.exp)
+    if a.cmd == "select":
+        a.target = a.target or PRIMARY
+        return cmd_select(a)
+    a.targets = a.targets or ",".join([PRIMARY] + [t for t in TARGETS if t != PRIMARY])
+    return cmd_report(a)
 
 
 if __name__ == "__main__":

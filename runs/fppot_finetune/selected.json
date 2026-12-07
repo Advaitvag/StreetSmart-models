@@ -1,0 +1,88 @@
+{
+ "ft_pot": {
+  "epoch": 1,
+  "weights": "runs/stage1_ft_pot-yolo26m/weights/selected_pot.pt",
+  "val_score": 0.4103030303030303,
+  "target": "pothole",
+  "table": [
+   {
+    "epoch": 0,
+    "board+ver": 0.4002020202020202,
+    "board+ver key": "ft_pot ep0 + pot_s0, a=0.2, merge nms 0.3",
+    "board": 0.2682828282828283,
+    "board key": "ft_pot ep0, no extra merge"
+   },
+   {
+    "epoch": 1,
+    "board+ver": 0.4103030303030303,
+    "board+ver key": "ft_pot ep1 + pot_s0, a=0.35, merge nms 0.5",
+    "board": 0.3191919191919192,
+    "board key": "ft_pot ep1, no extra merge"
+   },
+   {
+    "epoch": 2,
+    "board+ver": 0.3848484848484849,
+    "board+ver key": "ft_pot ep2 + pot_s0, a=0.35, merge nms 0.5",
+    "board": 0.23272727272727273,
+    "board key": "ft_pot ep2, no extra merge"
+   },
+   {
+    "epoch": 3,
+    "board+ver": 0.3715151515151515,
+    "board+ver key": "ft_pot ep3 + pot_s0, a=0.2, merge nms 0.15",
+    "board": 0.21575757575757576,
+    "board key": "ft_pot ep3, no extra merge"
+   },
+   {
+    "epoch": 4,
+    "board+ver": 0.3787878787878788,
+    "board+ver key": "ft_pot ep4 + pot_s0, a=0.35, merge nms 1 + contain 0.8",
+    "board": 0.2735353535353535,
+    "board key": "ft_pot ep4, no extra merge"
+   }
+  ]
+ },
+ "ft_ctrl": {
+  "epoch": 3,
+  "weights": "runs/stage1_ft_ctrl-yolo26m/weights/selected_pot.pt",
+  "val_score": 0.3907070707070707,
+  "target": "pothole",
+  "table": [
+   {
+    "epoch": 0,
+    "board+ver": 0.3812121212121212,
+    "board+ver key": "ft_ctrl ep0 + pot_s0, a=0.2, merge nms 1 + contain 0.8",
+    "board": 0.19616161616161615,
+    "board key": "ft_ctrl ep0, merge nms 1 + contain 0.8"
+   },
+   {
+    "epoch": 1,
+    "board+ver": 0.3664646464646465,
+    "board+ver key": "ft_ctrl ep1 + pot_s0, a=0.2, merge nms 1 + contain 0.8",
+    "board": 0.21838383838383837,
+    "board key": "ft_ctrl ep1, no extra merge"
+   },
+   {
+    "epoch": 2,
+    "board+ver": 0.3852525252525253,
+    "board+ver key": "ft_ctrl ep2 + pot_s0, a=0.2, merge nms 1 + contain 0.8",
+    "board": 0.23292929292929293,
+    "board key": "ft_ctrl ep2, merge nms 1 + contain 0.8"
+   },
+   {
+    "epoch": 3,
+    "board+ver": 0.3907070707070707,
+    "board+ver key": "ft_ctrl ep3 + pot_s0, a=0.2, merge nms 0.5",
+    "board": 0.24262626262626263,
+    "board key": "ft_ctrl ep3, no extra merge"
+   },
+   {
+    "epoch": 4,
+    "board+ver": 0.37575757575757573,
+    "board+ver key": "ft_ctrl ep4 + pot_s0, a=0.2, merge nms 0.5",
+    "board": 0.20585858585858585,
+    "board key": "ft_ctrl ep4, merge nms 1 + contain 0.8"
+   }
+  ]
+ }
+}
