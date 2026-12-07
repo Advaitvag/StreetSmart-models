@@ -1,12 +1,4531 @@
 {
   "annotator": "Sahil",
-  "labels": {},
+  "labels": {
+    "fp_004615c69fa9": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:44Z"
+    },
+    "fp_008b44d3541d": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:37:54Z"
+    },
+    "fp_00fdae835d9e": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:51Z"
+    },
+    "fp_01998ea4341c": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:52Z"
+    },
+    "fp_02bdc6a44cff": {
+      "label": "other",
+      "level": 1,
+      "other_text": "reflection",
+      "updated_at": "2026-12-06T23:17:04Z"
+    },
+    "fp_0360fa0ea378": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:52Z"
+    },
+    "fp_039255141675": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:34Z"
+    },
+    "fp_040b08d71aa8": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:43Z"
+    },
+    "fp_046d816ab432": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:22Z"
+    },
+    "fp_04e0fdf28273": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:51Z"
+    },
+    "fp_0548a963c390": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:24:04Z"
+    },
+    "fp_05c3511bf199": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:54Z"
+    },
+    "fp_05efefa67c93": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:45Z"
+    },
+    "fp_05fdaf19a5aa": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:47Z"
+    },
+    "fp_068b875f009c": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:20Z"
+    },
+    "fp_06d13326707a": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:49Z"
+    },
+    "fp_07297dcd64a3": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:40Z"
+    },
+    "fp_07a1f0050b28": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:51Z"
+    },
+    "fp_07a9bcafd3c5": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:24Z"
+    },
+    "fp_087638afd07c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:45Z"
+    },
+    "fp_0877a11ad04a": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:09Z"
+    },
+    "fp_08ce00151981": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:02Z"
+    },
+    "fp_08eee5c4771b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:15Z"
+    },
+    "fp_08ff90b8f312": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:28Z"
+    },
+    "fp_09063efd1798": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:15Z"
+    },
+    "fp_098c07d2f1e9": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:21Z"
+    },
+    "fp_09a6576120d9": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:53Z"
+    },
+    "fp_09b68f2b1647": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:56Z"
+    },
+    "fp_0a5172d3a2ab": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:47Z"
+    },
+    "fp_0a55f499f9ff": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:12Z"
+    },
+    "fp_0a8c5e36ce98": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:49Z"
+    },
+    "fp_0abcb41bd3cd": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:15Z"
+    },
+    "fp_0ae98ff54656": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:45Z"
+    },
+    "fp_0b6557f35aa4": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:50Z"
+    },
+    "fp_0b7c691a1232": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:05Z"
+    },
+    "fp_0b8c3f7e60be": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:31Z"
+    },
+    "fp_0bcfc9e08918": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:01Z"
+    },
+    "fp_0bdf8bff2cfc": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:32Z"
+    },
+    "fp_0c763f1f2225": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:14Z"
+    },
+    "fp_0d2ec17959a9": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:00Z"
+    },
+    "fp_0d51acf97c6e": {
+      "label": "other",
+      "level": 1,
+      "other_text": "traffic cone",
+      "updated_at": "2026-12-06T23:02:11Z"
+    },
+    "fp_0d8dd7e599ce": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:29Z"
+    },
+    "fp_0da9600c73ac": {
+      "label": "other",
+      "level": 1,
+      "other_text": "electricity pole",
+      "updated_at": "2026-12-06T23:17:36Z"
+    },
+    "fp_0e096d24d0ce": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:55Z"
+    },
+    "fp_0e236324e58a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:05Z"
+    },
+    "fp_0e295345a683": {
+      "label": "other",
+      "level": 1,
+      "other_text": "reflection",
+      "updated_at": "2026-12-06T23:08:02Z"
+    },
+    "fp_0e34aa594fc3": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:19Z"
+    },
+    "fp_0e80313210b8": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:18Z"
+    },
+    "fp_0e92aa48075b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:05Z"
+    },
+    "fp_10078cb74ce4": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:56:57Z"
+    },
+    "fp_1009fcbeb1fc": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:24Z"
+    },
+    "fp_10b7c8fcbbfb": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:12Z"
+    },
+    "fp_11ab1c55bdd8": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:44Z"
+    },
+    "fp_11b42612332a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:07Z"
+    },
+    "fp_11da0948e6ab": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:59Z"
+    },
+    "fp_1211d0b5b5cb": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:14Z"
+    },
+    "fp_121cc428a9a4": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:24Z"
+    },
+    "fp_1264aa9b1512": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:35:05Z"
+    },
+    "fp_12e498e335d5": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:28Z"
+    },
+    "fp_13074037dd23": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:18Z"
+    },
+    "fp_13105d972252": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:06Z"
+    },
+    "fp_131f64573ff5": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:15Z"
+    },
+    "fp_132c10044ce8": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:46Z"
+    },
+    "fp_14070b9bb977": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:38Z"
+    },
+    "fp_148fc5b55772": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:23Z"
+    },
+    "fp_14ff13ad7b2c": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:01Z"
+    },
+    "fp_166df6b4c4b3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:59Z"
+    },
+    "fp_16b16019f5d1": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:48Z"
+    },
+    "fp_16c450e6083d": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:49Z"
+    },
+    "fp_16eb6bcd6a34": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:02Z"
+    },
+    "fp_17175ca66b54": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:48Z"
+    },
+    "fp_176eebdf8cd4": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:57Z"
+    },
+    "fp_17736fbb3656": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:39Z"
+    },
+    "fp_178f255e66bd": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:04Z"
+    },
+    "fp_17cc2898d3a8": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:12Z"
+    },
+    "fp_182d36300a30": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:51Z"
+    },
+    "fp_195207a658b5": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:24:07Z"
+    },
+    "fp_1a473eaf4e24": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:38Z"
+    },
+    "fp_1a8d717d5fb3": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:07Z"
+    },
+    "fp_1b364e31f920": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:55:43Z"
+    },
+    "fp_1b423de5dcfc": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:24Z"
+    },
+    "fp_1bc158024733": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:48Z"
+    },
+    "fp_1ca258cc930f": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:35Z"
+    },
+    "fp_1dbbe644a56c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:44Z"
+    },
+    "fp_1df85f20784f": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:40Z"
+    },
+    "fp_1e0b464a87f9": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:16Z"
+    },
+    "fp_1e8e3e44d5e8": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:26Z"
+    },
+    "fp_1ec207e1f6c6": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:16Z"
+    },
+    "fp_1f1d15ddfd89": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:10Z"
+    },
+    "fp_1f5d6bd99140": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:10Z"
+    },
+    "fp_1f60219e5351": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:44Z"
+    },
+    "fp_1fc254f125bc": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:40Z"
+    },
+    "fp_1ff6e5c3862d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:28Z"
+    },
+    "fp_20743091a9cd": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:04Z"
+    },
+    "fp_21432e7fbd4e": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:24Z"
+    },
+    "fp_21eacf032c2c": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:41Z"
+    },
+    "fp_2251e73bff0f": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:17Z"
+    },
+    "fp_2265cceb8952": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:52Z"
+    },
+    "fp_22d597c57bde": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:26Z"
+    },
+    "fp_22e7792bbd05": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:03:16Z"
+    },
+    "fp_2316234ae28c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:26:33Z"
+    },
+    "fp_2361840fc7a9": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:56:00Z"
+    },
+    "fp_23717ee4948f": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:46Z"
+    },
+    "fp_2453a18b12ba": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:06Z"
+    },
+    "fp_24826395b5ce": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:19Z"
+    },
+    "fp_248746984546": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:10Z"
+    },
+    "fp_2521d3ae27d1": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:22Z"
+    },
+    "fp_255de60ca204": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:13Z"
+    },
+    "fp_2678616a5440": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:34Z"
+    },
+    "fp_274ee1c50c8a": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:02Z"
+    },
+    "fp_275c2fd8aa58": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:49Z"
+    },
+    "fp_27882d203ba3": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:32Z"
+    },
+    "fp_2804986bf7e2": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:11Z"
+    },
+    "fp_2883e8764b5d": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:23:55Z"
+    },
+    "fp_28d63b51a38a": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:55Z"
+    },
+    "fp_28f64e9b870f": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:02Z"
+    },
+    "fp_2a8451ef7ec8": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:47Z"
+    },
+    "fp_2aa494a7c1fc": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:51Z"
+    },
+    "fp_2b259eee560c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:57Z"
+    },
+    "fp_2b47a1a3f3ea": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:44Z"
+    },
+    "fp_2b5b61d80b2c": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:36Z"
+    },
+    "fp_2b63d97122fd": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:45Z"
+    },
+    "fp_2b8f63d43bbd": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:32Z"
+    },
+    "fp_2bbde2454c09": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:53Z"
+    },
+    "fp_2bd1bb6cf579": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:44Z"
+    },
+    "fp_2c0bbb8fb8eb": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:36Z"
+    },
+    "fp_2c60b33e6e54": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:40Z"
+    },
+    "fp_2c61a185b2c0": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:33Z"
+    },
+    "fp_2ceb3a80b4aa": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:25Z"
+    },
+    "fp_2d4959bea15b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:54Z"
+    },
+    "fp_2d6992ba1025": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:21Z"
+    },
+    "fp_2f04adc03faf": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:39Z"
+    },
+    "fp_2f923512e01e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:48Z"
+    },
+    "fp_30468c2d266b": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:41Z"
+    },
+    "fp_30d518a26937": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:09Z"
+    },
+    "fp_3151f02addae": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:37Z"
+    },
+    "fp_316c5c6600b4": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:09Z"
+    },
+    "fp_31bf1c1c5f6c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:43Z"
+    },
+    "fp_328aad18bbac": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:35:09Z"
+    },
+    "fp_32f0071eb958": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:22Z"
+    },
+    "fp_32f2c6cbd4a7": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:04Z"
+    },
+    "fp_32fab8515bc3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:45Z"
+    },
+    "fp_32fcc230784f": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:31Z"
+    },
+    "fp_338daf65f99a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:42Z"
+    },
+    "fp_3400fee558a8": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:04:58Z"
+    },
+    "fp_340e74847a66": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:44Z"
+    },
+    "fp_348ef864457a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:49Z"
+    },
+    "fp_349b6a81b300": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:43Z"
+    },
+    "fp_354cf51cb485": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:49Z"
+    },
+    "fp_359b2e66947c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:14Z"
+    },
+    "fp_35c918f16631": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:59:43Z"
+    },
+    "fp_374083834e18": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:15Z"
+    },
+    "fp_376b2f0011f8": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:43Z"
+    },
+    "fp_3923ca760702": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:31Z"
+    },
+    "fp_396f37849033": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:06:28Z"
+    },
+    "fp_39957e81684a": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:11Z"
+    },
+    "fp_3a75741915de": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:23:44Z"
+    },
+    "fp_3a7e30667c79": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:07Z"
+    },
+    "fp_3a8a9761fbb5": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:20Z"
+    },
+    "fp_3b80e91c96f6": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:31Z"
+    },
+    "fp_3b86515f90bd": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:16Z"
+    },
+    "fp_3b9fc48535b0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:43Z"
+    },
+    "fp_3bcb147db63a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:26:39Z"
+    },
+    "fp_3be7d8637611": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:01Z"
+    },
+    "fp_3c09ccd342f6": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:17Z"
+    },
+    "fp_3c247754b62b": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:08Z"
+    },
+    "fp_3c2bbc5874a7": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:10Z"
+    },
+    "fp_3cc55c15477b": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:41Z"
+    },
+    "fp_3cc602a782b7": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:05Z"
+    },
+    "fp_3d05c28209f5": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:46Z"
+    },
+    "fp_3d23d6709e62": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:52Z"
+    },
+    "fp_3d3455c26771": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:22:38Z"
+    },
+    "fp_3d88fa318bd6": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:50Z"
+    },
+    "fp_3dde9a250a41": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:40Z"
+    },
+    "fp_3f4176fd8af2": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:41Z"
+    },
+    "fp_3f819032edf8": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:15Z"
+    },
+    "fp_3fc45828b583": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:46Z"
+    },
+    "fp_40202d3cd466": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:44Z"
+    },
+    "fp_40427156a31d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:03:21Z"
+    },
+    "fp_405dc4874366": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:25Z"
+    },
+    "fp_408a4ccf0c3b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:42Z"
+    },
+    "fp_40c930088651": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:40Z"
+    },
+    "fp_4138bbbf57cd": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:17Z"
+    },
+    "fp_41a8fa37e8e6": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:40Z"
+    },
+    "fp_41abbf71781e": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:27Z"
+    },
+    "fp_41c2d8be5cc2": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:49Z"
+    },
+    "fp_4220f0ecda4f": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:37Z"
+    },
+    "fp_4241176ad8a1": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:34Z"
+    },
+    "fp_42576637b642": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:07Z"
+    },
+    "fp_4259615bfff9": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:02Z"
+    },
+    "fp_4261e00ca167": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:23Z"
+    },
+    "fp_4273b283664d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:24Z"
+    },
+    "fp_42e5824d9998": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:38Z"
+    },
+    "fp_4301a9f8faa8": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:35Z"
+    },
+    "fp_430e2744c2d8": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:27Z"
+    },
+    "fp_431618f1c023": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:19Z"
+    },
+    "fp_4371cc8539a0": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:36Z"
+    },
+    "fp_439821ee83a3": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:31Z"
+    },
+    "fp_43e7afe8c2ae": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:26:43Z"
+    },
+    "fp_4406cd9b920b": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:44Z"
+    },
+    "fp_44096f8cf64a": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:16Z"
+    },
+    "fp_44348c78151e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:14Z"
+    },
+    "fp_44af0f81bbf3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:35Z"
+    },
+    "fp_44b1ee55a7e3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:22:40Z"
+    },
+    "fp_44f5f49c31a1": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:12Z"
+    },
+    "fp_44fd51caa251": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:35Z"
+    },
+    "fp_4550da199d47": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:38Z"
+    },
+    "fp_46059e19b57b": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:25Z"
+    },
+    "fp_4683d02b6f24": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:47Z"
+    },
+    "fp_469b329d8b2a": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:04Z"
+    },
+    "fp_47a45bcb9311": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:55Z"
+    },
+    "fp_484d5f886c48": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:48Z"
+    },
+    "fp_48ead0b3364e": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:50Z"
+    },
+    "fp_48f925e67056": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:54Z"
+    },
+    "fp_4967a28fe50f": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:42Z"
+    },
+    "fp_49d3fec94efe": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:10Z"
+    },
+    "fp_4a0c5767b8da": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:16Z"
+    },
+    "fp_4a3b03cca827": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:22Z"
+    },
+    "fp_4af4c5ebf842": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:07Z"
+    },
+    "fp_4b1b18003231": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:35Z"
+    },
+    "fp_4c41f637356b": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:03Z"
+    },
+    "fp_4ca3bd6f4eb5": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:35Z"
+    },
+    "fp_4cc60396b9b1": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:01Z"
+    },
+    "fp_4cc6949bf543": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:24:56Z"
+    },
+    "fp_4cea4724b391": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:55Z"
+    },
+    "fp_4cf377a0d0b5": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:08Z"
+    },
+    "fp_4d7753bee22b": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:37Z"
+    },
+    "fp_4d91d3629d94": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:58Z"
+    },
+    "fp_4dfc5a9d5097": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:00Z"
+    },
+    "fp_4edc1c34f35f": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:54Z"
+    },
+    "fp_4f80067af7ba": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:18Z"
+    },
+    "fp_4f89132957db": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:38Z"
+    },
+    "fp_4ff8202afaa8": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:25Z"
+    },
+    "fp_509b49b3c7c8": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:16Z"
+    },
+    "fp_50cbe1244dd1": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:12Z"
+    },
+    "fp_512bae92c630": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:29Z"
+    },
+    "fp_5147cde012b1": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:34Z"
+    },
+    "fp_51497c66bc31": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:51Z"
+    },
+    "fp_5157d6b890a6": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:40Z"
+    },
+    "fp_51ba501225ca": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:31Z"
+    },
+    "fp_51d504de7047": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:51Z"
+    },
+    "fp_5217b9f1d346": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:18Z"
+    },
+    "fp_524089db608d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:02Z"
+    },
+    "fp_52475aabc283": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:43Z"
+    },
+    "fp_524ff209a015": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:34Z"
+    },
+    "fp_52fbf1e18c3c": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:48Z"
+    },
+    "fp_5323538de2de": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:27Z"
+    },
+    "fp_5380ac498b34": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:51Z"
+    },
+    "fp_53adc62567d9": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:32Z"
+    },
+    "fp_54f104b5858d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:23:43Z"
+    },
+    "fp_55255daec437": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:43Z"
+    },
+    "fp_556d2bfd7c0c": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:46Z"
+    },
+    "fp_55a4fcd453e7": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:07Z"
+    },
+    "fp_5644bc88ad06": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:43Z"
+    },
+    "fp_567694b582ae": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:00Z"
+    },
+    "fp_56c79084926e": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:09Z"
+    },
+    "fp_5730f13cc438": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:43Z"
+    },
+    "fp_5741ddffbe39": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:28Z"
+    },
+    "fp_575243cc197b": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:51Z"
+    },
+    "fp_57614a2bb1a4": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:27Z"
+    },
+    "fp_576bda845f8a": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:30Z"
+    },
+    "fp_57d3b88787d1": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:59Z"
+    },
+    "fp_57fc47f7766b": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:06:23Z"
+    },
+    "fp_581083a56094": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:02Z"
+    },
+    "fp_5846039cf0ec": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:19Z"
+    },
+    "fp_58c9eded44f5": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:32Z"
+    },
+    "fp_58eaed1b563a": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:43Z"
+    },
+    "fp_590c9fc7f678": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:59:05Z"
+    },
+    "fp_59527f027949": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:45Z"
+    },
+    "fp_59755f23aad2": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:29Z"
+    },
+    "fp_597e3e9932f0": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:30Z"
+    },
+    "fp_5a14a6d7db46": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:52Z"
+    },
+    "fp_5a4ffe038fcc": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:06Z"
+    },
+    "fp_5a657fe5a51a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:17Z"
+    },
+    "fp_5a88b1c6cf19": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:00Z"
+    },
+    "fp_5a8f664f41e5": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:34Z"
+    },
+    "fp_5ae991dd8ad5": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:31Z"
+    },
+    "fp_5b8bd6fbe5a9": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:24Z"
+    },
+    "fp_5c23fbde78e5": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:03Z"
+    },
+    "fp_5c41293968f2": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:51Z"
+    },
+    "fp_5c81166aee4a": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:55Z"
+    },
+    "fp_5c8d48f4ce78": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:27Z"
+    },
+    "fp_5c93dc586ee9": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:14Z"
+    },
+    "fp_5cf469f05da4": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:41Z"
+    },
+    "fp_5d013f9c895c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:03Z"
+    },
+    "fp_5d8fc7c86a86": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:21Z"
+    },
+    "fp_5d95144a4a45": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:08Z"
+    },
+    "fp_5da6f8a785a8": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:56Z"
+    },
+    "fp_5e46b9e664df": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:54Z"
+    },
+    "fp_5e4fa44cd1f7": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:22Z"
+    },
+    "fp_5e72d072d80a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:58Z"
+    },
+    "fp_5eff48de8064": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:23:46Z"
+    },
+    "fp_5f21f132210e": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:48Z"
+    },
+    "fp_5f55bd94046c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:56Z"
+    },
+    "fp_5f5eec41fbb0": {
+      "label": "other",
+      "level": 1,
+      "other_text": "electricity pole",
+      "updated_at": "2026-12-06T23:01:01Z"
+    },
+    "fp_6015a2906343": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:44Z"
+    },
+    "fp_6067c23a7e1d": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:37Z"
+    },
+    "fp_606d11489c6b": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:20Z"
+    },
+    "fp_6072c491f820": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:39Z"
+    },
+    "fp_607edb12b50e": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:09Z"
+    },
+    "fp_6080e0df6540": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:35:11Z"
+    },
+    "fp_61c0dc08a616": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:07Z"
+    },
+    "fp_61cf09f41514": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:38Z"
+    },
+    "fp_6257bfb30154": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:30Z"
+    },
+    "fp_626b758403fc": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:41Z"
+    },
+    "fp_63a0b0fcf675": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:38Z"
+    },
+    "fp_64b5c0d374d2": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:10Z"
+    },
+    "fp_65c9c73cfd9a": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:25Z"
+    },
+    "fp_663a79204332": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:15Z"
+    },
+    "fp_66560fe91275": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:23:48Z"
+    },
+    "fp_66aa33ed236c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:15Z"
+    },
+    "fp_66adddcfadbf": {
+      "label": "other",
+      "level": 1,
+      "other_text": "grass",
+      "updated_at": "2026-12-06T22:56:50Z"
+    },
+    "fp_680af5d5f961": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:12Z"
+    },
+    "fp_681f6916ad8b": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:34Z"
+    },
+    "fp_689b8451d5cb": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:29Z"
+    },
+    "fp_68e18520efce": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:32Z"
+    },
+    "fp_6940081689b6": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:22Z"
+    },
+    "fp_69a1ca2ede5a": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:53Z"
+    },
+    "fp_6a027c79de71": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:58Z"
+    },
+    "fp_6a36eb6216fa": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:11Z"
+    },
+    "fp_6a3956dfae75": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:41Z"
+    },
+    "fp_6d2b80a44e95": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:58Z"
+    },
+    "fp_6d6040b7fa96": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:24:12Z"
+    },
+    "fp_6d80acedf212": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:05Z"
+    },
+    "fp_6dd4a8738d0e": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:16Z"
+    },
+    "fp_6e4ac65798ed": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:22Z"
+    },
+    "fp_6e7d96f02cc2": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:23Z"
+    },
+    "fp_6ea9f76ef3bd": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:44Z"
+    },
+    "fp_6f0459a30c97": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:53Z"
+    },
+    "fp_6f481e6c8b17": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:32Z"
+    },
+    "fp_701d2c31f2dc": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:09Z"
+    },
+    "fp_70fabce35bc9": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:54Z"
+    },
+    "fp_712495a0a5a0": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:55Z"
+    },
+    "fp_71386581a67b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:41Z"
+    },
+    "fp_716075e710fa": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:24Z"
+    },
+    "fp_71954722edd4": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:44Z"
+    },
+    "fp_721af85e5a3c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:03Z"
+    },
+    "fp_7224f2cf128c": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:57Z"
+    },
+    "fp_72c7ba3f74f7": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:22Z"
+    },
+    "fp_76af061c903f": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:17Z"
+    },
+    "fp_76d088418499": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:07Z"
+    },
+    "fp_76d247a7f3a0": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:25Z"
+    },
+    "fp_7700fd3d749a": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:06Z"
+    },
+    "fp_7717e29b565e": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:58Z"
+    },
+    "fp_778dce2ce212": {
+      "label": "raised_lane_marker",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:01Z"
+    },
+    "fp_77ceaa07e430": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:36Z"
+    },
+    "fp_77fa77f8c32d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:34Z"
+    },
+    "fp_7816f19bd0b8": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:17Z"
+    },
+    "fp_789c73ca1569": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:47Z"
+    },
+    "fp_78b8d1bca124": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:42Z"
+    },
+    "fp_78fa58d4c59c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:42Z"
+    },
+    "fp_790bbc9d4e67": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:44Z"
+    },
+    "fp_790c8a0cde71": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:47Z"
+    },
+    "fp_7910cea516b6": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:47Z"
+    },
+    "fp_7a4a90687b9d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:54Z"
+    },
+    "fp_7a6eba55af74": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:05Z"
+    },
+    "fp_7af8a9d524f2": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:43Z"
+    },
+    "fp_7baf883ecfde": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:23Z"
+    },
+    "fp_7c5dd6640f4c": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:11Z"
+    },
+    "fp_7ce56352b568": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:17Z"
+    },
+    "fp_7d057b0c1568": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:04Z"
+    },
+    "fp_7d2e16a2fbdd": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:48Z"
+    },
+    "fp_7d43ecd7483b": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:30Z"
+    },
+    "fp_7dd8030cc338": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:22Z"
+    },
+    "fp_7df0a8a03058": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:54Z"
+    },
+    "fp_7e292cd1f430": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:20Z"
+    },
+    "fp_7e69e4465a6c": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:04Z"
+    },
+    "fp_7e85c8c173ef": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:50Z"
+    },
+    "fp_7edfac638176": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:01Z"
+    },
+    "fp_7ee1ffeaaaa5": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:39Z"
+    },
+    "fp_7ef414517eca": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:54Z"
+    },
+    "fp_7f06b49ead2d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:41Z"
+    },
+    "fp_7f26a6765335": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:42Z"
+    },
+    "fp_7ff858cebfc8": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:45Z"
+    },
+    "fp_8043f9e65e5a": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:38Z"
+    },
+    "fp_80878a5f60b6": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:27Z"
+    },
+    "fp_809dc5b38651": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:09Z"
+    },
+    "fp_80dd0e8f5890": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:46Z"
+    },
+    "fp_8127ea604451": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:35Z"
+    },
+    "fp_8128bf1df43e": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:00Z"
+    },
+    "fp_814a15fa4461": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:34Z"
+    },
+    "fp_815434edc211": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:52Z"
+    },
+    "fp_8168a5d20ac8": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:31Z"
+    },
+    "fp_8171e14e89e9": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:19Z"
+    },
+    "fp_81a0a065adcc": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:00Z"
+    },
+    "fp_81b0b2320f94": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:24Z"
+    },
+    "fp_81bf0f104ba6": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:03Z"
+    },
+    "fp_81ca20cc7e2c": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:13Z"
+    },
+    "fp_82a1ede82f0d": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:52Z"
+    },
+    "fp_83d78ad39366": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:31Z"
+    },
+    "fp_8434423a0a62": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:44Z"
+    },
+    "fp_8447119820a0": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:58Z"
+    },
+    "fp_84b1405adb30": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:50Z"
+    },
+    "fp_8518da98dded": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:10Z"
+    },
+    "fp_851f9be2761b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:26:45Z"
+    },
+    "fp_85349c2f13ff": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:30Z"
+    },
+    "fp_853e2747b395": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:57Z"
+    },
+    "fp_85ba5fd821a4": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:24Z"
+    },
+    "fp_8631bd5dcb73": {
+      "label": "tire_mark",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:37Z"
+    },
+    "fp_86d1b9094bc2": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:25Z"
+    },
+    "fp_8729bc3d0458": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:56Z"
+    },
+    "fp_878d11c75c2d": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:26Z"
+    },
+    "fp_88255e8925f2": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:44Z"
+    },
+    "fp_883d7d07a9cc": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:13Z"
+    },
+    "fp_887d95c4b1fd": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:32Z"
+    },
+    "fp_891f9232ba2a": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:03Z"
+    },
+    "fp_895e4d4f416b": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:10Z"
+    },
+    "fp_89a7a4ffc1ed": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:04:43Z"
+    },
+    "fp_89e09bbb70b3": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:54Z"
+    },
+    "fp_8ad5329e0a27": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:06:07Z"
+    },
+    "fp_8c4df8f44b50": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:43Z"
+    },
+    "fp_8e4e55fbf564": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:07Z"
+    },
+    "fp_8eeb207c20bf": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:50Z"
+    },
+    "fp_8f302db99252": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:34Z"
+    },
+    "fp_8f46689ea7e8": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:14Z"
+    },
+    "fp_8f6a3825771c": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:33Z"
+    },
+    "fp_8fad9643edf6": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:31Z"
+    },
+    "fp_8feaddc588da": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:33Z"
+    },
+    "fp_901efb240483": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:05Z"
+    },
+    "fp_90b43329ab63": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:04Z"
+    },
+    "fp_9107f7729a45": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:23Z"
+    },
+    "fp_9183ffee8a09": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:35Z"
+    },
+    "fp_91b860bb1337": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:32Z"
+    },
+    "fp_929bebdb1b1d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:54Z"
+    },
+    "fp_92d0438e7da6": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:46Z"
+    },
+    "fp_92e9e39ee250": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:09Z"
+    },
+    "fp_9308a3139b21": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:15Z"
+    },
+    "fp_93b018480a76": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:53Z"
+    },
+    "fp_94aead9fabca": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:56:08Z"
+    },
+    "fp_94f1ec351dd3": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:29Z"
+    },
+    "fp_952f9dff5722": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:00Z"
+    },
+    "fp_9539bc674c1c": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:26Z"
+    },
+    "fp_9570a145db3d": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:47Z"
+    },
+    "fp_957913335974": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:01Z"
+    },
+    "fp_95c59a7eba04": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:30Z"
+    },
+    "fp_963ce8f1fb45": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:36Z"
+    },
+    "fp_96c387ccdc6e": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:56Z"
+    },
+    "fp_96d4bf695ee0": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:39Z"
+    },
+    "fp_96f886486e66": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:06Z"
+    },
+    "fp_979d263fda1f": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:20Z"
+    },
+    "fp_97a19f0a40fb": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:38Z"
+    },
+    "fp_97b5fca0d9de": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:48Z"
+    },
+    "fp_97f175803e11": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:20Z"
+    },
+    "fp_97fdc5e92a62": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:25Z"
+    },
+    "fp_981436a90eb0": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:46Z"
+    },
+    "fp_98b24e3703fe": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:02Z"
+    },
+    "fp_98c2fbba57d4": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:53Z"
+    },
+    "fp_98ec2407a112": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:02Z"
+    },
+    "fp_9928f44fd8d1": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:04Z"
+    },
+    "fp_997458783647": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:49Z"
+    },
+    "fp_9a4715325193": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:51Z"
+    },
+    "fp_9a7e4f6ee888": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:27Z"
+    },
+    "fp_9aef5dc6959d": {
+      "label": "other",
+      "level": 1,
+      "other_text": "reflection",
+      "updated_at": "2026-12-06T23:12:17Z"
+    },
+    "fp_9b150f27123c": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:27Z"
+    },
+    "fp_9c55f9b67eda": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:15Z"
+    },
+    "fp_9d189375a444": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:59:38Z"
+    },
+    "fp_9d686ab19ed2": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:03Z"
+    },
+    "fp_9df94c31dfec": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:22Z"
+    },
+    "fp_9ea6ff0e6ef3": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:29Z"
+    },
+    "fp_9f3667f38949": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:58:24Z"
+    },
+    "fp_a14768441e8a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:38Z"
+    },
+    "fp_a1a38ac2a14b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:22Z"
+    },
+    "fp_a1a9315cef75": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:59Z"
+    },
+    "fp_a1ed60b7c9e6": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:21Z"
+    },
+    "fp_a1ef433b62d1": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:56Z"
+    },
+    "fp_a2356cd81855": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:41Z"
+    },
+    "fp_a2b17421cfc5": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:28Z"
+    },
+    "fp_a2f086483ba7": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:00Z"
+    },
+    "fp_a31108855fe5": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:41Z"
+    },
+    "fp_a3370a926ded": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:50Z"
+    },
+    "fp_a35356f16415": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:35Z"
+    },
+    "fp_a3b13d3edadd": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:02Z"
+    },
+    "fp_a5461b7d2d84": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:44Z"
+    },
+    "fp_a58aa3066d42": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:41Z"
+    },
+    "fp_a5ee598e03b6": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:28Z"
+    },
+    "fp_a5f5fa0d92c7": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:01Z"
+    },
+    "fp_a5fb3a893795": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:39Z"
+    },
+    "fp_a60bc8693305": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:58Z"
+    },
+    "fp_a6462ca6ae2a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:47Z"
+    },
+    "fp_a6a1e5377fbd": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:02Z"
+    },
+    "fp_a6d62468d487": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:26Z"
+    },
+    "fp_a86fd79031d3": {
+      "label": "unclear",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:21Z"
+    },
+    "fp_a8c2a0f43306": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:08Z"
+    },
+    "fp_aa12796fabfc": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:58Z"
+    },
+    "fp_aa57da422f93": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:57Z"
+    },
+    "fp_aafd26b10ce4": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:36Z"
+    },
+    "fp_ab8b7c31d314": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:21Z"
+    },
+    "fp_acc1de0b41bb": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:10:19Z"
+    },
+    "fp_acdac7e7cc91": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:49Z"
+    },
+    "fp_ad097c9dcbf9": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:17Z"
+    },
+    "fp_ad2e8195221e": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:46Z"
+    },
+    "fp_ad52cba2994c": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:30Z"
+    },
+    "fp_ade65d74713b": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:06Z"
+    },
+    "fp_ae160ed6fa23": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:24Z"
+    },
+    "fp_ae3ac01b0c8c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:39Z"
+    },
+    "fp_af222b41382d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:12Z"
+    },
+    "fp_af5ab9ce7502": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:30Z"
+    },
+    "fp_afc9d0e7520a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:14Z"
+    },
+    "fp_b001e7f15290": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:59Z"
+    },
+    "fp_b0fdb599fc34": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:21Z"
+    },
+    "fp_b1113d6845b9": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:20Z"
+    },
+    "fp_b124026a1840": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:15Z"
+    },
+    "fp_b126b8c2ad05": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:59:41Z"
+    },
+    "fp_b1372e5cba4b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:24Z"
+    },
+    "fp_b16d88c70b6e": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:28Z"
+    },
+    "fp_b1a825e27d0d": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:40Z"
+    },
+    "fp_b1e4b451fb30": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:26Z"
+    },
+    "fp_b1e505afde93": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:35Z"
+    },
+    "fp_b1e8e59ac134": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:55Z"
+    },
+    "fp_b20de33deb56": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:26Z"
+    },
+    "fp_b239ee1821f9": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:27Z"
+    },
+    "fp_b25ff94765e7": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:10Z"
+    },
+    "fp_b280bf6b0bd3": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:08Z"
+    },
+    "fp_b2cf866bee8b": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:15Z"
+    },
+    "fp_b3af34212572": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:30Z"
+    },
+    "fp_b40fe13baf4a": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:37Z"
+    },
+    "fp_b58f8cff1f1b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:46Z"
+    },
+    "fp_b5e9e3c85bf0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:36Z"
+    },
+    "fp_b5f63b836f0d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:49Z"
+    },
+    "fp_b608ca636c2d": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:49Z"
+    },
+    "fp_b62d4a8800ab": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:47Z"
+    },
+    "fp_b6eb9c1fe992": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:35Z"
+    },
+    "fp_b6f861623147": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:35:16Z"
+    },
+    "fp_b79109a91867": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:04Z"
+    },
+    "fp_b7f427491d49": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:38Z"
+    },
+    "fp_b8828a178dac": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:12Z"
+    },
+    "fp_b8b656973f02": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:12Z"
+    },
+    "fp_b8ce097f5e40": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:20Z"
+    },
+    "fp_b94fc86aa08f": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:13Z"
+    },
+    "fp_ba1307ac592c": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:55Z"
+    },
+    "fp_ba187878be9e": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:00Z"
+    },
+    "fp_ba947db3d83a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:17Z"
+    },
+    "fp_bb3665e2ea0c": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:30Z"
+    },
+    "fp_bb38caf6daeb": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:40Z"
+    },
+    "fp_bb45739a946a": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:08Z"
+    },
+    "fp_bb89e3c99b00": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:48Z"
+    },
+    "fp_bbc61f329672": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:35:03Z"
+    },
+    "fp_bbcd675d5223": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:46Z"
+    },
+    "fp_bca0c89f924b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:53Z"
+    },
+    "fp_bce84bb65094": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:42Z"
+    },
+    "fp_bceaf9f4e623": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:33Z"
+    },
+    "fp_bd31dde8291e": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:45Z"
+    },
+    "fp_bd95d1215bf3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:48Z"
+    },
+    "fp_be503ce10636": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:20Z"
+    },
+    "fp_be92b09cdf2e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:41Z"
+    },
+    "fp_beb01e7fca26": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:57Z"
+    },
+    "fp_beb9ddd17325": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:00Z"
+    },
+    "fp_bf1fd213e80e": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:22Z"
+    },
+    "fp_bf68b066c183": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:02Z"
+    },
+    "fp_bf83b7646a4e": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:16Z"
+    },
+    "fp_c04d1082f2f6": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:42Z"
+    },
+    "fp_c05934806388": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:59Z"
+    },
+    "fp_c0a1a2fb8f1d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:15Z"
+    },
+    "fp_c0e8e2594d64": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:44Z"
+    },
+    "fp_c19d4e242e2f": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:59Z"
+    },
+    "fp_c206663297f1": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:24Z"
+    },
+    "fp_c21defcf8ea3": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:12Z"
+    },
+    "fp_c2538bbd5cfb": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:00Z"
+    },
+    "fp_c26d3c9ef9d5": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:31Z"
+    },
+    "fp_c294db7df045": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:38:12Z"
+    },
+    "fp_c2b97526bb8f": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:04Z"
+    },
+    "fp_c31e3f8cdb3e": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:28Z"
+    },
+    "fp_c32c02359e84": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:12Z"
+    },
+    "fp_c395f609712a": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:37Z"
+    },
+    "fp_c3af5c5ef29f": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:08Z"
+    },
+    "fp_c3eacc5f6235": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:40:31Z"
+    },
+    "fp_c493548a8006": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:05Z"
+    },
+    "fp_c4b17527cbfc": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:42Z"
+    },
+    "fp_c506a19ca291": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:29Z"
+    },
+    "fp_c55439015403": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:41Z"
+    },
+    "fp_c57a2fe4c268": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:50Z"
+    },
+    "fp_c584df56c938": {
+      "label": "raised_lane_marker",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:08Z"
+    },
+    "fp_c589a12e8766": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:10Z"
+    },
+    "fp_c5f9be8db25a": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:16Z"
+    },
+    "fp_c66675d8fad0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:29Z"
+    },
+    "fp_c76b07d8fa57": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:19Z"
+    },
+    "fp_c7cf4e42dde6": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:51Z"
+    },
+    "fp_c8682fe20df0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:46Z"
+    },
+    "fp_c8b61b7c8db3": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:13Z"
+    },
+    "fp_ca59a864c649": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:29Z"
+    },
+    "fp_ca7a170c04b6": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:21Z"
+    },
+    "fp_ca8fbfbd25e7": {
+      "label": "road_partition",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:51Z"
+    },
+    "fp_cac7d18885f3": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:24Z"
+    },
+    "fp_cad493dda845": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:02Z"
+    },
+    "fp_cb1732605a9f": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:38Z"
+    },
+    "fp_cb5df40bf061": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:01Z"
+    },
+    "fp_cbd29b47cc2a": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:22Z"
+    },
+    "fp_cc07cb8d0852": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:09:42Z"
+    },
+    "fp_cc1aa19136f6": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:39Z"
+    },
+    "fp_cca00d54ca77": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:05Z"
+    },
+    "fp_ccc68b6d2c17": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:24Z"
+    },
+    "fp_ce08792c7414": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:57Z"
+    },
+    "fp_ce919ce90af7": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:13:08Z"
+    },
+    "fp_cf095e0cd3b3": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:13Z"
+    },
+    "fp_cf0e622b0504": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:20Z"
+    },
+    "fp_d04f38dcd994": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:13Z"
+    },
+    "fp_d12824313760": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:38Z"
+    },
+    "fp_d171916d5df0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:34Z"
+    },
+    "fp_d1af56377782": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:27Z"
+    },
+    "fp_d24962bee8e6": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:56Z"
+    },
+    "fp_d24bf911a890": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:08Z"
+    },
+    "fp_d28411d080ab": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:20Z"
+    },
+    "fp_d2cdfe4db098": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:24Z"
+    },
+    "fp_d345cae1b499": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:51Z"
+    },
+    "fp_d38ebbcced31": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:51Z"
+    },
+    "fp_d41f9265e50f": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:21Z"
+    },
+    "fp_d4a6b2962eac": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:14Z"
+    },
+    "fp_d4c323e252fd": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:08Z"
+    },
+    "fp_d532c769cd3c": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:26:56Z"
+    },
+    "fp_d5f86df90e9b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:02Z"
+    },
+    "fp_d617a00f154e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:19Z"
+    },
+    "fp_d62569bd223a": {
+      "label": "dry_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:46Z"
+    },
+    "fp_d655c43bf418": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:26Z"
+    },
+    "fp_d6bc38f14a82": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:55Z"
+    },
+    "fp_d6e4eeaae903": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:05Z"
+    },
+    "fp_d70c9c6b9949": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:40Z"
+    },
+    "fp_d7e565f80688": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:11Z"
+    },
+    "fp_d80f4b63ff5f": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:19Z"
+    },
+    "fp_d819988ad924": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:48Z"
+    },
+    "fp_d83302ab8aa6": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:55Z"
+    },
+    "fp_d8458e3aeba8": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:25Z"
+    },
+    "fp_d85568c6707c": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:00Z"
+    },
+    "fp_d8673ce8b037": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:32Z"
+    },
+    "fp_d9361989186f": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:22Z"
+    },
+    "fp_d93a73274b36": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:39Z"
+    },
+    "fp_d98a000b502b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:25:45Z"
+    },
+    "fp_da5bc25af954": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:57Z"
+    },
+    "fp_daf9e0bd4f64": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:32Z"
+    },
+    "fp_db4f469483bb": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:54Z"
+    },
+    "fp_db6be4e10f10": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:56Z"
+    },
+    "fp_db865d18baab": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:02Z"
+    },
+    "fp_dbc4e5e6e91b": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:39Z"
+    },
+    "fp_dc4bc0c7c65b": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:07Z"
+    },
+    "fp_dc5cc0079639": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:15Z"
+    },
+    "fp_dc89a4a019cb": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:10Z"
+    },
+    "fp_dd4e1ec4aad5": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:07:12Z"
+    },
+    "fp_dd5526188011": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:36Z"
+    },
+    "fp_de529e8a5dd3": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:33Z"
+    },
+    "fp_df13a112221c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:48Z"
+    },
+    "fp_df86c7d8fb80": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:10Z"
+    },
+    "fp_e07a190f0920": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:31Z"
+    },
+    "fp_e095406173ec": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:50Z"
+    },
+    "fp_e0eff2cfa83b": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:33Z"
+    },
+    "fp_e0f5092ec241": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:36:28Z"
+    },
+    "fp_e139aef056a8": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:46Z"
+    },
+    "fp_e159e4f2488f": {
+      "label": "drain",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:55Z"
+    },
+    "fp_e17eaba59c7d": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:14Z"
+    },
+    "fp_e18a706a2ea0": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:34Z"
+    },
+    "fp_e19dafb9b39b": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:44Z"
+    },
+    "fp_e26997678f2d": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:58Z"
+    },
+    "fp_e2c91c46548c": {
+      "label": "other",
+      "level": 1,
+      "other_text": "reflection",
+      "updated_at": "2026-12-06T23:14:21Z"
+    },
+    "fp_e3a5af279505": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:37Z"
+    },
+    "fp_e44ee5ec65fd": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:13Z"
+    },
+    "fp_e471dbb704ec": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:35Z"
+    },
+    "fp_e4acb0651d4e": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:51:13Z"
+    },
+    "fp_e4bfcc137a1d": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:31Z"
+    },
+    "fp_e51d022ea30c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:15Z"
+    },
+    "fp_e5891310a948": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:33Z"
+    },
+    "fp_e5a32892e529": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:40Z"
+    },
+    "fp_e5c338a87128": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:23Z"
+    },
+    "fp_e5ea9f61ff96": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:50Z"
+    },
+    "fp_e6718642078f": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:04Z"
+    },
+    "fp_e6d8451262ba": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:04:52Z"
+    },
+    "fp_e6fbb198012a": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:26Z"
+    },
+    "fp_e80f403580eb": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:36Z"
+    },
+    "fp_e87853d638df": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:20Z"
+    },
+    "fp_e944a9a6be6c": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:28Z"
+    },
+    "fp_e985f1f32384": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:57Z"
+    },
+    "fp_e9d451f47224": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:15Z"
+    },
+    "fp_ea430425046d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:43Z"
+    },
+    "fp_ea4b416a63e1": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:03Z"
+    },
+    "fp_ea6aa1092df0": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:03:13Z"
+    },
+    "fp_ea6e0c858965": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:00Z"
+    },
+    "fp_ea7695438ffe": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:55Z"
+    },
+    "fp_eabb799f4c26": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:44Z"
+    },
+    "fp_eb4ea2297810": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:12Z"
+    },
+    "fp_eb4f0c68b71f": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:39:53Z"
+    },
+    "fp_eb7077ca5dac": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:41Z"
+    },
+    "fp_eb94642c0820": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:18Z"
+    },
+    "fp_eba699faeb94": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:24Z"
+    },
+    "fp_ec32db7a1bbe": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:34:58Z"
+    },
+    "fp_ec3a2f25fc7c": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:53Z"
+    },
+    "fp_ec4e242af124": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:12Z"
+    },
+    "fp_ec57b3c1ccd5": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:28Z"
+    },
+    "fp_ecaa456d4329": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:14Z"
+    },
+    "fp_ecbf5034167e": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:17Z"
+    },
+    "fp_ecddc4258b17": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:38Z"
+    },
+    "fp_ed6d1bfc1a81": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:13Z"
+    },
+    "fp_ededbf1036bf": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:00Z"
+    },
+    "fp_edf4fc784e72": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:42Z"
+    },
+    "fp_ee10605f78e6": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:57:45Z"
+    },
+    "fp_ee3dcee1be03": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:21Z"
+    },
+    "fp_ee844026935b": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T22:59:46Z"
+    },
+    "fp_efee88b7403f": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:19:36Z"
+    },
+    "fp_f0ce8caf528e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:51Z"
+    },
+    "fp_f0d34bc6a98e": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:07Z"
+    },
+    "fp_f1528933df47": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:41:19Z"
+    },
+    "fp_f26b8a8601fc": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:59Z"
+    },
+    "fp_f2bb637c33ac": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:39:49Z"
+    },
+    "fp_f2c95c8f9306": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:28:21Z"
+    },
+    "fp_f3326d980ccf": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:14:12Z"
+    },
+    "fp_f3638bd35679": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:47:58Z"
+    },
+    "fp_f3654b593e69": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:44Z"
+    },
+    "fp_f376b6f70a83": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:59Z"
+    },
+    "fp_f380de6bb0d0": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:16Z"
+    },
+    "fp_f4651ad70a1c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:40:04Z"
+    },
+    "fp_f46b30e47c1c": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:15:12Z"
+    },
+    "fp_f4a8008fb6e1": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:02Z"
+    },
+    "fp_f4ac9b9242bf": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:53Z"
+    },
+    "fp_f4ef654a92ea": {
+      "label": "clean_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:49Z"
+    },
+    "fp_f4fd231e62ea": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:12:59Z"
+    },
+    "fp_f5454999df99": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:07Z"
+    },
+    "fp_f5c2b5c75c20": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:38:59Z"
+    },
+    "fp_f62412b1b25e": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:31:18Z"
+    },
+    "fp_f6a81e91e7ef": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:55Z"
+    },
+    "fp_f6acc5d9bb30": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:49:21Z"
+    },
+    "fp_f6fc6a018b0b": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:47Z"
+    },
+    "fp_f704e839d6d3": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:18Z"
+    },
+    "fp_f7261d840052": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:53Z"
+    },
+    "fp_f7799daac2b5": {
+      "label": "trash",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:30Z"
+    },
+    "fp_f77c2d57046b": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:41:00Z"
+    },
+    "fp_f7aaf09d9353": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:01:37Z"
+    },
+    "fp_f7bdfe01f514": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:12Z"
+    },
+    "fp_f7f756f05a73": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:50:51Z"
+    },
+    "fp_f882a91554ce": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:37:37Z"
+    },
+    "fp_f898849c2a38": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:58Z"
+    },
+    "fp_f8bc593ca54d": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:20Z"
+    },
+    "fp_f8f5bb9677b6": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:00:05Z"
+    },
+    "fp_fa2a290cd763": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:46:05Z"
+    },
+    "fp_fa41eb363e6a": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:29:37Z"
+    },
+    "fp_fa4d6fa227c8": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:52:10Z"
+    },
+    "fp_fa609ce18661": {
+      "label": "road_marking",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:53Z"
+    },
+    "fp_fa88b18a02be": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:06:11Z"
+    },
+    "fp_fab85d9325b9": {
+      "label": "raised_lane_marker",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:09Z"
+    },
+    "fp_fb1d361f2fec": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:42:46Z"
+    },
+    "fp_fb6a28b0042b": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:16:52Z"
+    },
+    "fp_fbe75781dcbf": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:45:45Z"
+    },
+    "fp_fc30ff81e894": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:05:19Z"
+    },
+    "fp_fc42735bce9b": {
+      "label": "manhole_cover",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:48:13Z"
+    },
+    "fp_fd4799c00f7a": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:30:13Z"
+    },
+    "fp_fd653b7b79d9": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:32:01Z"
+    },
+    "fp_fdbd0b62e2fd": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:43:03Z"
+    },
+    "fp_fdd212dadeb6": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:44:49Z"
+    },
+    "fp_fdf4ecd5ddbb": {
+      "label": "crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:02:17Z"
+    },
+    "fp_fe0f1a270918": {
+      "label": "pothole",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:53:44Z"
+    },
+    "fp_fe17db1b7770": {
+      "label": "repaired_crack",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:17:58Z"
+    },
+    "fp_fe5784047749": {
+      "label": "degraded_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:33:30Z"
+    },
+    "fp_fe69f266f78c": {
+      "label": "tire_mark",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:24:10Z"
+    },
+    "fp_fe92ceefa83e": {
+      "label": "dirt",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:27:27Z"
+    },
+    "fp_ff2783e26d46": {
+      "label": "wet_spot",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:18:37Z"
+    },
+    "fp_ff3a4c5066ae": {
+      "label": "off_road",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:11:47Z"
+    },
+    "fp_ff76c1f88f86": {
+      "label": "repair_patch",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-06T23:08:06Z"
+    },
+    "fp_ff7fe826d70a": {
+      "label": "shadow",
+      "level": 1,
+      "other_text": "",
+      "updated_at": "2026-12-07T02:54:10Z"
+    }
+  },
   "last_index_by_level": {
-    "1": 0,
+    "1": 169,
     "2": 0,
     "3": 0
   },
   "last_level": 1,
-  "updated_at": null,
+  "updated_at": "2026-12-07T02:54:35Z",
   "version": 1
 }
