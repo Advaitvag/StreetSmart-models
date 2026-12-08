@@ -1,0 +1,40 @@
+{
+ "track_id": 733,
+ "time_s": 355.956,
+ "frame": 10668,
+ "first_frame": 10668,
+ "last_frame": 10686,
+ "frames_seen": 2,
+ "best_score": 0.2569,
+ "mean_score": 0.1314,
+ "box_xyxy": [
+  1134.5,
+  229.2,
+  1224.9,
+  245.9
+ ],
+ "road_share_best": 1.0,
+ "road_share_mean": 1.0,
+ "end_reason": "not seen",
+ "model_version": "detector_ms_budget_384x640",
+ "video": "Take a pothole tour of Greater Sudbury.mp4",
+ "clip_s": [
+  350.96,
+  360.96
+ ],
+ "gps": null,
+ "blurred": {
+  "faces": [],
+  "plates": []
+ },
+ "crop_xyxy": [
+  1080,
+  165,
+  1279,
+  309
+ ],
+ "images": [
+  "rec_000733_crop.jpg",
+  "rec_000733_frame.jpg"
+ ]
+}

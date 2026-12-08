@@ -1,0 +1,29 @@
+{
+  "model": "runs/device/models/vehicle_yolo26s_coco_384x640.onnx",
+  "kind": "vehicle",
+  "frames": 98,
+  "sim": "runs/device/int8/vehicle_yolo26s_coco_384x640_i8_hybrid_score.sim.npz",
+  "sim_margin": 0.0,
+  "by_threshold": {
+    "0.1": {
+      "onnx_boxes": 919,
+      "sim_boxes": 862,
+      "onnx_boxes_matched": 837
+    },
+    "0.25": {
+      "onnx_boxes": 480,
+      "sim_boxes": 456,
+      "onnx_boxes_matched": 443
+    },
+    "0.5": {
+      "onnx_boxes": 291,
+      "sim_boxes": 271,
+      "onnx_boxes_matched": 260
+    }
+  },
+  "score_change_sim_minus_onnx_for_onnx_boxes_ge_0.3": {
+    "mean": -0.0395,
+    "p5": -0.1791,
+    "p95": 0.0598
+  }
+}

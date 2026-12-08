@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+    "cache": "runs/device/cache/sudbury_ms_budget_384x640.npz",
+    "every": 6,
+    "src": 0.5,
+    "dst": 0.25,
+    "iou": 0.3,
+    "out": "runs/device/motion_eval.json"
+  },
+  "hit_rate": {
+    "identity": 0.104,
+    "direct 5fps (default)": 0.11,
+    "direct 5fps (q .001, ransac 4, win 31, lower 60%)": 0.13,
+    "chain 30fps (default)": 0.297,
+    "chain 30fps w320": 0.287,
+    "chain 15fps (default)": 0.229,
+    "chain 15fps (q .001, ransac 4, win 31, lower 60%)": 0.245,
+    "chain 10fps (q .001, ransac 4, win 31, lower 60%)": 0.196
+  },
+  "boxes": 878,
+  "homography_found_share_per_step": {
+    "direct 5fps (default)": 0.442,
+    "direct 5fps (q .001, ransac 4, win 31, lower 60%)": 0.974,
+    "chain 30fps (default)": 0.927,
+    "chain 30fps w320": 0.916,
+    "chain 15fps (default)": 0.785,
+    "chain 15fps (q .001, ransac 4, win 31, lower 60%)": 0.996,
+    "chain 10fps (q .001, ransac 4, win 31, lower 60%)": 0.991
+  },
+  "lk_ms_per_step_this_pc_median": {
+    "direct 5fps (default)": 20.2,
+    "direct 5fps (q .001, ransac 4, win 31, lower 60%)": 12.2,
+    "chain 30fps (default)": 5.6,
+    "chain 30fps w320": 3.7,
+    "chain 15fps (default)": 19.0,
+    "chain 15fps (q .001, ransac 4, win 31, lower 60%)": 4.9,
+    "chain 10fps (q .001, ransac 4, win 31, lower 60%)": 6.4
+  },
+  "lk_ms_per_second_of_video_this_pc": {
+    "direct 5fps (default)": 101,
+    "direct 5fps (q .001, ransac 4, win 31, lower 60%)": 61,
+    "chain 30fps (default)": 167,
+    "chain 30fps w320": 111,
+    "chain 15fps (default)": 285,
+    "chain 15fps (q .001, ransac 4, win 31, lower 60%)": 74,
+    "chain 10fps (q .001, ransac 4, win 31, lower 60%)": 64
+  }
+}

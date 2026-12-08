@@ -1,0 +1,6 @@
+# On the Orange Pi 5 Max (aarch64). The NPU runtime must be the SAME version as the
+# rknn-toolkit2 that converted the .rknn files (2.5.0, see .venv-rknn on the PC):
+#   librknnrt.so 2.5.0 -> /usr/lib/  (from airockchip/rknn-toolkit2, rknpu2/runtime/Linux/librknn_api/aarch64/)
+rknn-toolkit-lite2==2.5.0
+numpy
+opencv-python-headless

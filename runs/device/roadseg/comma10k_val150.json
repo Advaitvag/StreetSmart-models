@@ -1,0 +1,50 @@
+{
+  "roadseg_ppliteseg_512x512": {
+    "images": 149,
+    "road_iou": 0.3611,
+    "road_iou_hood_excluded": 0.6057,
+    "road_precision": 0.3971,
+    "road_recall": 0.7991,
+    "per_image_iou_median": 0.3774,
+    "per_image_iou_p10": 0.1905,
+    "hood_pixels_called_road": 0.6792,
+    "pc_cpu_ms_median": 33.3,
+    "licence": "Cityscapes-trained weights (Cityscapes terms: non-commercial); PaddleSeg code Apache-2.0"
+  },
+  "roadseg_ppliteseg_288x512": {
+    "images": 149,
+    "road_iou": 0.3185,
+    "road_iou_hood_excluded": 0.5048,
+    "road_precision": 0.3681,
+    "road_recall": 0.7029,
+    "per_image_iou_median": 0.3265,
+    "per_image_iou_p10": 0.1363,
+    "hood_pixels_called_road": 0.6187,
+    "pc_cpu_ms_median": 21.1,
+    "licence": "Cityscapes-trained weights (Cityscapes terms: non-commercial); PaddleSeg code Apache-2.0"
+  },
+  "roadseg_segformer_b0_512x512": {
+    "images": 149,
+    "road_iou": 0.4078,
+    "road_iou_hood_excluded": 0.7101,
+    "road_precision": 0.464,
+    "road_recall": 0.771,
+    "per_image_iou_median": 0.4138,
+    "per_image_iou_p10": 0.1439,
+    "hood_pixels_called_road": 0.6115,
+    "pc_cpu_ms_median": 147.4,
+    "licence": "NVIDIA Source Code License for SegFormer (non-commercial) + Cityscapes terms"
+  },
+  "roadseg_segformer_b0_288x512": {
+    "images": 149,
+    "road_iou": 0.444,
+    "road_iou_hood_excluded": 0.7347,
+    "road_precision": 0.4879,
+    "road_recall": 0.8314,
+    "per_image_iou_median": 0.4594,
+    "per_image_iou_p10": 0.2665,
+    "hood_pixels_called_road": 0.5632,
+    "pc_cpu_ms_median": 79.4,
+    "licence": "NVIDIA Source Code License for SegFormer (non-commercial) + Cityscapes terms"
+  }
+}

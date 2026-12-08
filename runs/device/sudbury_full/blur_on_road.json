@@ -1,0 +1,3318 @@
+{
+ "summary": {
+  "faces": {
+   "boxes": 77,
+   "road_share_ge_0.3": 34,
+   "road_share_ge_0.5": 28,
+   "road_share_ge_0.7": 16,
+   "road_share_ge_0.9": 15,
+   "covering_pothole_ge_0.5": 13,
+   "covering_pothole_ge_0.5_and_road_ge_0.5": 13
+  },
+  "plates": {
+   "boxes": 289,
+   "road_share_ge_0.3": 34,
+   "road_share_ge_0.5": 33,
+   "road_share_ge_0.7": 27,
+   "road_share_ge_0.9": 22,
+   "covering_pothole_ge_0.5": 0,
+   "covering_pothole_ge_0.5_and_road_ge_0.5": 0
+  }
+ },
+ "boxes": [
+  {
+   "track_id": 4,
+   "kind": "plates",
+   "score": 0.382,
+   "w": 656,
+   "h": 336,
+   "road_share": 0.919,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 5,
+   "kind": "plates",
+   "score": 0.306,
+   "w": 18,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 8,
+   "kind": "plates",
+   "score": 0.443,
+   "w": 652,
+   "h": 299,
+   "road_share": 0.978,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 9,
+   "kind": "plates",
+   "score": 0.402,
+   "w": 654,
+   "h": 300,
+   "road_share": 0.986,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 10,
+   "kind": "plates",
+   "score": 0.392,
+   "w": 652,
+   "h": 301,
+   "road_share": 0.763,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 16,
+   "kind": "plates",
+   "score": 0.341,
+   "w": 656,
+   "h": 565,
+   "road_share": 0.943,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 18,
+   "kind": "plates",
+   "score": 0.37,
+   "w": 643,
+   "h": 280,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 20,
+   "kind": "plates",
+   "score": 0.305,
+   "w": 638,
+   "h": 252,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 37,
+   "kind": "plates",
+   "score": 0.261,
+   "w": 15,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 42,
+   "kind": "plates",
+   "score": 0.399,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 44,
+   "kind": "plates",
+   "score": 0.431,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 45,
+   "kind": "plates",
+   "score": 0.21,
+   "w": 15,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 46,
+   "kind": "plates",
+   "score": 0.413,
+   "w": 16,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 47,
+   "kind": "plates",
+   "score": 0.586,
+   "w": 16,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 48,
+   "kind": "plates",
+   "score": 0.525,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 48,
+   "kind": "plates",
+   "score": 0.457,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 48,
+   "kind": "plates",
+   "score": 0.246,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 49,
+   "kind": "plates",
+   "score": 0.271,
+   "w": 19,
+   "h": 19,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 50,
+   "kind": "plates",
+   "score": 0.532,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 50,
+   "kind": "plates",
+   "score": 0.26,
+   "w": 19,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 50,
+   "kind": "plates",
+   "score": 0.241,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 51,
+   "kind": "faces",
+   "score": 0.663,
+   "w": 18,
+   "h": 22,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 51,
+   "kind": "plates",
+   "score": 0.399,
+   "w": 20,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 51,
+   "kind": "plates",
+   "score": 0.393,
+   "w": 21,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 55,
+   "kind": "plates",
+   "score": 0.416,
+   "w": 21,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 70,
+   "kind": "plates",
+   "score": 0.4,
+   "w": 28,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 79,
+   "kind": "faces",
+   "score": 0.685,
+   "w": 445,
+   "h": 465,
+   "road_share": 0.567,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 79,
+   "kind": "faces",
+   "score": 0.505,
+   "w": 521,
+   "h": 606,
+   "road_share": 0.417,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 79,
+   "kind": "plates",
+   "score": 0.331,
+   "w": 16,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 80,
+   "kind": "faces",
+   "score": 0.685,
+   "w": 445,
+   "h": 465,
+   "road_share": 0.567,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 80,
+   "kind": "faces",
+   "score": 0.505,
+   "w": 521,
+   "h": 606,
+   "road_share": 0.417,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 80,
+   "kind": "plates",
+   "score": 0.331,
+   "w": 16,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 81,
+   "kind": "faces",
+   "score": 0.655,
+   "w": 557,
+   "h": 598,
+   "road_share": 0.673,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 82,
+   "kind": "faces",
+   "score": 0.655,
+   "w": 557,
+   "h": 598,
+   "road_share": 0.673,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 83,
+   "kind": "faces",
+   "score": 0.685,
+   "w": 445,
+   "h": 465,
+   "road_share": 0.567,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 83,
+   "kind": "faces",
+   "score": 0.505,
+   "w": 521,
+   "h": 606,
+   "road_share": 0.417,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 83,
+   "kind": "plates",
+   "score": 0.331,
+   "w": 16,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 84,
+   "kind": "faces",
+   "score": 0.685,
+   "w": 445,
+   "h": 465,
+   "road_share": 0.567,
+   "covers_pothole": 0.077
+  },
+  {
+   "track_id": 84,
+   "kind": "faces",
+   "score": 0.505,
+   "w": 521,
+   "h": 606,
+   "road_share": 0.417,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 84,
+   "kind": "plates",
+   "score": 0.331,
+   "w": 16,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 85,
+   "kind": "faces",
+   "score": 0.609,
+   "w": 583,
+   "h": 608,
+   "road_share": 0.955,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 86,
+   "kind": "faces",
+   "score": 0.609,
+   "w": 583,
+   "h": 608,
+   "road_share": 0.955,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 87,
+   "kind": "faces",
+   "score": 0.72,
+   "w": 492,
+   "h": 612,
+   "road_share": 0.634,
+   "covers_pothole": 0.662
+  },
+  {
+   "track_id": 90,
+   "kind": "faces",
+   "score": 0.72,
+   "w": 492,
+   "h": 612,
+   "road_share": 0.634,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 91,
+   "kind": "faces",
+   "score": 0.72,
+   "w": 492,
+   "h": 612,
+   "road_share": 0.634,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 93,
+   "kind": "faces",
+   "score": 0.516,
+   "w": 494,
+   "h": 537,
+   "road_share": 0.611,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 104,
+   "kind": "faces",
+   "score": 0.573,
+   "w": 520,
+   "h": 566,
+   "road_share": 0.979,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 116,
+   "kind": "faces",
+   "score": 0.526,
+   "w": 488,
+   "h": 537,
+   "road_share": 0.934,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 116,
+   "kind": "plates",
+   "score": 0.292,
+   "w": 18,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 121,
+   "kind": "faces",
+   "score": 0.611,
+   "w": 532,
+   "h": 575,
+   "road_share": 0.999,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 127,
+   "kind": "faces",
+   "score": 0.611,
+   "w": 532,
+   "h": 575,
+   "road_share": 0.999,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 132,
+   "kind": "faces",
+   "score": 0.53,
+   "w": 532,
+   "h": 597,
+   "road_share": 0.984,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 135,
+   "kind": "faces",
+   "score": 0.53,
+   "w": 532,
+   "h": 597,
+   "road_share": 0.984,
+   "covers_pothole": 0.072
+  },
+  {
+   "track_id": 150,
+   "kind": "plates",
+   "score": 0.358,
+   "w": 11,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 152,
+   "kind": "plates",
+   "score": 0.358,
+   "w": 11,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 179,
+   "kind": "plates",
+   "score": 0.684,
+   "w": 76,
+   "h": 48,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 179,
+   "kind": "plates",
+   "score": 0.346,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 179,
+   "kind": "plates",
+   "score": 0.246,
+   "w": 25,
+   "h": 12,
+   "road_share": 0.75,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 180,
+   "kind": "plates",
+   "score": 0.488,
+   "w": 15,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 193,
+   "kind": "plates",
+   "score": 0.368,
+   "w": 12,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 198,
+   "kind": "plates",
+   "score": 0.699,
+   "w": 41,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 201,
+   "kind": "plates",
+   "score": 0.7,
+   "w": 36,
+   "h": 21,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 204,
+   "kind": "plates",
+   "score": 0.665,
+   "w": 33,
+   "h": 20,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 209,
+   "kind": "faces",
+   "score": 0.534,
+   "w": 23,
+   "h": 30,
+   "road_share": 0.111,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 209,
+   "kind": "plates",
+   "score": 0.412,
+   "w": 17,
+   "h": 10,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 210,
+   "kind": "plates",
+   "score": 0.503,
+   "w": 19,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 210,
+   "kind": "plates",
+   "score": 0.434,
+   "w": 14,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 210,
+   "kind": "plates",
+   "score": 0.402,
+   "w": 49,
+   "h": 25,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 211,
+   "kind": "faces",
+   "score": 0.534,
+   "w": 23,
+   "h": 30,
+   "road_share": 0.111,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 211,
+   "kind": "plates",
+   "score": 0.412,
+   "w": 17,
+   "h": 10,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 213,
+   "kind": "plates",
+   "score": 0.361,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 213,
+   "kind": "plates",
+   "score": 0.25,
+   "w": 15,
+   "h": 11,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 214,
+   "kind": "plates",
+   "score": 0.304,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.5,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 218,
+   "kind": "plates",
+   "score": 0.389,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 222,
+   "kind": "plates",
+   "score": 0.342,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.5,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 222,
+   "kind": "plates",
+   "score": 0.255,
+   "w": 14,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 228,
+   "kind": "faces",
+   "score": 0.524,
+   "w": 54,
+   "h": 67,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 231,
+   "kind": "faces",
+   "score": 0.545,
+   "w": 17,
+   "h": 22,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 239,
+   "kind": "faces",
+   "score": 0.829,
+   "w": 96,
+   "h": 127,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 243,
+   "kind": "plates",
+   "score": 0.712,
+   "w": 56,
+   "h": 40,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 250,
+   "kind": "faces",
+   "score": 0.536,
+   "w": 106,
+   "h": 146,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 250,
+   "kind": "plates",
+   "score": 0.302,
+   "w": 27,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 254,
+   "kind": "plates",
+   "score": 0.352,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 259,
+   "kind": "plates",
+   "score": 0.3,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 262,
+   "kind": "plates",
+   "score": 0.251,
+   "w": 254,
+   "h": 147,
+   "road_share": 0.389,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 265,
+   "kind": "faces",
+   "score": 0.68,
+   "w": 71,
+   "h": 103,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 265,
+   "kind": "faces",
+   "score": 0.639,
+   "w": 79,
+   "h": 103,
+   "road_share": 0.604,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 265,
+   "kind": "plates",
+   "score": 0.304,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 269,
+   "kind": "plates",
+   "score": 0.3,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 270,
+   "kind": "plates",
+   "score": 0.3,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 271,
+   "kind": "faces",
+   "score": 0.68,
+   "w": 71,
+   "h": 103,
+   "road_share": 1.0,
+   "covers_pothole": 0.266
+  },
+  {
+   "track_id": 271,
+   "kind": "faces",
+   "score": 0.639,
+   "w": 79,
+   "h": 103,
+   "road_share": 0.604,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 271,
+   "kind": "plates",
+   "score": 0.304,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 272,
+   "kind": "plates",
+   "score": 0.294,
+   "w": 13,
+   "h": 8,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 272,
+   "kind": "plates",
+   "score": 0.279,
+   "w": 20,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 272,
+   "kind": "plates",
+   "score": 0.245,
+   "w": 263,
+   "h": 164,
+   "road_share": 0.263,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 273,
+   "kind": "plates",
+   "score": 0.225,
+   "w": 18,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 274,
+   "kind": "plates",
+   "score": 0.225,
+   "w": 18,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 275,
+   "kind": "plates",
+   "score": 0.511,
+   "w": 30,
+   "h": 21,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 276,
+   "kind": "plates",
+   "score": 0.224,
+   "w": 19,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 276,
+   "kind": "plates",
+   "score": 0.219,
+   "w": 14,
+   "h": 8,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 281,
+   "kind": "plates",
+   "score": 0.686,
+   "w": 36,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 282,
+   "kind": "plates",
+   "score": 0.686,
+   "w": 36,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 283,
+   "kind": "plates",
+   "score": 0.286,
+   "w": 22,
+   "h": 12,
+   "road_share": 0.75,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 284,
+   "kind": "plates",
+   "score": 0.301,
+   "w": 18,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 285,
+   "kind": "plates",
+   "score": 0.686,
+   "w": 36,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 286,
+   "kind": "plates",
+   "score": 0.686,
+   "w": 36,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 288,
+   "kind": "plates",
+   "score": 0.511,
+   "w": 30,
+   "h": 21,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 289,
+   "kind": "plates",
+   "score": 0.286,
+   "w": 22,
+   "h": 12,
+   "road_share": 0.75,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 290,
+   "kind": "plates",
+   "score": 0.48,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 292,
+   "kind": "plates",
+   "score": 0.434,
+   "w": 38,
+   "h": 31,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 298,
+   "kind": "plates",
+   "score": 0.282,
+   "w": 13,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 310,
+   "kind": "plates",
+   "score": 0.441,
+   "w": 26,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 310,
+   "kind": "plates",
+   "score": 0.317,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 310,
+   "kind": "plates",
+   "score": 0.243,
+   "w": 245,
+   "h": 220,
+   "road_share": 0.643,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 311,
+   "kind": "plates",
+   "score": 0.478,
+   "w": 20,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 312,
+   "kind": "plates",
+   "score": 0.554,
+   "w": 21,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 312,
+   "kind": "plates",
+   "score": 0.455,
+   "w": 21,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 313,
+   "kind": "plates",
+   "score": 0.413,
+   "w": 24,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 315,
+   "kind": "plates",
+   "score": 0.25,
+   "w": 17,
+   "h": 8,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 315,
+   "kind": "plates",
+   "score": 0.234,
+   "w": 21,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 317,
+   "kind": "plates",
+   "score": 0.352,
+   "w": 18,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 318,
+   "kind": "plates",
+   "score": 0.393,
+   "w": 234,
+   "h": 204,
+   "road_share": 0.004,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 319,
+   "kind": "faces",
+   "score": 0.563,
+   "w": 18,
+   "h": 20,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 319,
+   "kind": "plates",
+   "score": 0.709,
+   "w": 50,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 320,
+   "kind": "plates",
+   "score": 0.767,
+   "w": 63,
+   "h": 49,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 320,
+   "kind": "plates",
+   "score": 0.253,
+   "w": 121,
+   "h": 160,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 321,
+   "kind": "plates",
+   "score": 0.738,
+   "w": 60,
+   "h": 41,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 321,
+   "kind": "plates",
+   "score": 0.256,
+   "w": 106,
+   "h": 189,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 322,
+   "kind": "faces",
+   "score": 0.563,
+   "w": 18,
+   "h": 20,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 322,
+   "kind": "plates",
+   "score": 0.709,
+   "w": 50,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 324,
+   "kind": "faces",
+   "score": 0.693,
+   "w": 18,
+   "h": 22,
+   "road_share": 0.167,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 324,
+   "kind": "faces",
+   "score": 0.618,
+   "w": 19,
+   "h": 23,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 324,
+   "kind": "plates",
+   "score": 0.707,
+   "w": 42,
+   "h": 25,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 325,
+   "kind": "plates",
+   "score": 0.62,
+   "w": 30,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 325,
+   "kind": "plates",
+   "score": 0.366,
+   "w": 15,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 334,
+   "kind": "faces",
+   "score": 0.694,
+   "w": 40,
+   "h": 46,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 334,
+   "kind": "faces",
+   "score": 0.544,
+   "w": 13,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 334,
+   "kind": "plates",
+   "score": 0.345,
+   "w": 16,
+   "h": 10,
+   "road_share": 0.5,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 344,
+   "kind": "faces",
+   "score": 0.51,
+   "w": 425,
+   "h": 520,
+   "road_share": 1.0,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 346,
+   "kind": "plates",
+   "score": 0.289,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.5,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 349,
+   "kind": "plates",
+   "score": 0.302,
+   "w": 25,
+   "h": 17,
+   "road_share": 0.75,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 350,
+   "kind": "plates",
+   "score": 0.349,
+   "w": 115,
+   "h": 51,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 352,
+   "kind": "plates",
+   "score": 0.228,
+   "w": 56,
+   "h": 55,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 354,
+   "kind": "plates",
+   "score": 0.403,
+   "w": 16,
+   "h": 10,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 355,
+   "kind": "plates",
+   "score": 0.403,
+   "w": 16,
+   "h": 10,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 361,
+   "kind": "plates",
+   "score": 0.477,
+   "w": 30,
+   "h": 20,
+   "road_share": 0.222,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 361,
+   "kind": "plates",
+   "score": 0.407,
+   "w": 15,
+   "h": 11,
+   "road_share": 0.667,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 375,
+   "kind": "plates",
+   "score": 0.572,
+   "w": 48,
+   "h": 31,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 381,
+   "kind": "faces",
+   "score": 0.662,
+   "w": 42,
+   "h": 57,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 385,
+   "kind": "faces",
+   "score": 0.512,
+   "w": 80,
+   "h": 132,
+   "road_share": 0.083,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 385,
+   "kind": "plates",
+   "score": 0.288,
+   "w": 42,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 386,
+   "kind": "plates",
+   "score": 0.203,
+   "w": 42,
+   "h": 27,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 388,
+   "kind": "plates",
+   "score": 0.203,
+   "w": 42,
+   "h": 27,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 399,
+   "kind": "plates",
+   "score": 0.759,
+   "w": 75,
+   "h": 57,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 408,
+   "kind": "plates",
+   "score": 0.268,
+   "w": 22,
+   "h": 11,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 419,
+   "kind": "plates",
+   "score": 0.406,
+   "w": 142,
+   "h": 163,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 424,
+   "kind": "plates",
+   "score": 0.273,
+   "w": 39,
+   "h": 34,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 425,
+   "kind": "plates",
+   "score": 0.373,
+   "w": 38,
+   "h": 22,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 433,
+   "kind": "plates",
+   "score": 0.354,
+   "w": 21,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 434,
+   "kind": "plates",
+   "score": 0.215,
+   "w": 38,
+   "h": 25,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 435,
+   "kind": "plates",
+   "score": 0.354,
+   "w": 21,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 440,
+   "kind": "faces",
+   "score": 0.618,
+   "w": 51,
+   "h": 67,
+   "road_share": 0.042,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 441,
+   "kind": "faces",
+   "score": 0.652,
+   "w": 22,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 441,
+   "kind": "faces",
+   "score": 0.566,
+   "w": 50,
+   "h": 66,
+   "road_share": 0.1,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 449,
+   "kind": "faces",
+   "score": 0.526,
+   "w": 29,
+   "h": 38,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 449,
+   "kind": "plates",
+   "score": 0.298,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 451,
+   "kind": "faces",
+   "score": 0.526,
+   "w": 29,
+   "h": 38,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 451,
+   "kind": "plates",
+   "score": 0.298,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 453,
+   "kind": "faces",
+   "score": 0.64,
+   "w": 70,
+   "h": 79,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 456,
+   "kind": "faces",
+   "score": 0.64,
+   "w": 70,
+   "h": 79,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 457,
+   "kind": "faces",
+   "score": 0.53,
+   "w": 35,
+   "h": 50,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 458,
+   "kind": "faces",
+   "score": 0.64,
+   "w": 70,
+   "h": 79,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 459,
+   "kind": "faces",
+   "score": 0.53,
+   "w": 35,
+   "h": 50,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 460,
+   "kind": "plates",
+   "score": 0.478,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 460,
+   "kind": "plates",
+   "score": 0.261,
+   "w": 20,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 461,
+   "kind": "plates",
+   "score": 0.329,
+   "w": 22,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 461,
+   "kind": "plates",
+   "score": 0.209,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 463,
+   "kind": "plates",
+   "score": 0.478,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 463,
+   "kind": "plates",
+   "score": 0.261,
+   "w": 20,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 464,
+   "kind": "plates",
+   "score": 0.459,
+   "w": 19,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 466,
+   "kind": "plates",
+   "score": 0.392,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 466,
+   "kind": "plates",
+   "score": 0.281,
+   "w": 16,
+   "h": 10,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 482,
+   "kind": "faces",
+   "score": 0.567,
+   "w": 107,
+   "h": 159,
+   "road_share": 0.115,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 482,
+   "kind": "plates",
+   "score": 0.637,
+   "w": 267,
+   "h": 109,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 483,
+   "kind": "faces",
+   "score": 0.515,
+   "w": 18,
+   "h": 23,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 487,
+   "kind": "plates",
+   "score": 0.408,
+   "w": 242,
+   "h": 117,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 487,
+   "kind": "plates",
+   "score": 0.237,
+   "w": 45,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 488,
+   "kind": "plates",
+   "score": 0.408,
+   "w": 242,
+   "h": 117,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 488,
+   "kind": "plates",
+   "score": 0.237,
+   "w": 45,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 490,
+   "kind": "plates",
+   "score": 0.435,
+   "w": 166,
+   "h": 106,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 490,
+   "kind": "plates",
+   "score": 0.326,
+   "w": 35,
+   "h": 18,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 500,
+   "kind": "faces",
+   "score": 0.693,
+   "w": 41,
+   "h": 54,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 503,
+   "kind": "plates",
+   "score": 0.372,
+   "w": 40,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 504,
+   "kind": "plates",
+   "score": 0.226,
+   "w": 15,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 517,
+   "kind": "faces",
+   "score": 0.64,
+   "w": 82,
+   "h": 109,
+   "road_share": 0.979,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 517,
+   "kind": "faces",
+   "score": 0.561,
+   "w": 28,
+   "h": 32,
+   "road_share": 0.333,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 519,
+   "kind": "faces",
+   "score": 0.678,
+   "w": 28,
+   "h": 34,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 523,
+   "kind": "plates",
+   "score": 0.207,
+   "w": 59,
+   "h": 39,
+   "road_share": 0.05,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 527,
+   "kind": "plates",
+   "score": 0.47,
+   "w": 52,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 528,
+   "kind": "plates",
+   "score": 0.361,
+   "w": 37,
+   "h": 29,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 530,
+   "kind": "plates",
+   "score": 0.47,
+   "w": 52,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 544,
+   "kind": "faces",
+   "score": 0.623,
+   "w": 24,
+   "h": 33,
+   "road_share": 0.222,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 544,
+   "kind": "plates",
+   "score": 0.74,
+   "w": 55,
+   "h": 40,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 548,
+   "kind": "plates",
+   "score": 0.734,
+   "w": 55,
+   "h": 39,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 548,
+   "kind": "plates",
+   "score": 0.455,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 549,
+   "kind": "plates",
+   "score": 0.742,
+   "w": 46,
+   "h": 31,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 550,
+   "kind": "plates",
+   "score": 0.735,
+   "w": 46,
+   "h": 30,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 551,
+   "kind": "plates",
+   "score": 0.742,
+   "w": 45,
+   "h": 28,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 552,
+   "kind": "plates",
+   "score": 0.721,
+   "w": 38,
+   "h": 24,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 556,
+   "kind": "plates",
+   "score": 0.686,
+   "w": 34,
+   "h": 20,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 556,
+   "kind": "plates",
+   "score": 0.411,
+   "w": 16,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 561,
+   "kind": "plates",
+   "score": 0.734,
+   "w": 24,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 561,
+   "kind": "plates",
+   "score": 0.533,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 562,
+   "kind": "plates",
+   "score": 0.693,
+   "w": 26,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 562,
+   "kind": "plates",
+   "score": 0.512,
+   "w": 20,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 563,
+   "kind": "plates",
+   "score": 0.704,
+   "w": 26,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 563,
+   "kind": "plates",
+   "score": 0.331,
+   "w": 76,
+   "h": 42,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 565,
+   "kind": "plates",
+   "score": 0.697,
+   "w": 27,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 566,
+   "kind": "plates",
+   "score": 0.702,
+   "w": 27,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 567,
+   "kind": "plates",
+   "score": 0.702,
+   "w": 27,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 569,
+   "kind": "plates",
+   "score": 0.677,
+   "w": 27,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 571,
+   "kind": "plates",
+   "score": 0.595,
+   "w": 18,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 571,
+   "kind": "plates",
+   "score": 0.59,
+   "w": 24,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 571,
+   "kind": "plates",
+   "score": 0.218,
+   "w": 13,
+   "h": 6,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 572,
+   "kind": "plates",
+   "score": 0.521,
+   "w": 16,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 572,
+   "kind": "plates",
+   "score": 0.401,
+   "w": 20,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 574,
+   "kind": "faces",
+   "score": 0.74,
+   "w": 93,
+   "h": 147,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 574,
+   "kind": "plates",
+   "score": 0.465,
+   "w": 15,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 574,
+   "kind": "plates",
+   "score": 0.352,
+   "w": 18,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 575,
+   "kind": "plates",
+   "score": 0.691,
+   "w": 67,
+   "h": 52,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 575,
+   "kind": "plates",
+   "score": 0.526,
+   "w": 18,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 575,
+   "kind": "plates",
+   "score": 0.491,
+   "w": 16,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 575,
+   "kind": "plates",
+   "score": 0.247,
+   "w": 9,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 578,
+   "kind": "plates",
+   "score": 0.696,
+   "w": 44,
+   "h": 27,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 578,
+   "kind": "plates",
+   "score": 0.467,
+   "w": 13,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 578,
+   "kind": "plates",
+   "score": 0.45,
+   "w": 17,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 580,
+   "kind": "faces",
+   "score": 0.627,
+   "w": 24,
+   "h": 30,
+   "road_share": 0.333,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 580,
+   "kind": "plates",
+   "score": 0.615,
+   "w": 24,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 584,
+   "kind": "plates",
+   "score": 0.72,
+   "w": 52,
+   "h": 33,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 584,
+   "kind": "plates",
+   "score": 0.272,
+   "w": 15,
+   "h": 8,
+   "road_share": 0.25,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 595,
+   "kind": "plates",
+   "score": 0.645,
+   "w": 41,
+   "h": 31,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 595,
+   "kind": "plates",
+   "score": 0.612,
+   "w": 26,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 600,
+   "kind": "plates",
+   "score": 0.51,
+   "w": 16,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 600,
+   "kind": "plates",
+   "score": 0.337,
+   "w": 19,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 602,
+   "kind": "plates",
+   "score": 0.37,
+   "w": 21,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 606,
+   "kind": "plates",
+   "score": 0.704,
+   "w": 60,
+   "h": 42,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 606,
+   "kind": "plates",
+   "score": 0.614,
+   "w": 16,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 606,
+   "kind": "plates",
+   "score": 0.307,
+   "w": 10,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 607,
+   "kind": "faces",
+   "score": 0.734,
+   "w": 121,
+   "h": 167,
+   "road_share": 0.028,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 607,
+   "kind": "plates",
+   "score": 0.59,
+   "w": 17,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 607,
+   "kind": "plates",
+   "score": 0.502,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 607,
+   "kind": "plates",
+   "score": 0.287,
+   "w": 12,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 611,
+   "kind": "faces",
+   "score": 0.853,
+   "w": 19,
+   "h": 24,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 611,
+   "kind": "plates",
+   "score": 0.659,
+   "w": 22,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 611,
+   "kind": "plates",
+   "score": 0.462,
+   "w": 13,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 611,
+   "kind": "plates",
+   "score": 0.282,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 613,
+   "kind": "faces",
+   "score": 0.867,
+   "w": 21,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 613,
+   "kind": "plates",
+   "score": 0.616,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 613,
+   "kind": "plates",
+   "score": 0.275,
+   "w": 21,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 613,
+   "kind": "plates",
+   "score": 0.259,
+   "w": 16,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 614,
+   "kind": "faces",
+   "score": 0.867,
+   "w": 21,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 614,
+   "kind": "plates",
+   "score": 0.616,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 614,
+   "kind": "plates",
+   "score": 0.275,
+   "w": 21,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 614,
+   "kind": "plates",
+   "score": 0.259,
+   "w": 16,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 617,
+   "kind": "plates",
+   "score": 0.632,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 617,
+   "kind": "plates",
+   "score": 0.592,
+   "w": 15,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 620,
+   "kind": "faces",
+   "score": 0.861,
+   "w": 132,
+   "h": 195,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 620,
+   "kind": "plates",
+   "score": 0.595,
+   "w": 14,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 620,
+   "kind": "plates",
+   "score": 0.427,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 620,
+   "kind": "plates",
+   "score": 0.389,
+   "w": 12,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 621,
+   "kind": "plates",
+   "score": 0.486,
+   "w": 13,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 621,
+   "kind": "plates",
+   "score": 0.387,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 621,
+   "kind": "plates",
+   "score": 0.238,
+   "w": 12,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 622,
+   "kind": "faces",
+   "score": 0.517,
+   "w": 189,
+   "h": 200,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 622,
+   "kind": "plates",
+   "score": 0.703,
+   "w": 52,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 624,
+   "kind": "faces",
+   "score": 0.514,
+   "w": 154,
+   "h": 172,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 624,
+   "kind": "plates",
+   "score": 0.715,
+   "w": 44,
+   "h": 27,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 624,
+   "kind": "plates",
+   "score": 0.361,
+   "w": 27,
+   "h": 21,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 648,
+   "kind": "plates",
+   "score": 0.379,
+   "w": 11,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 649,
+   "kind": "plates",
+   "score": 0.451,
+   "w": 12,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 649,
+   "kind": "plates",
+   "score": 0.263,
+   "w": 15,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 649,
+   "kind": "plates",
+   "score": 0.205,
+   "w": 16,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 653,
+   "kind": "plates",
+   "score": 0.466,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 653,
+   "kind": "plates",
+   "score": 0.251,
+   "w": 21,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 654,
+   "kind": "plates",
+   "score": 0.395,
+   "w": 17,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 655,
+   "kind": "faces",
+   "score": 0.567,
+   "w": 19,
+   "h": 22,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 655,
+   "kind": "plates",
+   "score": 0.44,
+   "w": 17,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 655,
+   "kind": "plates",
+   "score": 0.25,
+   "w": 21,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 656,
+   "kind": "plates",
+   "score": 0.324,
+   "w": 18,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 656,
+   "kind": "plates",
+   "score": 0.236,
+   "w": 22,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 657,
+   "kind": "plates",
+   "score": 0.324,
+   "w": 18,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 657,
+   "kind": "plates",
+   "score": 0.236,
+   "w": 22,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 658,
+   "kind": "plates",
+   "score": 0.435,
+   "w": 20,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 659,
+   "kind": "plates",
+   "score": 0.602,
+   "w": 26,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 659,
+   "kind": "plates",
+   "score": 0.313,
+   "w": 14,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 660,
+   "kind": "plates",
+   "score": 0.729,
+   "w": 39,
+   "h": 25,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 660,
+   "kind": "plates",
+   "score": 0.532,
+   "w": 28,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 660,
+   "kind": "plates",
+   "score": 0.443,
+   "w": 21,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 662,
+   "kind": "plates",
+   "score": 0.678,
+   "w": 32,
+   "h": 19,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 662,
+   "kind": "plates",
+   "score": 0.449,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 662,
+   "kind": "plates",
+   "score": 0.394,
+   "w": 18,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 662,
+   "kind": "plates",
+   "score": 0.302,
+   "w": 18,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 663,
+   "kind": "plates",
+   "score": 0.729,
+   "w": 38,
+   "h": 23,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 663,
+   "kind": "plates",
+   "score": 0.519,
+   "w": 28,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 663,
+   "kind": "plates",
+   "score": 0.518,
+   "w": 21,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 664,
+   "kind": "plates",
+   "score": 0.687,
+   "w": 31,
+   "h": 18,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 664,
+   "kind": "plates",
+   "score": 0.434,
+   "w": 22,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 664,
+   "kind": "plates",
+   "score": 0.3,
+   "w": 18,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 664,
+   "kind": "plates",
+   "score": 0.297,
+   "w": 22,
+   "h": 14,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "faces",
+   "score": 0.654,
+   "w": 30,
+   "h": 38,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "faces",
+   "score": 0.54,
+   "w": 46,
+   "h": 56,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "plates",
+   "score": 0.596,
+   "w": 16,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "plates",
+   "score": 0.565,
+   "w": 22,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "plates",
+   "score": 0.515,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 668,
+   "kind": "plates",
+   "score": 0.395,
+   "w": 252,
+   "h": 140,
+   "road_share": 0.233,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 669,
+   "kind": "plates",
+   "score": 0.543,
+   "w": 19,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 669,
+   "kind": "plates",
+   "score": 0.498,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 673,
+   "kind": "plates",
+   "score": 0.225,
+   "w": 11,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 674,
+   "kind": "plates",
+   "score": 0.225,
+   "w": 11,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 675,
+   "kind": "plates",
+   "score": 0.292,
+   "w": 26,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 676,
+   "kind": "plates",
+   "score": 0.233,
+   "w": 27,
+   "h": 32,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 696,
+   "kind": "plates",
+   "score": 0.585,
+   "w": 21,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 696,
+   "kind": "plates",
+   "score": 0.583,
+   "w": 21,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 697,
+   "kind": "plates",
+   "score": 0.577,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 698,
+   "kind": "plates",
+   "score": 0.577,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 699,
+   "kind": "plates",
+   "score": 0.583,
+   "w": 15,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 699,
+   "kind": "plates",
+   "score": 0.441,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 699,
+   "kind": "plates",
+   "score": 0.224,
+   "w": 690,
+   "h": 250,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 701,
+   "kind": "plates",
+   "score": 0.583,
+   "w": 15,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 701,
+   "kind": "plates",
+   "score": 0.441,
+   "w": 15,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 701,
+   "kind": "plates",
+   "score": 0.224,
+   "w": 690,
+   "h": 250,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 703,
+   "kind": "plates",
+   "score": 0.567,
+   "w": 28,
+   "h": 17,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 703,
+   "kind": "plates",
+   "score": 0.532,
+   "w": 26,
+   "h": 13,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 704,
+   "kind": "plates",
+   "score": 0.373,
+   "w": 692,
+   "h": 265,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 708,
+   "kind": "plates",
+   "score": 0.373,
+   "w": 692,
+   "h": 265,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 715,
+   "kind": "plates",
+   "score": 0.217,
+   "w": 643,
+   "h": 202,
+   "road_share": 1.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 742,
+   "kind": "faces",
+   "score": 0.525,
+   "w": 585,
+   "h": 614,
+   "road_share": 0.733,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 808,
+   "kind": "plates",
+   "score": 0.256,
+   "w": 15,
+   "h": 6,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 848,
+   "kind": "plates",
+   "score": 0.297,
+   "w": 20,
+   "h": 12,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 849,
+   "kind": "plates",
+   "score": 0.4,
+   "w": 18,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 849,
+   "kind": "plates",
+   "score": 0.255,
+   "w": 15,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 850,
+   "kind": "plates",
+   "score": 0.4,
+   "w": 18,
+   "h": 11,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 850,
+   "kind": "plates",
+   "score": 0.255,
+   "w": 15,
+   "h": 7,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 876,
+   "kind": "plates",
+   "score": 0.581,
+   "w": 14,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 878,
+   "kind": "plates",
+   "score": 0.275,
+   "w": 13,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 880,
+   "kind": "plates",
+   "score": 0.275,
+   "w": 13,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 884,
+   "kind": "plates",
+   "score": 0.557,
+   "w": 16,
+   "h": 9,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 889,
+   "kind": "plates",
+   "score": 0.517,
+   "w": 14,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 892,
+   "kind": "plates",
+   "score": 0.325,
+   "w": 10,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 894,
+   "kind": "plates",
+   "score": 0.325,
+   "w": 10,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 907,
+   "kind": "plates",
+   "score": 0.616,
+   "w": 25,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 910,
+   "kind": "plates",
+   "score": 0.602,
+   "w": 45,
+   "h": 26,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 911,
+   "kind": "plates",
+   "score": 0.616,
+   "w": 25,
+   "h": 15,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 928,
+   "kind": "plates",
+   "score": 0.552,
+   "w": 29,
+   "h": 16,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 941,
+   "kind": "faces",
+   "score": 0.553,
+   "w": 434,
+   "h": 511,
+   "road_share": 1.0,
+   "covers_pothole": 1.0
+  },
+  {
+   "track_id": 943,
+   "kind": "faces",
+   "score": 0.553,
+   "w": 434,
+   "h": 511,
+   "road_share": 1.0,
+   "covers_pothole": 0.086
+  },
+  {
+   "track_id": 966,
+   "kind": "plates",
+   "score": 0.528,
+   "w": 15,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 966,
+   "kind": "plates",
+   "score": 0.418,
+   "w": 38,
+   "h": 19,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1012,
+   "kind": "plates",
+   "score": 0.505,
+   "w": 18,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1016,
+   "kind": "faces",
+   "score": 0.548,
+   "w": 26,
+   "h": 47,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1024,
+   "kind": "faces",
+   "score": 0.514,
+   "w": 86,
+   "h": 94,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1024,
+   "kind": "plates",
+   "score": 0.38,
+   "w": 12,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1025,
+   "kind": "faces",
+   "score": 0.514,
+   "w": 86,
+   "h": 94,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1025,
+   "kind": "plates",
+   "score": 0.38,
+   "w": 12,
+   "h": 8,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  },
+  {
+   "track_id": 1027,
+   "kind": "plates",
+   "score": 0.518,
+   "w": 19,
+   "h": 10,
+   "road_share": 0.0,
+   "covers_pothole": 0.0
+  }
+ ]
+}

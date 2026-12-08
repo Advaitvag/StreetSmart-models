@@ -1,0 +1,28 @@
+{
+  "model": "runs/device/models/plate_yolo11s_1088x1920.onnx",
+  "kind": "plate",
+  "frames": 98,
+  "sim": "runs/device/int8/plate_yolo11s_1088x1920_i8.sim.npz",
+  "by_threshold": {
+    "0.3": {
+      "onnx_boxes": 63,
+      "sim_boxes": 107,
+      "onnx_boxes_matched": 63
+    },
+    "0.5": {
+      "onnx_boxes": 30,
+      "sim_boxes": 80,
+      "onnx_boxes_matched": 30
+    },
+    "0.7": {
+      "onnx_boxes": 4,
+      "sim_boxes": 11,
+      "onnx_boxes_matched": 4
+    }
+  },
+  "score_change_sim_minus_onnx_for_onnx_boxes_ge_0.3": {
+    "mean": 0.0913,
+    "p5": -0.0289,
+    "p95": 0.2662
+  }
+}

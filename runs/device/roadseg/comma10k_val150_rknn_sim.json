@@ -1,0 +1,26 @@
+{
+  "roadseg_segformer_b0_288x512_roadseg_segformer_b0_288x512_i8_normal": {
+    "images": 149,
+    "road_iou": 0.4298,
+    "road_iou_hood_excluded": 0.7362,
+    "road_precision": 0.4669,
+    "road_recall": 0.844,
+    "per_image_iou_median": 0.4483,
+    "per_image_iou_p10": 0.227,
+    "hood_pixels_called_road": 0.6211,
+    "pc_cpu_ms_median": 1.6,
+    "licence": "NVIDIA Source Code License for SegFormer (non-commercial) + Cityscapes terms"
+  },
+  "roadseg_segformer_b0_288x512_roadseg_segformer_b0_288x512_i8_hybrid98": {
+    "images": 149,
+    "road_iou": 0.4286,
+    "road_iou_hood_excluded": 0.7337,
+    "road_precision": 0.465,
+    "road_recall": 0.8455,
+    "per_image_iou_median": 0.4503,
+    "per_image_iou_p10": 0.2156,
+    "hood_pixels_called_road": 0.6232,
+    "pc_cpu_ms_median": 1.9,
+    "licence": "NVIDIA Source Code License for SegFormer (non-commercial) + Cityscapes terms"
+  }
+}

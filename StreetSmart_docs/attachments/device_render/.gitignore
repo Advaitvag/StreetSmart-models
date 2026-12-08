@@ -1,0 +1,4 @@
+out/frames/
+out/*.blend1
+__pycache__/
+out/*.log

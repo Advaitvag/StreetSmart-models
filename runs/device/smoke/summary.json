@@ -1,0 +1,114 @@
+{
+  "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+  "seconds": 20.0,
+  "every": 6,
+  "settings": {
+    "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+    "out": "runs/device/smoke",
+    "start_s": 140.0,
+    "end_s": 160.0,
+    "every": 6,
+    "detector": "runs/device/models/detector_ms_budget_384x640.onnx",
+    "roadseg": "runs/device/models/roadseg_segformer_b0_288x512.onnx",
+    "face": "runs/device/models/face_yunet_1088x1920.onnx",
+    "plate": "runs/device/models/plate_yolo11s_1088x1920.onnx",
+    "face_floor": null,
+    "plate_floor": null,
+    "cores": [
+      0,
+      1,
+      2
+    ],
+    "floor": 0.005,
+    "start": 0.25,
+    "match": 0.2,
+    "buffer": 0.3,
+    "max_misses": 2,
+    "min_hits": 2,
+    "hood_y": 1.0,
+    "no_motion": false,
+    "no_cuts": false,
+    "max_gap": 1.0,
+    "annotate": true,
+    "blur_video": false,
+    "det_cache": null
+  },
+  "processed": 100,
+  "resets_cut": 1,
+  "resets_gap": 0,
+  "motion_ok": 83,
+  "tracks_ended": 44,
+  "records": 16,
+  "dropped_short": 28,
+  "boxes_ge_start": 50,
+  "boxes_kept": 970,
+  "records_per_min": 48.03,
+  "reset_frames": [
+    4602
+  ],
+  "timing_ms_this_pc": {
+    "read": {
+      "median": 2.1,
+      "p95": 5.9,
+      "n": 100
+    },
+    "cut": {
+      "median": 1.3,
+      "p95": 4.9,
+      "n": 100
+    },
+    "seg": {
+      "median": 110.6,
+      "p95": 244.3,
+      "n": 100
+    },
+    "det_pre": {
+      "median": 1.9,
+      "p95": 3.7,
+      "n": 100
+    },
+    "det_npu": {
+      "median": 433.2,
+      "p95": 507.8,
+      "n": 100
+    },
+    "det_post": {
+      "median": 0.3,
+      "p95": 1.9,
+      "n": 100
+    },
+    "share": {
+      "median": 0.1,
+      "p95": 1.7,
+      "n": 100
+    },
+    "motion": {
+      "median": 73.7,
+      "p95": 84.5,
+      "n": 100
+    },
+    "track": {
+      "median": 0.2,
+      "p95": 3.5,
+      "n": 100
+    },
+    "priv_face": {
+      "median": 280.2,
+      "p95": 377.3,
+      "n": 16
+    },
+    "priv_plate": {
+      "median": 1087.9,
+      "p95": 1221.6,
+      "n": 16
+    },
+    "save": {
+      "median": 15.9,
+      "p95": 27.7,
+      "n": 16
+    }
+  },
+  "runtimes": {
+    "detector": "onnx"
+  }
+}

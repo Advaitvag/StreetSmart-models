@@ -1,0 +1,40 @@
+{
+  "kind": "plate_detector",
+  "source": "runs/device/third_party/morsetechlab_plate/license-plate-finetune-v1n.onnx",
+  "source_meta": {
+    "description": "Ultralytics YOLO11n model trained on /content/drive/MyDrive/Colab Notebooks/Computer Vision Workshop/LPR Detection/License-Plate-Recognition-11/data.yaml",
+    "version": "8.3.123",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)"
+  },
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      1088,
+      1920
+    ],
+    "color": "RGB",
+    "mean": [
+      0,
+      0,
+      0
+    ],
+    "std": [
+      255,
+      255,
+      255
+    ],
+    "letterbox_pad": 114
+  },
+  "decode_layout": "split",
+  "postprocess": "nms",
+  "nms_iou": 0.5,
+  "floor": 0.2,
+  "max_det": 100,
+  "strides": [
+    8,
+    16,
+    32
+  ]
+}

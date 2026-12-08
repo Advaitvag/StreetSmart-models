@@ -1,6 +1,6 @@
 # Design 1 prototype software flow (source)
 
-Source for `StreetSmart_docs/Design_1_Prototype_Software_Flow.pdf` and the two PNGs next to this folder. It shows what the code on the Orange Pi 5 Max does, in the same plain style as the wiring sheets (`../wiring_diagram`). **It is a design: none of the on-device code exists yet.**
+Source for `StreetSmart_docs/Design_1_Prototype_Software_Flow.pdf` and the two PNGs next to this folder. It shows what the code on the Orange Pi 5 Max does, in the same plain style as the wiring sheets (`../wiring_diagram`). **Only row 2 (detection) has code so far:** `device/`, tested on the Sudbury video on a PC, not yet on the board. The other rows are a design.
 
 | File | What it is |
 |---|---|
@@ -21,7 +21,8 @@ Arrow colours say what flows: black = next step, blue = video frames, green = GP
 - Video as fragmented MP4 in 1-second chunks, flushed to the card each second: team decision, 2026-12-06.
 - Blur rule (retry once, then keep the record with no images): REQ-04 and D2 §2.6.
 - Forward projection: Peer Review F1; lens calibration: BOM open items.
-- Low threshold on the board plus the server's crop verifier: `runs/report_ratio/README.md` (v2). Road mask as a tag, not a filter: `runs/road_seg/road_seg_eval.json` (clean_v2 test AP50 0.398 → 0.367 strict, 0.387 widened, 0.392 soft).
+- Low threshold on the board plus the server's crop verifier: `runs/report_ratio/README.md` (v2). Road mask as a tag, not a filter: `runs/road_seg/road_seg_eval.json` (clean_v2 test AP50 0.398 → 0.367 strict, 0.387 widened, 0.392 soft). Road mask once per pothole, on its best frame (SegFormer-B0, INT8): `Code/Device_ML_Pipeline.md`, 2026-12-07 (same road share as per frame, about 4.8x fewer calls on the Sudbury video).
+- Sheet 2's models, thresholds, tracker settings and test results (detector export and INT8, vehicle blur in place of plate detection, YOLO26s recall, tracking on Sudbury): `Code/Device_ML_Pipeline.md`, 2026-12-07.
 - Published NPU speeds: Rockchip's model zoo README (INT8, one RK3588 core at full NPU clock, fetched 2026-12-06) and Ultralytics' RKNN page, both inference only, not measured on our board. The FP16-only export is from the installed Ultralytics 8.4.9 (`export_rknn` builds with `do_quantization=False`).
 
-Suggestions made here, not from the BOM or the team: the NPU core split (0 potholes, 1 road, 2 faces and plates), the ByteTrack-style tracker with its N and k, one record per pothole, the best-frame copy in RAM, blurring clips on the unit while parked, the LED patterns, the 2 s button hold, the 5 s and 1 min intervals, and one systemd service per row.
+Suggestions made here, not from the BOM or the team: the NPU core split (0 potholes, 1 road, 2 faces and vehicles), blurring whole vehicles to hide plates, the ByteTrack-style tracker with its N and k, one record per pothole, the best-frame copy in RAM, blurring clips on the unit while parked, the LED patterns, the 2 s button hold, the 5 s and 1 min intervals, and one systemd service per row.

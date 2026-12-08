@@ -1,0 +1,301 @@
+lb,original,source,kind,r,pad_x,pad_y,orig_w,orig_h
+/home/ad/potholes/runs/device/calib/eval_640x640/0000.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30535.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0001.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/China_MotorBike_000709.jpg,RDD,pothole,1.25,0,0,512,512
+/home/ad/potholes/runs/device/calib/eval_640x640/0002.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/1805.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0003.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00080_jpg.rf.4dd00c1015b0cfc5bdac5ce999b1e3c1.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0004.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_006699.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0005.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_003470.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0006.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/549.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0007.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00017_jpg.rf.99358c999949e28e65be17e557ac5325.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0008.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_002623.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0009.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/2211.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0010.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Norway_000865.jpg,RDD,pothole,0.5,0,159,1280,645
+/home/ad/potholes/runs/device/calib/eval_640x640/0011.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00009_jpg.rf.c01a458fc6d9118e73b6fa64b35e6244.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0012.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_006035.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0013.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00059_jpg.rf.461e3f1a4cd57608a887931071a4c8ce.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0014.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00006_jpg.rf.7ecf09cbfa76c30c070e884573ddb98f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0015.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00059_jpg.rf.d686b989f21a329b2f9541eb220b1a90.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0016.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_140415_color_png.rf.3be480fa21999f47fbeace2b696101a9.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0017.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/img-487_jpg.rf.86a0a33407773411060aea00d0e25298.jpg,dataset-generic,pothole,1.200750469043152,0,140,533,300
+/home/ad/potholes/runs/device/calib/eval_640x640/0018.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00051_jpg.rf.9c7d52f704e523bb5e06f2993d6876d8.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0019.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008690.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0020.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0325481_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0021.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_331_jpg.rf.828297232e327167724822291a41b258.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0022.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00077_jpg.rf.512ac79d7ccbbc6d7ac587ead07f2341.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0023.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00020_jpg.rf.e07ff25873edb87adeccb16d44a961dd.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0024.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_141316_color_png.rf.fd4017cbb409db202de742f1294cc16b.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0025.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_064858_color_png.rf.30b502e055bd935b5880c7a47594498f.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0026.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_United_States_002463.jpg,RDD,RDD cracks,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0027.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20282.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0028.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_001920.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0029.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010843.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0030.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_150414_color_png.rf.c2f73b98253bca52431560a24099f835.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0031.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20870.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0032.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_003864.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0033.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00027_jpg.rf.e1bd0f05bbb32e6fe9f3b44fa7fe0d08.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0034.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/United_States_004057.jpg,RDD,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0035.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_001474.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0036.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00029_jpg.rf.66677616bd606d73ab66f52e5adb53be.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0037.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010375.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0038.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_005564.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0039.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_007471.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0040.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00081_jpg.rf.86ac97c7bfcae4757408e1733d0a5365.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0041.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250227_184609_color_png.rf.43a41c7355c237dec154f6d4b6027795.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0042.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010032.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0043.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/102_jpg.rf.70c3184d9f6ec259453728f76f7e20d5.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0044.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_131835_color_png.rf.f7d6293f59dfe6f22cd814737441d5e0.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0045.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/383.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0046.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0405628_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0047.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_011438.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0048.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Czech_001029.jpg,RDD,RDD empty,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0049.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/0014_jpg.rf.c5d5d32a109b08eeab1c32ccb8661fdc.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0050.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/United_States_004318.jpg,RDD,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0051.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_004463.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0052.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20314.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0053.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00045_jpg.rf.bfbb04c3f88fe9e0ef3e17c67df06f43.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0054.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00042_jpg.rf.a6639c0113fcfd37facd438fc953e317.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0055.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0325478_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0056.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250227_184651_color_png.rf.3570f8141477676f3509f7c4b53a8d2e.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0057.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00014_jpg.rf.e236b875b4eef5950b9fb24b587f8118.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0058.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_011519.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0059.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00033_jpg.rf.a54ed0708f6407f8ea4d439f74ef3e8a.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0060.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00042_jpg.rf.19d651cc7ac3efb6663a8d0e4205743b.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0061.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00060_jpg.rf.dfa2e5927672687aa1291e6ce75229b0.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0062.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009427.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0063.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_009317.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0064.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_131704_color_png.rf.44c3d017900f100fb25fe911d2946e91.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0065.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_113647_color_png.rf.c3f7ca6f218b22010c0bf57a2cdc6c03.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0066.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00032_jpg.rf.f3586c14f66bcb870f1b48446ac659db.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0067.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_006345.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0068.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_003939.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0069.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00002_jpg.rf.f85a0c48854539c5e9e4fa83904fb551.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0070.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00016_jpg.rf.b1973b5680e9626f89c264daf359fe74.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0071.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010181.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0072.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00011_jpg.rf.1998233bfcd816f82499ed66810f389a.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0073.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0335495_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0074.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00051_jpg.rf.5586d055cbcc74a2d8f2f98a93a73223.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0075.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009733.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0076.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20312.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0077.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009212.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0078.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00029_jpg.rf.00994be113c29532fcbac5dad81e75f3.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0079.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_389_jpg.rf.cc00ff3a45e06715edc57e598eeded27.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0080.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009730.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0081.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Norway_003399.jpg,RDD,pothole,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0082.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00009_jpg.rf.3437a814b613d0631fd796c5003e2377.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0083.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_006595.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0084.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_131720_color_png.rf.e370b41baf5a1667702599917f5c780c.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0085.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_206_jpg.rf.2ef53b7688d780d31b0d16aed4f6c7f2.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0086.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00028_jpg.rf.36223286d5dbda4ca1ff02ba269ad31e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0087.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_012404.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0088.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00044_jpg.rf.a1f48c373b5d35158afb6138b63e3e82.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0089.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00010_jpg.rf.76dba1bfb0ac4dfdadd6756a00177435.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0090.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00011_jpg.rf.3641ffe935e638208742c22a77dc95a9.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0091.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00013_jpg.rf.f8756168c65e16097de0dbcd3780f780.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0092.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00012_jpg.rf.d61e6a24c4c192d4b32ea888ccd94752.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0093.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/1597.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0094.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/United_States_004531.jpg,RDD,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0095.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_008142.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0096.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00081_jpg.rf.114530e865d96368cf513e2f62a4ace8.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0097.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_002622.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0098.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_035042_color_png.rf.642d732b286018fdf1c10b7f3332babf.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0099.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_131541_color_png.rf.9f2b147f9d1303ce84a09e687bc76f68.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0100.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_003856.jpg,RDD,RDD cracks,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0101.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00054_jpg.rf.6ab42531b6cc0e3f2737107a5b13d324.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0102.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00078_jpg.rf.a9dd5fbf28e58d0a5c99631c762421a6.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0103.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/172.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0104.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0144742_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0105.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009215.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0106.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_United_States_002408.jpg,RDD,RDD cracks,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0107.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30705.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0108.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008050.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0109.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00003_jpg.rf.1758f4850a3961ab26fad87cc06a5a1c.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0110.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_007473.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0111.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00040_jpg.rf.bd0ff5657b3ac9f38cbbe883357f0aa4.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0112.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00008_jpg.rf.4dbb7572af3d3565d0691f271e9cc09f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0113.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_003863.jpg,RDD,RDD empty,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0114.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Norway_004859.jpg,RDD,pothole,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0115.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/981.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0116.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_012763.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0117.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00002_jpg.rf.9880630cbff581f21887cdc86006e4e0.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0118.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_000013.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0119.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_004392.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0120.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_009515.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0121.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_001616.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0122.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0144744_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0123.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/2192.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0124.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_115048_color_png.rf.306b81a3cb15ef4617552fd126d0fc37.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0125.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00042_jpg.rf.37b3fadb6f01573897b4aabcc396e480.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0126.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00045_jpg.rf.1b4e29dff7aba89f332263d0f53c9adb.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0127.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_003471.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0128.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Norway_002895.jpg,RDD,pothole,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0129.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_India_004857.jpg,RDD,RDD empty,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0130.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20348.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0131.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00014_jpg.rf.86038288cbffe390c289289d2bf9e769.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0132.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00045_jpg.rf.42629448f8780a90b869672a006d350e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0133.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/1065.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0134.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00000_jpg.rf.d29bdd052ec3370e41204699c6bf2c5f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0135.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00045_jpg.rf.e656de302677b5b1afe28217c6e35a67.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0136.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00024_jpg.rf.bb95fcc2dbcce805618b6c419014029a.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0137.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30314.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0138.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00097_jpg.rf.91dc526d6dd422dcc8798bd730dddd4e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0139.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Czech_002541.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0140.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00076_jpg.rf.a90d34e96fad726ec3160c03fa553f26.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0141.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0134702_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0142.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00024_jpg.rf.0ae89113416132dc1d759f607c81dc6b.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0143.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20016.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0144.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_012322.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0145.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_000038.jpg,RDD,RDD empty,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0146.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008954.jpg,RDD,pothole,1.1851851851851851,0,0,540,540
+/home/ad/potholes/runs/device/calib/eval_640x640/0147.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_380_jpg.rf.cfc0d628e059504af3a797c1979e0683.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0148.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_004868.jpg,RDD,RDD cracks,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0149.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/1371.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0150.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00051_jpg.rf.545a4a8de3f5ffc094e2bf7b878fd3a9.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0151.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_000550.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0152.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00013_jpg.rf.d70732c1fead7ade2bf0eb29e076e116.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0153.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Surface_197_jpg.rf.e303a5877b29bf259b81591b4f65a3a0.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0154.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_012452.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0155.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00047_jpg.rf.7fc01eaee020f9fa3a025740ea33e641.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0156.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30281.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0157.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00045_jpg.rf.4a78e2264661563cc4dddbb82b148330.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0158.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/1638.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0159.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_95_jpg.rf.3b29e928541ed59c48a96ea3b37fcdd7.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0160.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/125.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0161.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00016_jpg.rf.608a91c6aa8086cf62e229acef92155e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0162.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00011_jpg.rf.ac57bdad6a02c8bf3845bceeffd5aa7d.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0163.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00051_jpg.rf.459e7571e09e4c2cb79a8dd12e5d7541.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0164.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_002827.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0165.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00004_jpg.rf.b58c17bc0ad960d7d7ba5ae747d780de.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0166.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250227_184521_color_png.rf.b74622aa59c976e3a46c0206ead24bcd.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0167.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/126.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0168.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_009521.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0169.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Czech_002436.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0170.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/img-517_jpg.rf.4d6d0c5487798a48b5f6008f90a5b768.jpg,dataset-generic,pothole,1.200750469043152,0,140,533,300
+/home/ad/potholes/runs/device/calib/eval_640x640/0171.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_150419_color_png.rf.823b01dfbe6c6976c7e56b10203259dd.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0172.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_035126_color_png.rf.4253ddd5fb5ce1d3ae1d11b74041255c.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0173.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00033_jpg.rf.436f18d0e93fbc576331f2e373bee48f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0174.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_050811_color_png.rf.bc62616ff9ea616cf8317dc4360e4b7e.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0175.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_005620.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0176.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00016_jpg.rf.4013b92a2fd553ba3f823a2f1f2dc7f8.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0177.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20794.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0178.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_004459.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0179.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00009_jpg.rf.b5916b1b5603a9445c2c2be687ffbc5f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0180.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_005871.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0181.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_001471.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0182.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/173.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0183.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00027_jpg.rf.6a902a85adb494c126966e40413e2d14.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0184.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/2220.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0185.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_001749.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0186.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_011742.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0187.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00096_jpg.rf.6b7dc96a62fe7e104ab85b7a863f172b.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0188.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_012661.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0189.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250227_181024_color_png.rf.492d55820324cbebdf59c3878f9038a4.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0190.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_002890.jpg,RDD,RDD empty,0.5,0,159,1280,645
+/home/ad/potholes/runs/device/calib/eval_640x640/0191.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00087_jpg.rf.8cc04a46053f9ab1b21ef0b381d7df6d.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0192.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00088_jpg.rf.dcc04688a0626ad610425453caca6c7b.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0193.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20619.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0194.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008224.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0195.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00046_jpg.rf.0a7bac97469d862c7a308d806dd9f54a.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0196.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_219_jpg.rf.50460ecdc87ae09885ec57cbf4532850.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0197.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_005559.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0198.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_010943.jpg,RDD,RDD empty,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0199.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00002_jpg.rf.78ac658f64d0333d0bc5eeff44a1d267.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0200.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/102_jpg.rf.49b5356aabfec4e9a9f3e36d5d566cee.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0201.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_001919.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0202.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_005707.jpg,RDD,RDD empty,0.5,0,159,1280,645
+/home/ad/potholes/runs/device/calib/eval_640x640/0203.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/683.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0204.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_011739.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0205.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_006405.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0206.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00025_jpg.rf.65f317c25feda62bec07551cc372edcf.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0207.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_006093.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0208.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30586.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0209.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_008161.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0210.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00080_jpg.rf.d4f726ab794227ce15396bd0ef7064ce.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0211.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010872.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0212.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0134476_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0213.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/0554_jpg.rf.32b40956f64ec1d0cd5907c9f0ca1a85.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0214.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_001063.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0215.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_113609_color_png.rf.ce75c8bf2f005f78645e3efb4e8ca9cf.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0216.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20373.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0217.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20018.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0218.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00005_jpg.rf.e132af5bbc264452233ca6e65b98550a.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0219.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00057_jpg.rf.4e0c1288edf6a57037a6446c5d4088af.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0220.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00042_jpg.rf.e9df53fbce456e3fdcc556ddb51fe93f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0221.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_002902.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0222.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20851.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0223.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/United_States_002534.jpg,RDD,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0224.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_012950.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0225.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/2256.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0226.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Norway_004938.jpg,RDD,pothole,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0227.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_000033.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0228.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/img-51_jpg.rf.e76dba0e33058fcd7ac509c0e2fbf0ce.jpg,dataset-generic,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0229.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00055_jpg.rf.dc8c6a5686fc24fdd440ad4040abf1f1.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0230.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30578.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0231.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/844.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0232.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_006415.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0233.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_113702_color_png.rf.e9e7af6254b1c02422d502513d26e622.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0234.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/001_png_jpg.rf.967a2f0f22f4cde05078e4c724cbe3d3.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0235.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_183_jpg.rf.5991595a1385f4d42c6fce9d100485d7.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0236.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00015_jpg.rf.64a264379b80b69f19fadad69e46f07f.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0237.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0144740_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0238.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20323.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0239.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00087_jpg.rf.df37964847a86f96e93d0a9b31d11738.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0240.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00042_jpg.rf.db9152263778ebc19ed4a2c459fa2bc5.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0241.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00034_jpg.rf.26cb79c76ec2697190f773ba2af00418.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0242.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_001143.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0243.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30425.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0244.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_011521.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0245.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/156.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0246.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/447.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0247.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0154792_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0248.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/976.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0249.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_010073.jpg,RDD,RDD markings,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0250.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0345516_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0251.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20034.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0252.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00090_jpg.rf.b98fdadcb498504a7a6d2227eaf87e65.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0253.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_007246.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0254.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_022335_color_png.rf.579aba51da0bdc5c094ee9ea8ac138ef.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0255.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0144749_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0256.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00086_jpg.rf.96618a7b7363f233722c6856695387f0.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0257.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/India_008789.jpg,RDD,pothole,0.8888888888888888,0,0,720,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0258.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008155.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0259.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_003472.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0260.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_010940.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0261.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Pothole_405_jpg.rf.18dc178e97e7e27a9e2eb92d7be2ae04.jpg,CuratedRGB,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0262.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/0003_jpg.rf.3ca78d690db1675e059d7cb7af9e9af4.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0263.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_005034.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0264.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00042_jpg.rf.e584e7f0de1a21f5e94014c78fa7bc12.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0265.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00025_jpg.rf.cd001b2a3fca0a1a1b0ad352fb9871c0.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0266.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/2013.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0267.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/896.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0268.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00013_jpg.rf.c94af8bece540ca00baab28d769e609e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0269.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Japan_000032.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0270.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_121258_color_png.rf.f1cd0190c9943d59220fb2195165f93c.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0271.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00054_jpg.rf.af36c4543a4a4f1f955d980827313466.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0272.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/102_jpg.rf.fc9bf6b55d19dc84410c408c31136d29.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0273.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/436.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0274.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_003855.jpg,RDD,RDD empty,0.5,0,159,1280,645
+/home/ad/potholes/runs/device/calib/eval_640x640/0275.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/939.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0276.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/002_png_jpg.rf.f62f1930428058ae77f4a47fbcf0f7a6.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0277.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00007_jpg.rf.7490c09bdb0662d118fa26453edfebce.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0278.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/102_jpg.rf.8f9645ba707ab01ffd4f58c68b59ba39.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0279.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/001_png_jpg.rf.abea46ada72c3325cc0b3454449df6d7.jpg,Roboflow-YOLOv8,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0280.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Norway_001541.jpg,RDD,RDD cracks,0.5,0,141,1280,717
+/home/ad/potholes/runs/device/calib/eval_640x640/0281.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_008159.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0282.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_140549_color_png.rf.1c245ef8e7782322ffff91a78d602761.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0283.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00014_jpg.rf.8ae1798139d070f247c604e39dcef4ec.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0284.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00046_jpg.rf.b0d5e6814324d40ffa463d9d1bec22ff.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0285.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/United_States_001400.jpg,RDD,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0286.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00019_jpg.rf.c98bf96073c2a8fd4a7c33674c81d5bb.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0287.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00016_jpg.rf.dd8bf8815b8afb9e416f7a8337abd19d.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0288.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00005_jpg.rf.6128aadbf8cba5d213bed4d8008440d7.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0289.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/sa_complex_G0134454_neg.jpg,Stellenbosch,Stellenbosch empty,0.5,0,80,1280,960
+/home/ad/potholes/runs/device/calib/eval_640x640/0290.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250527115009_0060_frame_00010_jpg.rf.4b522faca23fd690882bb4762c2279bd.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0291.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_150348_color_png.rf.d4790b090287b4df7893adadd975ecf0.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0292.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_002546.jpg,RDD,pothole,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0293.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/30891.jpg,HRP4K,pothole,0.5,0,140,1280,720
+/home/ad/potholes/runs/device/calib/eval_640x640/0294.png,/home/ad/potholes/datasets/negatives_v2_1280/val/images/neg_RDD_Czech_002084.jpg,RDD,RDD cracks,1.0666666666666667,0,0,600,600
+/home/ad/potholes/runs/device/calib/eval_640x640/0295.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250305_113748_color_png.rf.fc1614ed508151f4540711e1dc90803e.jpg,PData,pothole,1.0,0,80,640,480
+/home/ad/potholes/runs/device/calib/eval_640x640/0296.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528110923_0060_frame_00002_jpg.rf.4857bea261dce39d375cd406382a6e7e.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0297.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/Japan_000295.jpg,RDD,pothole,0.625,0,0,1024,1024
+/home/ad/potholes/runs/device/calib/eval_640x640/0298.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250528093819_0060_frame_00067_jpg.rf.9ea4e0f1aea91690273265ec129715cf.jpg,BharatPotHole,pothole,1.0,0,0,640,640
+/home/ad/potholes/runs/device/calib/eval_640x640/0299.png,/home/ad/potholes/datasets/clean_split_v3_1280/val/images/20250524114752_0060_frame_00056_jpg.rf.55d79038423b52737a3f6679a3d2a277.jpg,BharatPotHole,pothole,1.0,0,0,640,640

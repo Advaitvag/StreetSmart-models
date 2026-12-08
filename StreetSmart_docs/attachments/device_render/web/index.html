@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreetSmart windshield unit: exploded view</title>
+<meta name="claude:search" content="An exploded view of a windshield-mounted road camera unit, played from rendered frames. A button and a slider take the white and orange housing apart to show the single-board computer, camera, power converter, GPS and fan, with callouts naming each part. Dark page, like a product teardown page.">
+<!-- Sora if online; the page looks right with the system font too. Loaded without blocking anything. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+  /* Brand colours from StreetSmart_logo.png; the ground is the colour the frames were rendered for */
+  :root {
+    color-scheme: dark;
+    --ground: #0D0F12;
+    --paper: #FFFFFF;
+    --signal: #FF5A1F;
+    --graphite: #8C919A;
+    --rule: #30353D;
+    --edge: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ground); color: var(--paper); }
+  body { font-family: "Sora", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+  .stage { position: relative; height: 100vh; height: 100dvh; min-height: 480px; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .brand { position: absolute; top: clamp(20px, 3.2vw, 40px); left: var(--edge); display: flex; align-items: center; gap: 10px;
+           font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+  .brand svg { width: 26px; height: 28px; display: block; }
+
+  .panel { position: absolute; left: var(--edge); bottom: clamp(24px, 4.5vw, 60px); width: min(23.5rem, calc(100% - 2 * var(--edge))); }
+  .panel h1 { margin: 0 0 12px; max-width: 12ch; text-wrap: balance; font-weight: 500; font-size: clamp(30px, 3.2vw, 46px);
+              line-height: 1.06; letter-spacing: -0.03em; }
+  .panel p { margin: 0 0 22px; color: var(--graphite); font-size: 15px; line-height: 1.55; }
+
+  .controls { display: flex; align-items: center; gap: 16px; }
+  .controls button { flex: none; min-width: 9.5em; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px;
+                     background: var(--paper); color: var(--ground); font: 500 15px/1 "Sora", system-ui, sans-serif; cursor: pointer; }
+  .controls button:hover { background: #E2E4E8; }
+  .controls button:disabled { opacity: .4; cursor: default; }
+  .scrub { flex: 1; display: grid; gap: 4px; }
+  .scrub span { display: flex; justify-content: space-between; color: var(--graphite); font-size: 13px; }
+  input[type=range] { width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  input[type=range]:disabled { cursor: default; opacity: .4; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+    background: linear-gradient(var(--signal), var(--signal)) 0 / var(--fill, 0%) 100% no-repeat, var(--rule); }
+  input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: var(--rule); }
+  input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--signal); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border-radius: 50%;
+    background: var(--ground); border: 2px solid var(--signal); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ground); border: 2px solid var(--signal); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .labels svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* a backing in the page colour keeps a label legible where it crosses a part */
+  .label { position: absolute; top: 0; left: 0; margin: -3px -6px; padding: 3px 6px; border-radius: 4px; background: rgb(13 15 18 / .82);
+           font-size: 13px; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .35s ease; }
+  .label small { display: block; color: var(--graphite); font-size: 12px; }
+  .labels line { stroke: var(--paper); stroke-width: 1; opacity: 0; transition: opacity .35s ease; }
+  .labels circle { fill: var(--signal); opacity: 0; transition: opacity .35s ease; }
+  .labels.on .label, .labels.on circle { opacity: 1; }
+  .labels.on line { opacity: .4; }
+
+  .status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: min(60ch, 90%); text-align: center;
+            color: var(--graphite); font-size: 14px; line-height: 1.5; background: var(--ground); padding: 10px 16px; border-radius: 8px; }
+  .status.error { color: var(--paper); border: 1px solid var(--signal); }
+  .status:empty { display: none; }
+
+  @media (max-width: 760px) {
+    .labels { display: none; }
+    .panel { bottom: 20px; }
+    .panel h1 { position: absolute; bottom: 100%; margin: 0 0 4px; font-size: 28px; }
+    .panel p { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .label, .labels line, .labels circle { transition: none; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="view" role="img" aria-label="The StreetSmart windshield unit, coming apart into its parts"></canvas>
+  <div class="labels" id="labels" aria-hidden="true"><svg id="leaders"></svg></div>
+
+  <div class="brand">
+    <svg viewBox="440 388 1320 1430" aria-hidden="true"><use href="#mark"/></svg>
+    StreetSmart
+  </div>
+
+  <div class="panel" id="panel">
+    <h1>The windshield unit, taken apart</h1>
+    <p>Design 1 prototype. The printed housing is a concept; the parts inside follow the wiring sheet.</p>
+    <div class="controls">
+      <button type="button" id="toggle" disabled>Take apart</button>
+      <label class="scrub">
+        <input type="range" id="amount" min="0" max="179" value="0" disabled aria-label="How far apart the parts are">
+        <span aria-hidden="true"><span>Assembled</span><span>Apart</span></span>
+      </label>
+    </div>
+  </div>
+  <div class="status" id="status" role="status">Loading</div>
+  <noscript><style>#status { display: none; }</style>
+    <p class="status error">This page needs JavaScript to play the frames. Allow scripts for this file, then reload.</p></noscript>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark"><g transform="translate(0.000000,2200.000000) scale(0.100000,-0.100000)" fill="#FFFFFF"><path d="M12585 17970 c-3992 -5 -4374 -7 -4422 -22 -28 -8 -55 -18 -60 -21 -26 -16 -181 -48 -277 -57 -95 -9 -123 -16 -196 -50 -47 -21 -110 -42 -140 -46 -73 -9 -122 -27 -173 -64 -36 -25 -121 -48 -189 -50 -4 0 -28 -18 -53 -40 -25 -22 -52 -40 -59 -40 -34 0 -120 -34 -149 -59 -17 -15 -56 -36 -86 -46 -30 -10 -73 -34 -95 -55 -23 -20 -60 -42 -83 -48 -24 -7 -63 -31 -89 -53 -25 -22 -62 -46 -81 -54 -20 -9 -55 -33 -79 -55 -24 -22 -50 -40 -57 -40 -8 0 -40 -22 -71 -50 -31 -27 -62 -50 -67 -50 -5 0 -59 -46 -118 -102 -60 -57 -133 -123 -161 -148 -29 -25 -122 -121 -206 -215 -85 -93 -172 -189 -194 -212 -22 -24 -48 -60 -59 -80 -10 -21 -29 -47 -41 -58 -12 -11 -32 -40 -45 -65 -13 -25 -35 -56 -50 -70 -15 -14 -39 -50 -52 -80 -14 -30 -37 -68 -53 -85 -16 -16 -38 -55 -49 -86 -12 -30 -34 -68 -51 -84 -30 -28 -43 -60 -54 -126 -4 -20 -18 -47 -32 -60 -34 -32 -49 -62 -63 -128 -7 -31 -28 -79 -50 -112 -31 -46 -41 -72 -50 -136 -7 -50 -19 -87 -31 -103 -41 -50 -60 -107 -70 -211 -9 -89 -16 -115 -50 -184 -40 -80 -40 -80 -50 -250 -5 -94 -16 -206 -25 -250 -9 -44 -25 -167 -36 -274 l-20 -194 20 -201 c11 -111 28 -237 36 -281 9 -44 20 -156 25 -250 10 -170 10 -170 50 -250 34 -69 41 -95 50 -184 10 -104 29 -161 70 -211 12 -16 24 -53 31 -103 9 -64 19 -90 50 -136 22 -33 43 -81 50 -112 14 -65 29 -96 63 -128 14 -13 27 -35 30 -50 3 -14 8 -41 12 -60 3 -19 23 -52 44 -75 20 -23 43 -58 49 -79 7 -20 30 -59 50 -85 21 -26 44 -65 51 -86 7 -22 29 -58 50 -80 21 -23 47 -59 58 -81 11 -22 32 -51 47 -65 15 -14 34 -38 42 -55 28 -53 363 -427 453 -505 79 -69 201 -180 238 -217 18 -18 37 -33 42 -33 5 0 35 -22 66 -50 31 -27 63 -50 71 -50 7 0 33 -18 57 -40 24 -22 59 -46 79 -55 19 -8 56 -32 81 -54 26 -22 65 -45 89 -52 23 -6 60 -28 84 -50 26 -24 61 -44 96 -54 30 -9 63 -25 73 -37 24 -26 86 -54 142 -63 29 -5 57 -19 88 -46 27 -23 58 -40 82 -44 20 -3 53 -8 72 -11 19 -3 59 -21 88 -40 50 -33 150 -63 208 -64 11 0 57 -18 103 -40 73 -35 95 -41 192 -50 120 -10 150 -17 289 -63 l95 -32 1015 -5 c715 -3 1019 -2 1028 6 10 8 13 291 13 1464 0 930 -4 1457 -10 1463 -6 6 -272 9 -723 8 -392 0 -768 3 -835 8 -108 7 -128 12 -183 40 -37 19 -94 38 -143 46 -62 11 -90 22 -119 46 -21 16 -62 41 -91 54 -28 12 -63 35 -77 50 -14 15 -41 38 -62 51 -32 21 -92 78 -208 199 -21 22 -46 56 -55 75 -9 19 -32 51 -50 70 -22 23 -39 55 -49 95 -8 32 -24 71 -36 85 -47 59 -52 80 -67 272 -12 161 -12 215 0 376 15 192 20 213 67 272 12 14 28 53 36 85 10 40 27 72 49 95 18 19 41 51 50 70 10 19 36 55 59 79 110 116 175 178 214 203 23 16 45 35 49 44 3 9 33 29 67 44 34 15 75 39 92 53 39 33 64 43 134 51 30 4 88 23 128 43 66 32 86 37 190 44 65 5 1971 8 4238 8 2267 0 4128 3 4138 7 9 3 16 10 16 15 0 5 0 657 0 1449 0 792 0 1444 0 1448 0 16 -51 32 -93 30 -23 -2 -2008 -5 -4412 -8z"/></g><g transform="translate(0.000000,2200.000000) scale(0.100000,-0.100000)" fill="#FF5A1F"><path d="M11730 12514 c-16 -7 -33 -22 -40 -33 -15 -29 -15 -2932 0 -2961 6 -11 20 -25 32 -31 15 -8 220 -11 737 -10 756 2 852 -2 999 -43 48 -13 113 -29 144 -36 31 -6 74 -23 95 -37 21 -14 66 -39 101 -54 35 -16 84 -46 109 -66 81 -68 178 -157 197 -183 11 -14 39 -46 63 -72 24 -26 43 -53 43 -59 0 -7 18 -35 39 -63 22 -28 46 -74 54 -102 8 -27 28 -77 45 -110 49 -98 57 -154 57 -409 0 -249 -10 -312 -59 -398 -13 -23 -32 -69 -41 -102 -10 -36 -32 -79 -56 -109 -21 -27 -39 -55 -39 -62 0 -23 -232 -274 -253 -274 -4 0 -27 -18 -51 -40 -24 -22 -70 -51 -102 -66 -32 -14 -80 -39 -105 -55 -27 -17 -77 -36 -120 -45 -40 -8 -116 -27 -168 -42 l-96 -27 -4195 -2 c-3128 -2 -4202 -6 -4223 -14 -15 -7 -32 -20 -38 -30 -11 -21 -14 -2924 -3 -2953 3 -9 19 -23 35 -32 25 -13 538 -14 4209 -14 2665 0 4254 4 4383 10 328 17 443 31 592 75 44 13 132 33 196 44 72 13 140 32 180 51 35 16 100 37 144 46 46 9 106 30 140 49 33 18 85 38 115 45 64 15 82 23 130 61 19 15 59 34 89 43 30 9 77 32 105 51 28 19 74 42 101 51 28 9 68 31 90 49 22 18 60 42 85 55 25 12 60 36 78 51 18 16 49 36 69 44 20 8 53 31 74 49 21 19 50 41 66 49 15 9 39 27 53 42 14 15 43 39 65 53 85 53 324 272 446 405 55 62 116 129 135 149 18 20 50 60 70 88 20 27 40 50 45 50 4 0 19 19 33 43 14 23 39 56 57 72 17 17 41 50 54 75 12 25 33 54 45 65 12 11 35 47 51 80 16 32 40 71 54 85 13 14 36 52 50 85 15 32 40 74 55 92 16 18 36 56 45 85 8 29 31 76 50 103 19 28 43 79 54 115 11 36 32 82 46 102 14 21 37 82 51 135 14 54 36 114 49 134 26 40 37 77 60 198 9 47 27 110 39 141 32 78 44 134 61 290 8 74 24 173 36 220 26 109 40 295 40 540 0 251 -14 427 -45 565 -14 61 -30 166 -37 235 -11 118 -20 156 -68 290 -10 30 -27 97 -35 149 -12 68 -25 109 -46 143 -17 27 -41 91 -55 144 -13 52 -36 111 -50 132 -14 20 -35 66 -46 102 -11 36 -35 87 -54 115 -19 27 -42 74 -50 103 -9 29 -29 67 -45 85 -15 18 -40 60 -55 92 -14 33 -37 71 -49 85 -13 14 -37 52 -54 85 -16 33 -40 69 -52 80 -12 11 -32 40 -45 65 -13 25 -35 56 -50 70 -15 14 -42 48 -61 75 -134 198 -545 613 -735 742 -25 17 -51 39 -59 48 -8 9 -37 32 -65 49 -27 18 -56 41 -64 50 -8 10 -40 30 -71 46 -31 16 -62 36 -70 45 -8 9 -37 28 -64 42 -28 14 -70 41 -93 60 -23 19 -63 41 -89 49 -27 8 -71 30 -98 49 -28 19 -73 41 -100 49 -27 8 -73 31 -102 51 -31 21 -82 44 -121 54 -37 10 -93 32 -123 48 -30 17 -90 38 -133 48 -43 9 -107 30 -143 47 -43 20 -108 38 -197 53 -72 13 -151 30 -175 39 -167 61 -395 77 -1152 82 -349 2 -756 5 -903 7 -191 2 -277 -1 -297 -9z"/></g></g></defs></svg>
+
+<!-- Part positions in the last frame, from build_scene.py --mode anchors. A plain script, so it loads from file:// too. -->
+<script src="anchors.js"></script>
+<script>
+{
+  // Everything here is a plain script with no imports and no network access, so the page works when opened as a file.
+  const FRAMES = 180;                       // out/frames, rendered at 30 fps by build_scene.py --mode anim
+  const frameUrl = (i) => `frames/f_${String(i + 1).padStart(4, "0")}.webp`;
+  const SPEED = 45;                         // frames per second for the button (the render is 30; a little brisker)
+  // Callouts shown once the unit is apart: group name in build_scene.py -> [part, detail, side (-1 left, 1 right)].
+  // The power parts and the button sit left of the stack in the last frame; everything else is labelled on the right.
+  const CALLOUTS = {
+    cup:     ["Suction cup mount", "RAM Twist-Lock, no adhesive on the glass", 1],
+    shade:   ["Sun shade", "Air gap over the lid", 1],
+    gps:     ["GPS module", "Antenna faces the sky", 1],
+    fan:     ["30 mm 5 V fan", "Cools the RK3588 heatsink", 1],
+    addon:   ["Add-on board", "LED switch and wiring, on the 40-pin header", 1],
+    pi:      ["Orange Pi 5 Max", "RK3588, runs detection on the NPU", 1],
+    camera:  ["12 MP USB camera", "110° lens, 1080p at 30 fps", 1],
+    base:    ["Printed base", "ASA or PETG, holds parts without screws", 1],
+    button:  ["Status button", "LED shows status; press to shut down", -1],
+    buck:    ["20 V to 5 V converter", "Up to 5 A for the board", -1],
+    trigger: ["USB-C PD trigger", "Asks the power bank for 20 V", -1],
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage"), canvas = $("view"), ctx = canvas.getContext("2d"), statusEl = $("status");
+  const labelsEl = $("labels"), leaders = $("leaders"), panel = $("panel"), toggle = $("toggle"), amount = $("amount");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pinnedArg = new URLSearchParams(location.search).get("p");   // ?p=0..1 fixes the amount, for embeds and tests
+  const fail = (msg) => { statusEl.textContent = msg; statusEl.classList.add("error"); };
+  addEventListener("error", (e) => fail(`The viewer stopped: ${e.message}`));
+
+  const A = window.STREETSMART_ANCHORS;
+  if (!A) fail("anchors.js is missing next to this page, so the parts can't be labelled. Run ./build.sh video to make it.");
+
+  // ---- frames -------------------------------------------------------------------------------------------------
+  const frames = new Array(FRAMES);
+  let loaded = 0, broken = null, fw = 1920, fh = 1080;
+  let shown = 0, target = 0, playing = null, started = false;
+
+  for (let i = 0; i < FRAMES; i++) {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      frames[i] = img;
+      loaded++;
+      if (i === 0) { fw = img.naturalWidth; fh = img.naturalHeight; resize(); }
+      if (!broken) statusEl.textContent = loaded < FRAMES ? `Loading frames: ${loaded} of ${FRAMES}` : "";
+      if (loaded === FRAMES) ready();
+      draw();
+    };
+    img.onerror = () => {
+      broken = frameUrl(i);
+      fail(`${broken} didn't load. The frames belong in a frames folder next to this page; ./build.sh video makes them.`);
+    };
+    img.src = frameUrl(i);
+  }
+
+  function ready() {
+    toggle.disabled = amount.disabled = false;
+    if (pinnedArg !== null) {
+      shown = target = Math.round(Math.min(Math.max(parseFloat(pinnedArg) || 0, 0), 1) * (FRAMES - 1));
+      draw();
+      return;
+    }
+    // one orchestrated moment: the unit comes apart once after it appears
+    if (!reduceMotion) setTimeout(() => playTo(FRAMES - 1), 600);
+  }
+
+  // ---- playback -----------------------------------------------------------------------------------------------
+  function playTo(to) {
+    target = to;
+    if (reduceMotion) { shown = to; draw(); return; }
+    playing = { from: shown, to, t0: performance.now() };
+    if (!started) { started = true; requestAnimationFrame(step); }
+  }
+  function step(now) {
+    requestAnimationFrame(step);
+    if (!playing) return;
+    const dir = Math.sign(playing.to - playing.from);
+    const next = playing.from + dir * ((now - playing.t0) / 1000) * SPEED;
+    const done = dir === 0 || (dir > 0 ? next >= playing.to : next <= playing.to);
+    const f = done ? playing.to : Math.round(next);
+    if (done) playing = null;
+    if (f !== shown) { shown = f; draw(); }
+  }
+  toggle.addEventListener("click", () => playTo(target >= FRAMES / 2 ? 0 : FRAMES - 1));
+  amount.addEventListener("input", () => { playing = null; shown = target = +amount.value; draw(); });
+
+  // ---- layout and drawing -------------------------------------------------------------------------------------
+  let view = { s: 1, x: 0, y: 0 };            // frame pixel -> screen: screen = view.x + px * view.s
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (w > 900) {
+      // wide: the whole frame, shifted right of centre to leave the left for the text
+      const s = Math.min(w / fw, h / fh);
+      view = { s, x: (w - fw * s) / 2 + w * 0.13, y: (h - fh * s) / 2 };
+    } else {
+      // narrow: fit the parts' spread rather than the whole 16:9 frame, a little above the controls
+      const box = A ? A.all : [0.25, 0.05, 0.75, 0.95];
+      const bw = (box[2] - box[0] + 0.06) * fw, bh = (box[3] - box[1] + 0.06) * fh;
+      const s = Math.min(w / bw, (h * 0.78) / bh);
+      const cx = ((box[0] + box[2]) / 2) * fw, cy = ((box[1] + box[3]) / 2) * fh;
+      view = { s, x: w / 2 - cx * s, y: h * 0.44 - cy * s };
+    }
+    draw();
+  }
+  addEventListener("resize", resize);
+
+  function draw() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    // the latest loaded frame at or before the one asked for, so scrubbing never shows a blank
+    let i = shown;
+    while (i > 0 && !frames[i]) i--;
+    if (frames[i]) ctx.drawImage(frames[i], view.x, view.y, fw * view.s, fh * view.s);
+    amount.value = shown;
+    amount.style.setProperty("--fill", `${(shown / (FRAMES - 1)) * 100}%`);
+    toggle.textContent = target >= FRAMES / 2 ? "Put together" : "Take apart";
+    placeLabels(w, h);
+  }
+
+  // ---- callouts -----------------------------------------------------------------------------------------------
+  const items = [];
+  if (A) {
+    for (const [g, [title, detail, side]] of Object.entries(CALLOUTS)) {
+      const part = A.parts[g];
+      if (!part) continue;
+      const el = document.createElement("div");
+      el.className = "label";
+      el.append(title);
+      const small = document.createElement("small");
+      small.textContent = detail;
+      el.append(small);
+      labelsEl.appendChild(el);
+      const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("r", "3");
+      leaders.append(ln, dot);
+      items.push({ part, el, ln, dot, side });
+    }
+  }
+
+  function placeLabels(w, h) {
+    if (!A || shown < FRAMES - 1 || w < 760) { labelsEl.classList.remove("on"); return; }
+    const X = (u) => view.x + u * fw * view.s, Y = (v) => view.y + v * fh * view.s;
+    // each column sits just outside the parts it labels
+    let left = Infinity, right = -Infinity;
+    for (const it of items) {
+      it.x = X(it.part.c[0]); it.y = Y(it.part.c[1]);
+      if (it.side < 0) left = Math.min(left, X(it.part.box[0]) - 28);
+      else right = Math.max(right, X(it.part.box[2]) + 28);
+    }
+    for (const side of [-1, 1]) {
+      let prev = -Infinity;
+      for (const it of items.filter((i) => i.side === side).sort((p, q) => p.y - q.y)) {
+        it.ly = Math.max(it.y, prev + 40);
+        prev = it.ly;
+        it.lx = side < 0 ? left : right;
+      }
+    }
+    // show the callouts only when every one fits on screen and clear of the text panel
+    const pr = panel.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    const px0 = pr.left - st.left, px1 = pr.right - st.left + 8, py0 = pr.top - st.top, py1 = pr.bottom - st.top;
+    let fits = true;
+    for (const it of items) {
+      const lw = it.el.offsetWidth, lh = it.el.offsetHeight;
+      const x0 = it.side < 0 ? it.lx - lw : it.lx, y0 = it.ly - 10;
+      if (x0 < 16 || x0 + lw > w - 16 || y0 < 16 || y0 + lh > h - 16) fits = false;
+      if (x0 < px1 && x0 + lw > px0 && y0 < py1 && y0 + lh > py0) fits = false;
+    }
+    labelsEl.classList.toggle("on", fits);
+    if (!fits) return;
+    for (const it of items) {
+      it.el.style.transform = `translate(${it.side < 0 ? it.lx - it.el.offsetWidth : it.lx}px, ${it.ly - 10}px)`;
+      it.ln.setAttribute("x1", it.x); it.ln.setAttribute("y1", it.y);
+      it.ln.setAttribute("x2", it.lx + (it.side < 0 ? 6 : -6)); it.ln.setAttribute("y2", it.ly);
+      it.dot.setAttribute("cx", it.x); it.dot.setAttribute("cy", it.y);
+    }
+  }
+
+  resize();
+}
+</script>
+</body>
+</html>

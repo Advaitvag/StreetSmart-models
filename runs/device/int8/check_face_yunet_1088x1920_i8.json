@@ -1,0 +1,28 @@
+{
+  "model": "runs/device/models/face_yunet_1088x1920.onnx",
+  "kind": "face",
+  "frames": 98,
+  "sim": "runs/device/int8/face_yunet_1088x1920_i8.sim.npz",
+  "by_threshold": {
+    "0.3": {
+      "onnx_boxes": 61,
+      "sim_boxes": 76,
+      "onnx_boxes_matched": 53
+    },
+    "0.5": {
+      "onnx_boxes": 13,
+      "sim_boxes": 14,
+      "onnx_boxes_matched": 11
+    },
+    "0.7": {
+      "onnx_boxes": 3,
+      "sim_boxes": 3,
+      "onnx_boxes_matched": 3
+    }
+  },
+  "score_change_sim_minus_onnx_for_onnx_boxes_ge_0.3": {
+    "mean": -0.0002,
+    "p5": -0.0913,
+    "p95": 0.105
+  }
+}

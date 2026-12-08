@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+    "cache": "runs/device/cache/sudbury_ms_budget_384x640.npz",
+    "every": 6,
+    "src": 0.5,
+    "dst": 0.25,
+    "iou": 0.3,
+    "out": "runs/device/motion_eval.json"
+  },
+  "hit_rate": {
+    "identity": 0.104,
+    "chained_30fps": 0.297,
+    "direct_5fps: default (q .01, ransac 2px, win 21, lower 50%)": 0.11,
+    "direct_5fps: q .001, ransac 4px": 0.116,
+    "direct_5fps: q .001, ransac 4px, win 31, lower 60%": 0.13,
+    "direct_5fps: q .001, ransac 3px, w320": 0.112
+  },
+  "boxes": 878,
+  "direct_5fps_found_share": {
+    "default (q .01, ransac 2px, win 21, lower 50%)": 0.414,
+    "q .001, ransac 4px": 0.875,
+    "q .001, ransac 4px, win 31, lower 60%": 0.961,
+    "q .001, ransac 3px, w320": 0.905
+  },
+  "lk_ms_this_pc": {
+    "chained_per_camera_frame_median": 5.8,
+    "direct: default (q .01, ransac 2px, win 21, lower 50%)": 19.6,
+    "direct: q .001, ransac 4px": 19.3,
+    "direct: q .001, ransac 4px, win 31, lower 60%": 12.4,
+    "direct: q .001, ransac 3px, w320": 17.3
+  }
+}

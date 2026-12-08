@@ -1,0 +1,138 @@
+{
+  "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+  "cache": "runs/device/cache/sudbury_ms_budget_384x640.npz",
+  "every": 6,
+  "start": 0.25,
+  "floor": 0.005,
+  "min_hits": 2,
+  "verified_cuts": [
+    216,
+    365,
+    540,
+    855,
+    1412,
+    2614,
+    3086,
+    3737,
+    4175,
+    4601,
+    5163,
+    6188,
+    6829,
+    7346,
+    7759,
+    8476,
+    9417,
+    10417,
+    12634
+  ],
+  "online_cut_detector": [
+    216,
+    238,
+    365,
+    540,
+    855,
+    1412,
+    2614,
+    3086,
+    3737,
+    4175,
+    4601,
+    5163,
+    6188,
+    6829,
+    7346,
+    7759,
+    8476,
+    9417,
+    10417,
+    12634
+  ],
+  "online_vs_verified": {
+    "missed": [],
+    "extra": [
+      238
+    ]
+  },
+  "reference_tracks_pseudo_potholes": 325,
+  "reference_pair_agreement_iou_vs_motion_at_30fps": 0.447,
+  "motion_ms_this_pc": {
+    "median": 20.2,
+    "p95": 25.9
+  },
+  "motion_ok_share_5fps": 0.414,
+  "variants": {
+    "motion+cut_reset (proposed)": {
+      "records": 461,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 73,
+      "split_rate": 0.44,
+      "records_per_pp_when_recorded": 1.897,
+      "impure_records": 115,
+      "cross_cut_records": 0
+    },
+    "motion, no cut reset": {
+      "records": 462,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 73,
+      "split_rate": 0.44,
+      "records_per_pp_when_recorded": 1.897,
+      "impure_records": 115,
+      "cross_cut_records": 3
+    },
+    "no motion (const. velocity)+cut reset": {
+      "records": 467,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 64,
+      "split_rate": 0.428,
+      "records_per_pp_when_recorded": 1.866,
+      "impure_records": 122,
+      "cross_cut_records": 0
+    },
+    "no motion, no buffer (plain IoU)+cut reset": {
+      "records": 378,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 126,
+      "split_rate": 0.311,
+      "records_per_pp_when_recorded": 1.879,
+      "impure_records": 92,
+      "cross_cut_records": 0
+    },
+    "motion+cut reset, buffer 0": {
+      "records": 361,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 134,
+      "split_rate": 0.302,
+      "records_per_pp_when_recorded": 1.853,
+      "impure_records": 83,
+      "cross_cut_records": 0
+    },
+    "motion+cut reset, buffer 0.6": {
+      "records": 498,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 42,
+      "split_rate": 0.517,
+      "records_per_pp_when_recorded": 1.943,
+      "impure_records": 128,
+      "cross_cut_records": 0
+    },
+    "motion+cut reset, max_misses 1": {
+      "records": 426,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 82,
+      "split_rate": 0.4,
+      "records_per_pp_when_recorded": 1.815,
+      "impure_records": 105,
+      "cross_cut_records": 0
+    },
+    "motion+cut reset, max_misses 4": {
+      "records": 519,
+      "pseudo_potholes": 325,
+      "pp_with_no_record": 51,
+      "split_rate": 0.505,
+      "records_per_pp_when_recorded": 1.985,
+      "impure_records": 133,
+      "cross_cut_records": 0
+    }
+  }
+}

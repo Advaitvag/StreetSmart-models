@@ -108,12 +108,13 @@ over.append(label((mid(0) + cx(2) + 80) / 2, fy - 16, "1 frame in 6", size=18))
 # ---- row 2: detection ----
 row_title(1, "2  Detection (sheet 2)")
 over.append(hwbox(LX, by(1), LW, BH, "1", "NPU in the RK3588", "3 cores, 6 TOPS INT8",
-                  extra="Core 0: potholes. Core 1: road. Core 2: faces and plates."))
+                  extra="Core 0: potholes. Core 1: road. Core 2: faces and vehicles."))
 det = {
     0: ("Gate", "Only while moving (GPS speed ≥ 3 mph) and below heat limit 2 (row 4). About 5 fps."),
-    1: ("Find potholes and road", "YOLO26 boxes (core 0) and a road mask (core 1), from the same frame."),
+    1: ("Find potholes", "YOLO26 boxes on core 0, from every frame the gate lets through."),
     2: ("Follow each pothole", "A tracker links boxes across frames, so one pothole makes one record."),
-    4: ("Blur faces and plates", "Core 2, on the pothole’s best frame. If it fails twice, the record keeps no images."),
+    4: ("Road share, then blur", "Best frame only. Core 1: road share of the pothole. Core 2: faces and vehicles; "
+                                 "if that fails twice, no images."),
     5: ("Place and save", "Position pushed ahead to the pothole. Record, blurred crop and frame go in the queue."),
 }
 for i, (t, n) in det.items():
@@ -172,7 +173,7 @@ qx, qy = RX + 220, yt(4) + 16
 svg.append(arrow([(qx, SD_B), (qx, qy), (mid(0), qy), (mid(0), by(4))], "net"))
 over.append(label(cx(3), qy - 16, "queue and video files", size=18))
 over.append(box(cx(0), by(4), CW, BH, "Cut and blur clips",
-                "While parked: ±5 s of video around each record, faces and plates blurred on core 2."))
+                "While parked: ±5 s of video around each record, faces and vehicles blurred on core 2."))
 s_, h_ = diamond(mid(1), my(4), CW, BH, "Known Wi-Fi in range?")
 svg.append(s_)
 over.append(h_)
@@ -234,7 +235,7 @@ over.append(box(RX, D_Y, RW, D_H, "Bank unplugged with no shutdown",
                 "Records already on the microSD survive. Fragmented MP4 loses only about the last second of video.", dashed=True))
 
 # ---- footer ----
-svg.append(text(62, 2160, "Sheet 1 of 2, 2026-12-06. A design: none of this code exists yet. Rates, sizes, the 3 mph "
+svg.append(text(62, 2160, "Sheet 1 of 2, 2026-12-07. A design: only row 2 has code (device/, tested on video on a PC, not on the board). Rates, sizes, the 3 mph "
                           "gate and the 2 h timer are from Design_1_Hardware_BOM.md §1.1 and §3; the LED patterns, "
                           "the 2 s hold and the 5 s and 1 min intervals are suggestions.", 19, color=GREY))
 

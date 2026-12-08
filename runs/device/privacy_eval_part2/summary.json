@@ -1,0 +1,24 @@
+{
+  "plate_yolo11s_640x640": {
+    "frames": 195,
+    "pc_cpu_ms_median": 93.9,
+    "boxes_ge_0.1": 58,
+    "boxes_ge_0.2": 36,
+    "boxes_ge_0.3": 26,
+    "boxes_ge_0.5": 18,
+    "boxes_ge_0.7": 2,
+    "frames_with_box_ge_0.3": 26,
+    "frames_with_box_ge_0.5": 18
+  },
+  "face_yunet_1088x1920": {
+    "frames": 195,
+    "pc_cpu_ms_median": 121.9,
+    "boxes_ge_0.1": 1738,
+    "boxes_ge_0.2": 406,
+    "boxes_ge_0.3": 132,
+    "boxes_ge_0.5": 24,
+    "boxes_ge_0.7": 4,
+    "frames_with_box_ge_0.3": 92,
+    "frames_with_box_ge_0.5": 22
+  }
+}

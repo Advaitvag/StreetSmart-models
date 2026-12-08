@@ -1,0 +1,64 @@
+{
+  "kind": "road_seg",
+  "model": "segformer_b0",
+  "input": {
+    "name": "x",
+    "shape": [
+      1,
+      3,
+      288,
+      512
+    ],
+    "color": "RGB",
+    "mean": [
+      123.675,
+      116.28,
+      103.53
+    ],
+    "std": [
+      58.395,
+      57.12,
+      57.375
+    ]
+  },
+  "resize": "stretch whole frame to the input size",
+  "road_classes": [
+    0
+  ],
+  "classes": [
+    "road",
+    "sidewalk",
+    "building",
+    "wall",
+    "fence",
+    "pole",
+    "traffic light",
+    "traffic sign",
+    "vegetation",
+    "terrain",
+    "sky",
+    "person",
+    "rider",
+    "car",
+    "truck",
+    "bus",
+    "train",
+    "motorcycle",
+    "bicycle"
+  ],
+  "source": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+  "output_stride": 4,
+  "licence": "NVIDIA Source Code License for SegFormer (non-commercial) + Cityscapes terms",
+  "rknn": {
+    "source_onnx": "roadseg_segformer_b0_288x512.onnx",
+    "target": "rk3588",
+    "quant": "i8",
+    "algo": "normal",
+    "method": "channel",
+    "auto_hybrid_cos": 0.98,
+    "calib_list": "runs/device/calib/calib_288x512_stretch.txt",
+    "calib_list_sha256_16": "6e4a8b997c620533",
+    "toolkit": "rknn-toolkit2 2.5.0",
+    "runtime_note": "board needs rknn-toolkit-lite2 + librknnrt 2.5.0"
+  }
+}

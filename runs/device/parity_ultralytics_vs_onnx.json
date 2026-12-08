@@ -1,0 +1,10 @@
+{
+  "frames": 40,
+  "min_conf": 0.05,
+  "matched_iou_ge_0.9": 71,
+  "ultralytics_only": 0,
+  "onnx_only": 0,
+  "max_abs_score_diff": 3.0249357223510742e-06,
+  "mean_abs_score_diff": 5.793613695459499e-07,
+  "min_iou_matched": 0.9999952912330627
+}

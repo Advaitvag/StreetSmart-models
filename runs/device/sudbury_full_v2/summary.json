@@ -1,0 +1,125 @@
+{
+  "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+  "seconds": 426.6,
+  "every": 6,
+  "settings": {
+    "video": "/run/media/ad/smallSSD/pothole_data/datasets/test_videos/Take a pothole tour of Greater Sudbury.mp4",
+    "out": "runs/device/sudbury_full_v2",
+    "start_s": 0.0,
+    "end_s": null,
+    "every": 6,
+    "detector": "runs/device/models/detector_ms_budget_384x640.onnx",
+    "roadseg": "runs/device/models/roadseg_segformer_b0_288x512.onnx",
+    "face": "runs/device/models/face_yunet_1088x1920.onnx",
+    "vehicle": "runs/device/models/vehicle_yolo26s_coco_384x640.onnx",
+    "plate": "none",
+    "vehicle_floor": null,
+    "face_floor": null,
+    "plate_floor": null,
+    "face_max_px": 300.0,
+    "cores": [
+      0,
+      1,
+      2
+    ],
+    "floor": 0.005,
+    "start": 0.25,
+    "match": 0.2,
+    "buffer": 0.3,
+    "max_misses": 2,
+    "min_hits": 2,
+    "hood_y": 1.0,
+    "road_every_frame": false,
+    "no_motion": false,
+    "motion_every": 1,
+    "no_cuts": false,
+    "max_gap": 1.0,
+    "annotate": true,
+    "blur_video": false,
+    "det_cache": "runs/device/cache/sudbury_ms_budget_384x640.npz"
+  },
+  "processed": 2131,
+  "resets_cut": 20,
+  "resets_gap": 0,
+  "motion_ok": 2110,
+  "tracks_ended": 1034,
+  "records": 448,
+  "dropped_short": 586,
+  "boxes_ge_start": 1724,
+  "boxes_kept": 17317,
+  "motion_steps": 12763,
+  "motion_steps_ok": 10813,
+  "records_per_min": 63.02,
+  "reset_frames": [
+    216,
+    240,
+    366,
+    540,
+    858,
+    1416,
+    2616,
+    3090,
+    3738,
+    4176,
+    4602,
+    5166,
+    6192,
+    6834,
+    7350,
+    7764,
+    8478,
+    9420,
+    10422,
+    12636
+  ],
+  "timing_ms_this_pc": {
+    "read": {
+      "median": 1.6,
+      "p95": 4.3,
+      "n": 2131
+    },
+    "cut": {
+      "median": 1.4,
+      "p95": 3.9,
+      "n": 2131
+    },
+    "seg": {
+      "median": 160.3,
+      "p95": 277.6,
+      "n": 448
+    },
+    "share": {
+      "median": 0.0,
+      "p95": 0.0,
+      "n": 2131
+    },
+    "motion": {
+      "median": 8.3,
+      "p95": 35.8,
+      "n": 12784
+    },
+    "track": {
+      "median": 0.2,
+      "p95": 0.4,
+      "n": 2131
+    },
+    "priv_face": {
+      "median": 134.4,
+      "p95": 449.8,
+      "n": 448
+    },
+    "priv_vehicle": {
+      "median": 186.3,
+      "p95": 292.4,
+      "n": 448
+    },
+    "save": {
+      "median": 7.6,
+      "p95": 23.9,
+      "n": 448
+    }
+  },
+  "runtimes": {
+    "detector": "onnx"
+  }
+}

@@ -12,6 +12,7 @@ Notes on the codebase: architecture, setup, scripts, models, and the Android app
 | [Models and Accuracy](Models_and_Accuracy.md) | Model registry and **the accuracy numbers to report** (Cincinnati-free held-out set) |
 | [Android Capture App](Android_Capture_App.md) | StreetSmart Capture: video + GPS recording, session format, architecture |
 | [Backend Pipeline](Backend_Pipeline.md) | Go/Gin + ONNX Runtime scaffold, model export |
+| [Device ML Pipeline](Device_ML_Pipeline.md) | On-board models (detector, road mask, tracking, face and vehicle blur) for the Orange Pi 5 Max, with evidence |
 | [Known Issues](Known_Issues.md) | Inconsistencies and gotchas found while documenting |
 
 > [!important] Reporting accuracy

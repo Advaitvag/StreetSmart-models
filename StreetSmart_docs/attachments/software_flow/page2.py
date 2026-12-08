@@ -20,7 +20,7 @@ def span(i, j):
 
 
 RA, HA = 320, 190                # row a: every sampled frame
-RB, HB = 580, 160                # row b: the road mask, and the skipped frame
+RB, HB = 580, 160                # row b: the skipped frame
 RC, HC = 880, 190                # row c: once per pothole
 RD, HD = 1120, 150               # row d: the 'no' branches and what a record holds
 
@@ -47,64 +47,68 @@ svg.append(text(70, 186, "Core 0, 1 and 2 are the three cores of the RK3588’s 
 svg.append(flegend(2700, 52))
 
 # ---- every sampled frame ----
+# seven steps, spread over the width of the eight columns below
+CWA = (8 * CW + GAP) / 7
+
+
+def ax(i):
+    return X0 + i * (CWA + GAP)
+
+
+def amid(i):
+    return ax(i) + CWA / 2
+
+
 svg.append(text(60, 292, "Every sampled frame, about 5 per second", 26, 700))
 ya = RA + HA / 2
-over.append(box(cx(0), RA, CW, HA, "Frame",
+over.append(box(ax(0), RA, CWA, HA, "Frame",
                 "Every 6th frame from the frame buffer (fewer above heat limit 1): 1920×1080, stamped with GPS time."))
-dia(1, RA, HA, "Moving, with a GPS fix, below heat limit 2?")
-over.append(box(cx(2), RA, CW, HA, "Resize",
+s_, h_ = diamond(amid(1), RA + HA / 2, CWA, HA, "Moving, with a GPS fix, below heat limit 2?")
+svg.append(s_)
+over.append(h_)
+over.append(box(ax(2), RA, CWA, HA, "Resize",
                 "To each model’s input size, on the RGA (the RK3588’s 2D accelerator), not the CPU."))
-over.append(box(cx(3), RA, CW, HA, "Core 0: find potholes",
-                "YOLO26m, INT8, 640 px (YOLO26s if the board is too slow). Gives raw candidate boxes."))
-over.append(box(cx(4), RA, CW, HA, "Keep the likely boxes",
-                "The RKNN export can’t use YOLO26’s NMS-free head, so NMS runs here. A low threshold: "
+over.append(box(ax(3), RA, CWA, HA, "Core 0: find potholes",
+                "YOLO26m (ms_budget), 384×640, INT8 with its score branches in FP16. Gives raw candidate boxes."))
+over.append(box(ax(4), RA, CWA, HA, "Keep the likely boxes",
+                "Our export keeps YOLO26’s NMS-free head, so no NMS: the top boxes. A low threshold: "
                 "the server’s verifier removes false alarms."))
-over.append(box(cx(5), RA, CW, HA, "Road share",
-                "The share of each box that lies on the road mask. Kept with the box as a tag; nothing is dropped."))
-over.append(box(cx(6), RA, CW, HA, "Match to tracks",
-                "Each box joins an open track by overlap and predicted motion (ByteTrack-style)."))
-over.append(box(cx(7), RA, CW, HA, "Update the tracks",
+over.append(box(ax(5), RA, CWA, HA, "Match to tracks",
+                "Open tracks move with the road motion (chained over every camera frame, CPU), then match "
+                "boxes by overlap (ByteTrack-style)."))
+over.append(box(ax(6), RA, CWA, HA, "Update the tracks",
                 "Add the sighting. A box with no match starts a new track. Each track keeps a copy of its best "
                 "frame so far, in RAM."))
-right(0, ya, "frame")
-right(1, ya, "frame", yes=True)
-right(2, ya, "frame")
-for i in (3, 4, 5, 6):
-    right(i, ya, "rec")
+for i in range(6):
+    svg.append(arrow([(ax(i) + CWA, ya), (ax(i + 1), ya)], "frame" if i < 3 else "rec"))
+over.append(label(ax(1) + CWA + 8, ya - 20, "Yes", align="l", size=18))
 
 # gate 'no'
-svg.append(arrow([(mid(1), RA + HA), (mid(1), RB + 20)], "seq"))
-over.append(note(cx(1) + 10, RB + 30, CW - 20, "No: skip the frame. The video is still recorded (sheet 1, row 1).",
+svg.append(arrow([(amid(1), RA + HA), (amid(1), RB + 20)], "seq"))
+over.append(note(ax(1) + 10, RB + 30, CWA - 20, "No: skip the frame. The video is still recorded (sheet 1, row 1).",
                  size=18, align="center"))
-over.append(label(mid(1) + 12, (RA + HA + RB + 20) / 2, "No", align="l", size=18))
-
-# road mask on core 1
-over.append(box(cx(3), RB, CW, HB, "Core 1: road mask",
-                "Road segmentation, about 512 px, on the same frame. Model not picked yet."))
-yb = RB + HB / 2
-svg.append(arrow([(mid(2), RA + HA), (mid(2), yb), (cx(3), yb)], "frame"))
-svg.append(arrow([(cx(3) + CW, yb), (mid(5), yb), (mid(5), RA + HA)], "rec"))
-over.append(label((cx(3) + CW + mid(5)) / 2, yb - 18, "road mask", size=18))
+over.append(label(amid(1) + 12, (RA + HA + RB + 20) / 2, "No", align="l", size=18))
 
 # back down to the per-pothole part
 ry = 790
-svg.append(arrow([(mid(7), RA + HA), (mid(7), ry), (mid(0), ry), (mid(0), RC)], "rec"))
-over.append(label((mid(0) + mid(7)) / 2, ry - 18, "every open track, after each frame", size=18))
+svg.append(arrow([(amid(6), RA + HA), (amid(6), ry), (mid(0), ry), (mid(0), RC)], "rec"))
+over.append(label((mid(0) + amid(6)) / 2, ry - 18, "every open track, after each frame", size=18))
 
 # ---- once per pothole ----
 svg.append(text(mid(0) + 40, 852, "Once per pothole, when its track ends", 26, 700))
 yc = RC + HC / 2
-dia(0, RC, HC, "Track ended? Not seen for N frames")
-dia(1, RC, HC, "Seen in at least k frames?")
+dia(0, RC, HC, "Track ended? 2 misses, out of view or a cut")
+dia(1, RC, HC, "Seen in at least 2 frames?")
 over.append(box(cx(2), RC, CW, HC, "Pick the best frame",
                 "The sighting with the highest confidence. Its frame comes from the track’s copy in RAM."))
 over.append(box(cx(3), RC, CW, HC, "Place it on the map",
                 "From the sightings nearest the car, where the distance is most reliable (notes, right)."))
-over.append(box(cx(4), RC, CW, HC, "Core 2: faces and plates",
-                "A detector on the whole best frame. Model not picked yet (T06)."))
+over.append(box(cx(4), RC, CW, HC, "Road, faces, vehicles",
+                "On the best frame. Core 1: road mask, share of the pothole box on road. "
+                "Core 2: faces and vehicles."))
 dia(5, RC, HC, "Ran without an error?")
 over.append(box(cx(6), RC, CW, HC, "Blur, then crop",
-                "Blur each face and plate box with a margin, even over the pothole. Crop the pothole plus a "
+                "Blur each face (with a margin) and each whole vehicle, which hides its plate, even over the pothole. Crop the pothole plus a "
                 "margin: JPEG, about 100 KB."))
 over.append(box(cx(7), RC, CW, HC, "Save the record",
                 "Record, blurred crop and blurred frame go in the queue on the microSD (3) in one step. "
@@ -131,27 +135,32 @@ over.append(label(cx(6) + 20, RD + HD / 2 - 18, "no images", align="l", size=18)
 rx, rw = span(2, 4)
 over.append(box(rx, RD, rw, HD, "What a record holds",
                 "Time; the pothole’s position; the car’s position, heading and speed; best and mean confidence; "
-                "frames seen; road share; model version; track ID; the video file and offsets of its ±5 s clip.",
+                "frames seen; road share on the best frame; model version; track ID; the video file and offsets of its ±5 s clip.",
                 dashed=False))
 
 # ---- models table ----
 TY = 1350
 svg.append(text(60, TY, "Models and other parts of the pipeline", 26, 700))
 rows = [
-    ("Pothole detector: YOLO26m, INT8 RKNN, 640 px", "Pothole boxes", "NPU core 0, every sampled frame",
-     "71 ms on an RK3588 core (Rockchip). Ultralytics lists 122 ms and says it will re-check its INT8 figures. "
-     "YOLO26s: 33 ms (Rockchip).",
-     "Trained. Not exported yet: our Ultralytics (8.4.9) makes FP16 RKNN only; INT8 needs a newer one "
-     "(quantize=8) and calibration images.", False),
-    ("Road segmentation", "Road mask, road share of each box", "NPU core 1, every sampled frame",
-     "PP-LiteSeg 512 px: 23 ms. DeepLabV3+ MobileNetV2 513 px: 29 ms. On an RK3588 core (Rockchip, Cityscapes).",
-     "Not picked. Cityscapes weights have non-commercial terms. SegFormer-B0 was tried on a PC (notes, right).", False),
-    ("Face and plate detector", "Privacy blur", "NPU core 2, once per pothole; clip frames while parked",
-     "Faces: RetinaFace mobile 320 px, 4.4 ms on an RK3588 core (Rockchip). Plates: no published RKNN "
-     "plate detector found (Rockchip’s LPRNet reads plates; it doesn’t find them).",
-     "Not picked (T06).", False),
-    ("Tracker, ByteTrack-style (not a neural network)", "One record per pothole", "CPU, every sampled frame",
-     "Not measured.", "Not built. N and k to be set from the team’s own drives.", False),
+    ("Pothole detector: YOLO26m (ms_budget), INT8 RKNN, 384×640", "Pothole boxes", "NPU core 0, every sampled frame",
+     "71 ms at 640×640 on an RK3588 core (Rockchip); 384×640 is 40% less work. Ultralytics lists 122 ms.",
+     "Exported with the NMS-free head. INT8 with FP16 score branches matches FP32 in the simulator. "
+     "YOLO26s lost recall (test: 0.44 → 0.37 at 1 false box per frame).", False),
+    ("Road mask: SegFormer-B0, INT8 RKNN, 288×512", "Road share of the pothole box (a tag)",
+     "NPU core 1, once per pothole, on its best frame",
+     "None for SegFormer-B0. PP-LiteSeg 512 px: 23 ms. DeepLabV3+ MobileNetV2 513 px: 29 ms. On an RK3588 core "
+     "(Rockchip, Cityscapes).",
+     "Picked: best of those tried on comma10k; INT8 kept its accuracy in the simulator. Cityscapes weights have "
+     "non-commercial terms.", False),
+    ("Faces: YuNet, full 1080p. Vehicles: YOLO26s (COCO), 384×640", "Privacy blur; a blurred vehicle hides its plate",
+     "NPU core 2, once per pothole; clip frames while parked",
+     "YOLO26s 640×640: 33 ms (Rockchip). None published for YuNet; RetinaFace mobile 320 px: 4.4 ms.",
+     "Picked. On Sudbury, vehicle boxes held every real plate the plate model found; 9× less compute than "
+     "a full-frame plate model. INT8 covers the same plates in the simulator.", False),
+    ("Tracker, ByteTrack-style (not a neural network)", "One record per pothole",
+     "CPU, every sampled frame; road motion on every camera frame",
+     "Not measured on the board.", "Built: N = 2 missed frames, k = 2 sightings, reset at cuts. On Sudbury, "
+     "24% of reference potholes split into 2+ records (43% without road motion).", False),
     ("Lens calibration (not a model)", "Undistort positions before placing on the map", "CPU, once per pothole",
      "—", "A one-time checkerboard calibration once the lens focus is locked (BOM open items).", False),
     ("Crop verifier, ConvNeXt-S", "Removes false alarms", "Server, not the unit; once per record",
@@ -161,7 +170,7 @@ rows = [
 ]
 cw_ = [410, 300, 360, 590, 460]
 th = "".join(f'<th style="width:{w}px">{h}</th>' for w, h in zip(
-    cw_, ["Model", "Job", "Runs on, how often", "Published speed (inference only)", "Status, 2026-12-06"]))
+    cw_, ["Model", "Job", "Runs on, how often", "Published speed (inference only)", "Status, 2026-12-07"]))
 tr = ""
 for r in rows:
     st = ' style="color:#6B6B6B"' if r[5] else ""
@@ -186,7 +195,8 @@ notes = [
     "verifier was the one measured gain on our test set (runs/report_ratio).",
     "<b>Road mask as a tag, not a filter.</b> On our test set (clean_v2, SegFormer-B0), dropping or down-weighting "
     "boxes off the road lowered AP50 from 0.398 to 0.367 (strict), 0.387 (widened mask) and 0.392 (soft), while "
-    "pothole-free frames flagged fell only from 14.2% to 12.0–12.4% (runs/road_seg).",
+    "pothole-free frames flagged fell only from 14.2% to 12.0–12.4% (runs/road_seg). It runs once per pothole: the "
+    "record keeps only the best frame’s road share.",
     "<b>Blur before anything is written.</b> The best frame and crop stay in RAM until blurred. The video files "
     "on the microSD are not blurred; clips are blurred before upload. Blurring full video is an open item.",
     "<b>Placing on the map.</b> GPS fix at the frame’s time (same clock as the video); undistort the box’s "
@@ -201,8 +211,9 @@ over.append(f'<div class="bx" style="left:{NX}px;top:{TY - 30}px;width:{NW}px;'
             f'<ul style="margin:12px 0 0 0;padding-left:24px;font-size:20.5px;line-height:1.36">{lis}</ul></div>')
 
 # ---- footer ----
-svg.append(text(62, 2160, "Sheet 2 of 2, 2026-12-06. A design: none of this code exists yet. N, k, the thresholds "
-                          "and the record fields are to be set and tested on the team’s own drives.", 19, color=GREY))
+svg.append(text(62, 2160, "Sheet 2 of 2, 2026-12-07. Code: device/; tested on the Sudbury video on a PC, not yet on "
+                          "the board. N, k and the thresholds are to be checked on the team’s own drives. "
+                          "Evidence: Code/Device_ML_Pipeline.md.", 19, color=GREY))
 
 open("page2.html", "w").write(page(W, H, "".join(svg), "".join(over)))
 print("ok")
